@@ -1,0 +1,25 @@
+{
+  "id": "E_40A_10c",
+  "claim": "Main provision: 26 USC 40A(d)(3)(C)\nRelated provisions: 26 USC 40A(b)(4)(A); 26 USC 40A(d)(3)(A) and (B); 26 USC 6418(f)(1)(A)(xii)\nDefect type: missing_conforming_amendment\nQuoted text (main): \"then there is hereby imposed on such person a tax equal to 10 cents a gallon for each gallon of such agri-biodiesel.\"\nQuoted text (related): \"The small agri-biodiesel producer credit of any eligible small agri-biodiesel producer for any taxable year is 20 cents for each gallon of qualified agri-biodiesel production of such producer.\"\nExplanation: Pub. L. 119-21 doubled the small agri-biodiesel producer credit from 10 to 20 cents a gallon (and extended it through 2026 and made it transferable), but the recapture tax imposed when the fuel is not used for a qualifying purpose still reads '10 cents a gallon'. The other two recapture taxes in the same paragraph are pegged to 'the rate applicable under subsection (b)(1)(A)' and '(b)(2)(A)', showing the design is full recapture of the credit. Example: a producer claims $3,000,000 on the 15,000,000-gallon cap; if the fuel is diverted to a non-qualifying use, the recapture tax is only $1,500,000, leaving $1,500,000 of credit for non-qualifying fuel.",
+  "status": 200,
+  "wallMs": 96217,
+  "usage": {
+    "prompt_tokens": 2340765,
+    "completion_tokens": 2206,
+    "total_tokens": 2342971,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1752
+    }
+  },
+  "usd": 0.2351795,
+  "data": {
+    "confirmed_defect_statement": "Section 40A(d)(3)(C) recaptures only 10 cents per gallon of the small agri-biodiesel producer credit even though section 40A(b)(4)(A) now allows 20 cents per gallon, so a producer who diverts fuel to a non-qualifying use retains half the credit.",
+    "quotes": "then there is hereby imposed on such person a tax equal to 10 cents a gallon for each gallon of such agri-biodiesel. || The small agri-biodiesel producer credit of any eligible small agri-biodiesel producer for any taxable year is 20 cents for each gallon of qualified agri-biodiesel production of such producer. || then there is hereby imposed on such person a tax equal to the product of the rate applicable under subsection (b)(1)(A) and the number of gallons of such biodiesel in such mixture.",
+    "reasoning": "The cited text is accurate: section 40A(b)(4)(A) allows 20 cents per gallon, while section 40A(d)(3)(C) recaptures a flat '10 cents a gallon' when the fuel is not used for a purpose described in section 40A(b)(4)(B). The sibling recapture provisions in (d)(3)(A) and (B) are keyed to 'the rate applicable under subsection (b)(1)(A)' and '(b)(2)(A)', i.e., full recapture, and section 6418(f)(1)(A)(xii) makes this credit transferable, increasing the revenue exposure. A search of the whole Code found no coordination rule, notwithstanding clause, definition, effective-date or transition rule, or regulatory authority that ties the (d)(3)(C) recapture amount to the credit actually determined. Section 40A(g)'s termination dates (after December 31, 2026, for this credit) concern when the credit may be claimed, not the recapture rate. Thus the discrepancy is unremedied in the enacted text.",
+    "resolving_provisions": "",
+    "verdict": "DEFECT_CONFIRMED"
+  }
+}

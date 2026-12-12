@@ -1,0 +1,134 @@
+{
+  "focusFile": "salidas/focos/B4_energia.txt",
+  "effort": "high",
+  "status": 200,
+  "wallMs": 1229254,
+  "attempts": 1,
+  "usage": {
+    "prompt_tokens": 2337038,
+    "completion_tokens": 61761,
+    "total_tokens": 2398799,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 57414
+    }
+  },
+  "usd": 0.26458430000000005,
+  "finish": "stop",
+  "findings": [
+    {
+      "confidence": "medium",
+      "defect_type": "undefined_or_conflicting_term",
+      "explanation": "The foreign-influenced-entity definition uses two ownership thresholds but never says what is measured. Everywhere else the statute is explicit: subparagraph (G) defines control as 'ownership (by vote or value) of more than 50 percent of the stock' (and for a partnership, 'more than 50 percent of the profits interests or capital interests'), and subparagraph (H) only supplies attribution rules. As written, an S corporation or partnership whose single specified foreign entity holder has, say, a 30 percent profits interest but a 2 percent vote is either a foreign-influenced entity (profits measure) or not (vote measure), and either answer wipes out (or preserves) the entire 45Y, 48E, 45X, 45Q, 45U and 45Z credit for that taxpayer. Nothing in the text indicates which measure Congress intended, and the two outcomes differ by the whole credit.",
+      "provision": "26 USC 7701(a)(51)(D)(i)(I)(bb)-(cc)",
+      "quote_main": "(bb) a single specified foreign entity owns at least 25 percent of such entity, (cc) one or more specified foreign entities own in the aggregate at least 40 percent of such entity",
+      "quote_related": "in the case of a corporation, ownership (by vote or value) of more than 50 percent of the stock in such corporation",
+      "related_provisions": "26 USC 7701(a)(51)(G); 26 USC 7701(a)(51)(H); 26 USC 45Y(g)(13); 26 USC 48E(d)(6); 26 USC 45X(d)(4)",
+      "suggested_fix": "In subparagraph (D)(i)(I), substitute 'owns (measured in the same manner as under subparagraph (G), whichever of vote, value, capital or profits results in the largest percentage) at least 25 percent of such entity' and make the parallel change for the 40 percent test.",
+      "who_is_affected": "Any clean-energy taxpayer with a foreign minority owner - thousands of project companies and joint ventures claiming 45Y, 48E, 45X, 45Q, 45U or 45Z credits; guessing billions of dollars of credits turn on the interpretation."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "loophole",
+      "explanation": "Section 45Z excludes a facility from eligibility only if a 45V, 48(a)(15) hydrogen, or 45Q credit is allowed 'for the taxable year'. Parallel provisions are permanent: section 45V(d)(2) bars 45V where 45Q was allowed 'for the taxable year or any prior taxable year', and section 48(a)(15)(B) bars 45V and 45Q outright for the facility. Because 45Z runs through 2029, a biomass facility with carbon capture can claim 45Q on captured CO2 in 2026 (say 100,000 metric tons at $17 = $1.7 million), claim nothing under 45Q in 2027, and then claim 45Z on the fuel it sells in 2027-2029 at the $1.00 alternative amount, collecting two subsidies for the same facility and the same carbon. The express stacking rule for 40A in section 40A(b)(4)(D), and the 'or any prior taxable year' language in 45V, show Congress knew how to permit or forbid stacking deliberately; here the omission of 'or any prior taxable year' looks accidental.",
+      "provision": "26 USC 45Z(d)(4)(B)",
+      "quote_main": "does not include any facility for which one of the following credits is allowed under section 38 for the taxable year",
+      "quote_related": "at a facility which includes carbon capture equipment for which a credit is allowed to any taxpayer under section 45Q for the taxable year or any prior taxable year",
+      "related_provisions": "26 USC 45V(d)(2); 26 USC 48(a)(15)(B); 26 USC 45Q(a)(3)",
+      "suggested_fix": "In section 45Z(d)(4)(B), insert 'or any prior taxable year' after 'for the taxable year'.",
+      "who_is_affected": "Hydrogen, ethanol, renewable diesel and SAF producers that also capture carbon dioxide - a limited but high-dollar population (each such facility can double-claim millions)."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "loophole",
+      "explanation": "The 2025 prohibition on transferring credits to banned investors covers only 'specified foreign entities', and only six of the twelve eligible credits. But the credit-generating provisions disqualify both specified foreign entities and 'foreign-influenced entities', and the 48E provision denies the credit to a foreign-influenced entity outright. A transferee takes the credit as the taxpayer, so a foreign-influenced entity (e.g., one 30 percent owned by a single specified foreign entity) that cannot earn a 48E credit can buy $10 million of 48E credits for $9.6 million and capture the benefit; likewise 48, 48C and 45V credits (clauses (ix), (x) and (v)) may be sold to a specified foreign entity, even though 48E credits may not. The pattern of parallel restrictions in the credit sections indicates the transfer rule was meant to track the prohibition on prohibited foreign entities holding the benefit.",
+      "provision": "26 USC 6418(g)(5)",
+      "quote_main": "an eligible taxpayer may not elect to transfer any portion of such credit to a taxpayer that is a specified foreign entity (as defined in section 7701(a)(51)(B))",
+      "quote_related": "a foreign-influenced entity (as defined in section 7701(a)(51)(D), without regard to clause (i)(II) thereof)",
+      "related_provisions": "26 USC 7701(a)(51); 26 USC 48E(d)(6); 26 USC 45Y(g)(13); 26 USC 6418(f)(1)(A)",
+      "suggested_fix": "Substitute 'a prohibited foreign entity (as defined in section 7701(a)(51))' for 'a specified foreign entity (as defined in section 7701(a)(51)(B))' and add clauses (v), (ix) and (x) to the list.",
+      "who_is_affected": "Foreign-backed funds and joint ventures that buy credits in the 6418 market; the transfer market has grown to tens of billions of dollars annually, though the share going to such buyers is unknown (guess)."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "missing_conforming_amendment",
+      "explanation": "In the 2025 rewrite of 45Q(b)(1)(A), the only rate clauses are for taxable years beginning 'after 2024 and before 2027' and 'after 2026'. Before the amendment, the first clause read 'after 2016 and before 2027' (with $12 for former paragraph (4)). A fiscal-year taxpayer with a taxable year beginning, say, September 1, 2024, or a calendar-year taxpayer whose 2024 return is still open under the three-year period of section 6501, now has no applicable dollar amount for a year in which 45Q credit was in fact claimed. Applied literally the amount is zero, wiping out a credit already reported (e.g., $17 per metric ton on 200,000 tons = $3.4 million), which cannot be the intent since nothing in the amendment suggests retroactive repeal.",
+      "provision": "26 USC 45Q(b)(1)(A)",
+      "quote_main": "(i) for any taxable year beginning in a calendar year after 2024 and before 2027, $17, and (ii) for any taxable year beginning in a calendar year after 2026",
+      "quote_related": "during the 12-year period beginning on the date the equipment was originally placed in service",
+      "related_provisions": "26 USC 45Q(a)(3); 26 USC 6501(a)",
+      "suggested_fix": "Substitute 'after 2016' for 'after 2024' in clause (i) (and, for pre-2025 years, restore the former $12 amount for tertiary-injectant and utilization credits in a transitional clause).",
+      "who_is_affected": "45Q claimants with fiscal taxable years beginning before 2025 or with open pre-2025 years - likely hundreds of taxpayers and hundreds of millions of dollars of credit."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "effective_date",
+      "explanation": "Section 6426(k) was given a termination date of September 30, 2025 by the 2025 amendment, but the refund/payment provision for the same credit still says a sustainable aviation fuel mixture is not payable if 'sold or used after December 31, 2024'. So for a SAF mixture produced between January 1 and September 30, 2025, the credit is allowed against section 4081 tax but the excess is not refundable. Example: a blender producing $2 million of SAF mixture credit in March 2025 with only $500,000 of section 4081 liability loses the $1.5 million excess, whereas the same blender would be paid in full for biodiesel. Since section 6426(k)(5) is the later, more specific statement of when the SAF mixture credit expires, the 6427(e)(6)(E) date appears not to have been conformed.",
+      "provision": "26 USC 6426(k)(5)",
+      "quote_main": "Termination This subsection shall not apply to any sale or use for any period after September 30, 2025.",
+      "quote_related": "any qualified mixture of sustainable aviation fuel (as defined in section 6426(k)(3)) sold or used after December 31, 2024",
+      "related_provisions": "26 USC 6427(e)(1); 26 USC 6427(e)(6)(E); 26 USC 40B(h)",
+      "suggested_fix": "In section 6427(e)(6)(E), substitute 'September 30, 2025' for 'December 31, 2024'.",
+      "who_is_affected": "SAF blenders and producers with 2025 mixtures - a small number of taxpayers but potentially tens of millions of dollars of unrecoverable credit."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "loophole",
+      "explanation": "Section 50(a)(4) recaptures a 48E credit only from a 'specified taxpayer', which is limited to a taxpayer allowed a 48E credit in a taxable year beginning more than two years after enactment (i.e., 2028 for calendar-year taxpayers). Meanwhile the disqualification in 48E(d)(6) is tested at year end, and the effective-control prong looks at payments made in the previous taxable year. A taxpayer that makes an effective-control payment to a specified foreign entity in 2026 and sheds the relationship before December 31, 2026 keeps the 2026 credit: it is not denied under (d)(6) (year-end status) and it is not a specified taxpayer, so no recapture. In 2028 the same payment would cost 100 percent of the credit. Nothing in the statute explains why the first two credit years should be immune.",
+      "provision": "26 USC 50(a)(4)(C)",
+      "quote_main": "means any taxpayer who has been allowed a credit under section 48E(a) for any taxable year beginning after the date which is 2 years after the date of enactment of this paragraph",
+      "quote_related": "(ii) a foreign-influenced entity (as defined in section 7701(a)(51)(D), without regard to clause (i)(II) thereof).",
+      "related_provisions": "26 USC 50(a)(4)(A); 26 USC 48E(d)(6); 26 USC 7701(a)(51)(A)(ii)",
+      "suggested_fix": "Delete subparagraph (C) and apply the recapture to any taxpayer allowed a credit under section 48E(a) for the taxable year of the payment or any prior taxable year.",
+      "who_is_affected": "Project owners with foreign licensing or offtake arrangements in 2026-2027 - a narrow set, but each can shelter a full 30 percent investment credit (guess)."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "trap",
+      "explanation": "The environmental-justice capacity limitation for 48E is 1.8 GW for each year from 2025 through the 'applicable year' (calendar year 2032), and the Secretary must run an allocation program for those years. But 48E stops applying to wind and solar property placed in service after December 31, 2027, and those are the facilities that qualify for the bonus. A taxpayer that receives an allocation in 2028 for a solar project (which typically is placed in service after the allocation) gets a 10 or 20 point rate increase under (h)(1) applied to a credit that is zero, and the allocation is wasted; only energy storage placed at the facility escapes the termination. The mismatch between a 2032 allocation horizon and a 2027 placed-in-service cut-off shows the two provisions were not reconciled.",
+      "provision": "26 USC 48E(h)(4)(C)",
+      "quote_main": "annual capacity limitation means 1.8 gigawatts of direct current capacity for each calendar year during the period beginning on January 1, 2025, and ending on December 31 of the applicable year",
+      "quote_related": "This section shall not apply to any qualified property placed in service by the taxpayer after December 31, 2027, which is part of an applicable facility.",
+      "related_provisions": "26 USC 48E(e)(4); 26 USC 48E(h)(2); 26 USC 48E(h)(4)(E)",
+      "suggested_fix": "Add at the end of section 48E(e)(4)(A): 'except that this paragraph shall not apply to any qualified property placed in service pursuant to an allocation under subsection (h)'.",
+      "who_is_affected": "Low-income-community solar developers and their investors who rely on the EJ allocation - dozens of projects and hundreds of megawatts per year (guess)."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "other",
+      "explanation": "Section 48E's domestic content table has four tiers for onshore facilities (40/45/50/55) but for offshore wind only 20, 27.5, 35 and then 55, with no 45 percent tier for construction beginning in calendar year 2027. Section 45Y's parallel table expressly provides 45 percent for that year. Two offshore wind projects beginning construction in 2027 therefore face a 55 percent adjusted percentage under 48E and a 45 percent one under 45Y, even though the two credits are mutually exclusive alternatives for the same facility and the tables are otherwise identical year by year.",
+      "provision": "26 USC 48E(a)(3)(B)(iv)",
+      "quote_main": "In the case of any qualified investment with respect to any qualified facility or energy storage technology the construction of which begins after December 31, 2026, 55 percent.",
+      "quote_related": "(IV) in the case of a facility the construction of which begins after December 31, 2026, and before January 1, 2028, 45 percent",
+      "related_provisions": "26 USC 45Y(g)(11)(C)(ii); 26 USC 45(b)(9)(C)",
+      "suggested_fix": "Insert a new clause for offshore wind facilities the construction of which begins during calendar year 2027 at 45 percent, and renumber the 55 percent clause.",
+      "who_is_affected": "Offshore wind developers electing 48E rather than 45Y - a handful of multi-billion dollar projects."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "other",
+      "explanation": "Section 45Y(b)(1) now contains two subparagraphs lettered (E): the pre-existing coordination provision and the new material-assistance provision. Any cross reference to 'section 45Y(b)(1)(E)', including those the Secretary must write under section 45Y(f) and (g)(12), is ambiguous, and the coordination rule and the new prohibition can be mistaken for each other. Because the material-assistance rule is a total disqualification while the coordination rule only prevents double-crediting, confusing the two changes the credit from something to nothing. A duplicate designation in a provision that other sections incorporate by reference is not merely a typographical matter.",
+      "provision": "26 USC 45Y(b)(1)(E) (second subparagraph so designated)",
+      "quote_main": "(E) Material assistance from prohibited foreign entities The term “qualified facility” shall not include any facility for which construction begins after December 31, 2025",
+      "quote_related": "(E) Coordination with other credits The term “qualified facility” shall not include any facility for which a credit determined under section 45, 45J, 45Q, 45U, 48, 48A, or 48E is allowed under section 38",
+      "related_provisions": "26 USC 45Y(f); 26 USC 45Y(g)(12); 26 USC 48E(b)(6)",
+      "suggested_fix": "Redesignate the material-assistance subparagraph as (F) and update any cross references.",
+      "who_is_affected": "All 45Y claimants, for purposes of interpretation rather than dollars directly."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "other",
+      "explanation": "Clause (iv) of section 45(b)(11)(B), added in 2025, treats a metropolitan statistical area with nuclear-related employment as an 'energy community' for an advanced nuclear facility. Section 48E(a)(3)(A)(i) was amended at the same time to apply the energy-community definition 'without regard to clause (iv)', but section 45Y(g)(7) still applies the definition verbatim, so a new nuclear facility can obtain the 10 percent energy-community increase under the production credit but not under the investment credit. Since section 45Y's coordination rule excludes facilities already credited under 45J or 48E, the two credits are alternatives for the same facility, and there is no stated reason for the difference.",
+      "provision": "26 USC 45Y(g)(7)",
+      "quote_main": "In the case of any qualified facility which is located in an energy community (as defined in section 45(b)(11)(B))",
+      "quote_related": "as defined in section 45(b)(11)(B), as applied without regard to clause (iv) thereof",
+      "related_provisions": "26 USC 45(b)(11)(B)(iv); 26 USC 45(b)(11)(C); 26 USC 48E(a)(3)(A)(i)",
+      "suggested_fix": "In section 45Y(g)(7), insert 'as applied without regard to clause (iv) thereof' after 'section 45(b)(11)(B)' unless the exclusion is meant to be removed from 48E.",
+      "who_is_affected": "Advanced nuclear developers and owners - a small number of very large projects."
+    }
+  ],
+  "events": [],
+  "reasoning_tail": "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"
+}

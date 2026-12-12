@@ -1,0 +1,118 @@
+[
+ {
+  "fid": "A_163_refinanciacion",
+  "title": "Refinancing a pre-2018 mortgage loses the $1 million grandfather (26 USC 163(h)(3)(F)(ii)(I))",
+  "plain": "The 2025 law moved the rule that lets mortgages taken out on or before December 15, 2017 keep the old $1,000,000 limit from subclause (III) to subclause (IV), and put a new mortgage-insurance-premium rule in (III). It updated one cross-reference to the moved rule but not the refinancing rule, which still says a refinanced loan is treated as incurred on the original date only 'for purposes of clause (i)(III)'. Clause (i)(III) no longer contains any date test, so, read literally, a refinanced pre-2018 loan is a post-2017 loan subject to the $750,000 cap. The amendment applies to taxable years beginning after December 31, 2025, so 2026 returns (due April 2027) are the first affected.",
+  "impact": "Homeowners with grandfathered acquisition debt above $750,000 (up to $1,000,000) who refinance. Illustration: on $1,000,000 refinanced at 6.5%, interest on the $250,000 above the cap is about $16,250 a year; at a 35% marginal rate that is roughly $5,700 a year of extra tax on a literal reading.",
+  "also_found_by": [
+   "the deterministic stale-reference scanner",
+   "a second, independent Claude agent run"
+  ],
+  "review": "passed (no provision, guidance or publication found that resolves it)",
+  "novelty": "none found in JCT JCS-1-26, US Code editors' notes, IRS guidance, NYSBA reports 1527/1537 or web searches"
+ },
+ {
+  "fid": "B_6693_IRA",
+  "title": "IRA custodians exposed to a double penalty by a stale cross-reference (26 USC 6693(a))",
+  "plain": "Section 6693(a) penalizes failures to file IRA reports but excludes the IRA payee statement, which is penalized under the general information-return rules instead. Its last sentence points to that statement as 'section 6724(d)(2)(X)'. After repeated re-lettering of the 6724(d)(2) list, (X) is now the section 6053 tip statement and the IRA payee statement is (Z). The parallel reference in 6652(e) was corrected in 2018; this one never was, and the 2025 amendment to 6693(a) left it untouched.",
+  "impact": "Trustees and custodians that furnish IRA statements: on the literal text a missed IRA payee statement can draw both the $50 6693 penalty and the 6722 penalty.",
+  "review": "passed",
+  "novelty": "none found"
+ },
+ {
+  "fid": "C_280C_c3",
+  "title": "Research-credit controlled-group rule points to the wrong paragraph (26 USC 280C(c)(3))",
+  "plain": "The research-credit coordination rule says 'paragraph (3) of subsection (b) shall apply' for controlled groups. Since 2017, 280C(b)(3) is the reduced-credit election for the orphan-drug (section 45C) credit; the controlled-group rule moved to (b)(4). The Treasury regulation (1.280C-4) still uses the old numbering.",
+  "impact": "Research-intensive controlled groups and their advisers: the statutory controlled-group rule for the research-credit reduction is mis-cited.",
+  "review": "passed",
+  "novelty": "none found"
+ },
+ {
+  "fid": "D_50a2E",
+  "title": "Energy-credit recapture for progress expenditures points to the phase-out rules (26 USC 50(a)(2)(E))",
+  "plain": "The recapture rule for credits claimed on progress expenditures lists the parallel provisions of each investment credit. For the clean-electricity investment credit it cites 48E(e), which is the phase-out, instead of 48E(d)(1), the progress-expenditure rule. The error dates from 2022 and survived the 2025 rewrite of 48E, which now terminates wind and solar credits for property placed in service after 2027.",
+  "impact": "Projects that claimed 48E credits on construction-period expenditures and are never placed in service: the recapture cross-reference does not reach them on its terms.",
+  "review": "passed",
+  "novelty": "none found"
+ },
+ {
+  "fid": "E_40A_10c",
+  "title": "Small agri-biodiesel recapture tax stuck at 10 cents after the credit doubled to 20 cents (26 USC 40A(d)(3)(C))",
+  "plain": "The 2025 law doubled the small agri-biodiesel producer credit from 10 to 20 cents a gallon. The recapture tax for fuel not used as required still says 10 cents, while the two neighbouring recapture rules are tied to the credit rate actually allowed.",
+  "impact": "Small producers and buyers who divert fuel: on the literal text only half of the credit is recaptured.",
+  "review": "passed",
+  "novelty": "none found"
+ },
+ {
+  "fid": "F_1202h_QSBS",
+  "title": "Venture funds distributing small-business stock still face a 5-year rule the 2025 law shortened to 3 (26 USC 1202(h)(2)(C))",
+  "plain": "The 2025 law lets qualified small business stock acquired after July 4, 2025 earn a partial exclusion after 3 years and conformed several references. It did not conform 1202(h)(2)(C), which preserves QSBS status for stock a partnership distributes to its partners only 'without regard to the 5-year holding period requirement'.",
+  "impact": "Partners in venture and private-equity funds that distribute QSBS held less than 5 years: whether the stock keeps its status in their hands is uncertain on the text; the exclusion at stake can reach millions per partner and issuer.",
+  "review": "passed with caveats (the 'requirements similar to' wording may allow a functional reading)",
+  "novelty": "not found in JCT JCS-1-26 or NYSBA report 1537 (which addresses 1202(h)(2)(C) on other points); a May 2026 Tax Notes article on partnership-held QSBS may touch on it"
+ },
+ {
+  "fid": "G_50a4_FEOC",
+  "title": "Selling the credit sidesteps the new recapture for payments to prohibited foreign entities (26 USC 50(a)(4))",
+  "plain": "From 2027 the law recaptures a clean-electricity investment credit if the 'specified taxpayer' allowed the credit later pays a prohibited foreign entity under an effective-control agreement. When the credit has been sold under 6418, the buyer is the taxpayer allowed the credit but does not make the payment, and the project owner that makes it was not allowed the credit; 6418(g)(3) does not extend the rule to them.",
+  "impact": "Projects financed through credit transfers, the dominant structure in the market: the anti-China recapture may not bite on its terms.",
+  "review": "passed with caveats (regulations under 6418 allocate recapture to transferees generally)",
+  "novelty": "not found; NYSBA report 1527 discusses a different timing gap in 50(a)(4)"
+ },
+ {
+  "fid": "I_7701a52_excepcion",
+  "title": "A foreign-entity exception that can never apply (26 USC 7701(a)(52)(D)(iv)(II)(aa))",
+  "plain": "The 'material assistance' rules exempt property covered by binding contracts entered into before June 16, 2025 if construction of the facility began before August 1, 2025. But the material-assistance rules in 45Y and 48E apply only to facilities whose construction begins after December 31, 2025. A facility cannot both begin construction before August 1, 2025 and after December 31, 2025, so the exception is empty for those credits.",
+  "impact": "Developers with pre-June 16, 2025 supply contracts for projects starting construction in 2026 or later: the grandfather Congress wrote does not reach them.",
+  "review": "passed with caveats (the clause can still matter for components)",
+  "novelty": "none found"
+ },
+ {
+  "fid": "S_6050W",
+  "title": "Card processors must report tips to workers but not to the IRS (26 USC 6050W(a)(3) vs (f)(2))",
+  "plain": "To support the new tips deduction, the 2025 law requires tip break-outs in payment-card and third-party network reporting. The return filed with the IRS must break out tips only for third-party settlement organizations, but the statement furnished to the worker must break them out for every payment settlement entity, including merchant acquirers. Workers can then deduct tips shown on a statement the IRS never receives.",
+  "impact": "Merchant acquiring banks (penalty exposure for omitting the break-out) and the IRS (no matching data for tips deducted from card-processor statements).",
+  "review": "passed with caveats",
+  "novelty": "none found"
+ },
+ {
+  "fid": "N_168f4_grabaciones",
+  "title": "100% bonus depreciation for sound recordings that section 168 says it does not cover (26 USC 168(k)(2)(A)(i)(VI) vs 168(f)(4))",
+  "plain": "The 2025 law added qualified sound recording productions to the property eligible for 100% bonus depreciation in section 168(k). But section 168(f)(4) still provides that section 168 does not apply to sound recordings, and no exception for the new clause was added. One part of section 168 grants a benefit that another part of the same section says cannot exist.",
+  "impact": "Record producers and music investors planning around the new expensing rule: on the text, the exclusion in 168(f)(4) arguably still controls until Treasury or Congress reconciles the two.",
+  "also_found_by": [],
+  "review": "passed with caveats (a court could read the specific new grant as overriding the general exclusion)",
+  "novelty": "none found; the JCT explanation describes both rules without addressing the conflict"
+ },
+ {
+  "fid": "H_6695B",
+  "title": "New penalty on false supplier certifications cannot bite when the credit is paid out in cash (26 USC 6695B(a)(3))",
+  "plain": "The 2025 law created a penalty for suppliers who misstate the foreign-content certifications that clean-energy credit claimants rely on. The penalty applies only if the misstatement causes an 'understatement' of income tax under section 6662(d)(2). Tax-exempt entities and manufacturers that take the credit as a direct payment under section 6417 receive an excessive payment, not an understatement, so the penalty has nothing to attach to.",
+  "impact": "Suppliers certifying to direct-pay claimants (public power, cooperatives, tax-exempts, direct-pay manufacturers) face no 6695B penalty for false certifications on the literal text.",
+  "also_found_by": [
+   "a second Claude agent on a different block"
+  ],
+  "review": "passed with caveats",
+  "novelty": "none found"
+ },
+ {
+  "fid": "M_45Q_ejercicio",
+  "title": "A year with no credit amount for some carbon-capture projects (26 USC 45Q(b)(1)(A))",
+  "plain": "The 2025 rewrite of the carbon-capture credit amounts applies to equipment placed in service after July 4, 2025, but the new rate table only covers taxable years beginning after 2024. A fiscal-year taxpayer whose taxable year began in 2024 and who places equipment in service between July and the end of that year has no statutory dollar amount for that year; the old text covered years beginning after 2016.",
+  "impact": "Fiscal-year carbon-capture operators placing equipment in service in the second half of 2025; an alternative election in 45Q(b)(3) may mitigate.",
+  "also_found_by": [
+   "Savant whole-Code sweep (independently)"
+  ],
+  "review": "passed with caveats",
+  "novelty": "none found"
+ },
+ {
+  "fid": "J_45X_eolica",
+  "title": "Wind components made in 2027 and sold later keep the credit with no foreign-entity test (26 USC 45X(b)(3)(D))",
+  "plain": "The 2025 law ends the manufacturing credit for wind components only if they are both produced and sold after 2027. A component produced in 2027 and sold in 2028 or later still earns the credit. The foreign-entity 'material assistance' thresholds for wind components are set only for sales in 2026 and 2027, so those later sales face no foreign-entity test at all.",
+  "impact": "Wind component manufacturers with 2027 inventory: credit remains available on later sales without the foreign-content limits Congress imposed on other years.",
+  "also_found_by": [],
+  "review": "passed with caveats",
+  "novelty": "none found; JCT describes both schedules without the overlap"
+ }
+]

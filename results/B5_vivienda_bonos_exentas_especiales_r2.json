@@ -1,0 +1,91 @@
+{
+  "focusFile": "salidas/focos/B5_vivienda_bonos_exentas_especiales.txt",
+  "usaProspectivas": true,
+  "effort": "high",
+  "status": 200,
+  "wallMs": 905161,
+  "attempts": 1,
+  "usage": {
+    "prompt_tokens": 2342790,
+    "completion_tokens": 51540,
+    "total_tokens": 2394330,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 49124
+    }
+  },
+  "usd": 0.260049,
+  "finish": "stop",
+  "findings": [
+    {
+      "confidence": "medium",
+      "defect_type": "undefined_or_conflicting_term",
+      "explanation": "Section 4182(a) uses 'firearm' the way chapter 32 uses it - the 11 percent category that sits alongside 'pistols' and 'revolvers' in sections 4181 and 4182(b) - while section 5811(a)(2) is a chapter 53 rate clause for NFA 'firearms' (section 5845(a)). Read with the 5845(a) definition, an ordinary 20-gauge shotgun or hunting rifle is not 'described in section 5811(a)(2)', so it keeps paying 11 percent, while a short-barrelled shotgun of the same value is exempt even though no transfer tax was ever paid on it; read literally, every rifle and shotgun is 'described in' the $0 clause and the 11 percent manufacturers tax on firearms disappears. A $2,000 rifle carries $220 of tax today, and the two readings differ by hundreds of millions of dollars a year. The deeming sentence exists only to replace 'the tax has been paid' when the rate is zero, so neither reading - repeal of the rifle tax, or exemption without any tax paid - can be what the drafters meant.",
+      "provision": "26 USC 4182(a)",
+      "quote_main": "For purposes of the preceding sentence, any firearm described in section 5811(a)(2) shall be deemed to be a firearm on which the tax provided by section 5811 has been paid.",
+      "quote_related": "$0 for any firearm transferred which is not described in paragraph (1).",
+      "related_provisions": "26 USC 5811(a); 26 USC 5845(a); 26 USC 4181",
+      "suggested_fix": "Restrict the deeming rule to firearms transferred under section 5812 at the $0 rate and state that 'firearm' has the meaning given by section 5845(a).",
+      "who_is_affected": "Domestic manufacturers and importers of rifles, shotguns and NFA firearms and their customers; roughly $200-400 million of annual section 4181 tax is at stake (guess)."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "missing_conforming_amendment",
+      "explanation": "The section 4475 tax is legally the sender's, but only the remittance transfer provider ever pays it to the Treasury; section 6415 is the statutory mechanism that lets a collector recover tax it has repaid, and it lists only sections 4251, 4261 and 4271, and its subsection (c) only requires refunds of overcollections of those taxes. If a provider collects $30 on a $3,000 cash transfer, remits it quarterly, and then the transfer fails and the provider refunds the $30 to the sender, the provider has no claim, and a section 6402 claim by the sender would be for tax he never paid. The design of 4475 (collect from the sender, secondary liability on the provider) shows the collector was meant to be made whole, as it is for communications and air transportation taxes.",
+      "provision": "26 USC 4475(b)",
+      "quote_main": "The remittance transfer provider with respect to any remittance transfer shall collect the amount of the tax imposed under subsection (a) with respect to such transfer from the sender and remit such tax quarterly to the Secretary at such time and in such manner as provided by the Secretary,",
+      "quote_related": "Credit or refund of any overpayment of tax imposed by section 4251, 4261, or 4271 may be allowed to the person who collected the tax and paid it to the Secretary",
+      "related_provisions": "26 USC 6415; 26 USC 6402; 26 USC 7501; 26 USC 6672",
+      "suggested_fix": "Add section 4475 to the sections listed in section 6415(a) and (c) and require deposits under section 6302.",
+      "who_is_affected": "Remittance transfer providers (money transmitters, banks) and senders of cash-funded transfers; hundreds of millions of dollars of tax annually (guess)."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "undefined_or_conflicting_term",
+      "explanation": "The 2016 clause grammatically attaches only to 'former employee', so the first branch - 'any employee' - has no limit at all: the 21 percent tax on remuneration over $1,000,000 would apply to every employee of every applicable tax-exempt organization, not to the five highest paid as before. At a large university or hospital system, dozens or hundreds of $1,000,000-plus coaches, deans, investment officers and administrators would each generate tax, where before only five did; on the other reading, the clause limits both branches and practically no current employee is a covered employee unless he worked after 2016. The retirement clause is a leftover of the '5 highest paid + once covered, always covered' rule, so the sentence cannot be read reliably either way without guidance.",
+      "provision": "26 USC 4960(c)(2)",
+      "quote_main": "means any employee of an applicable tax-exempt organization (or any predecessor of such an organization) and any former employee of such an organization (or predecessor) who was such an employee during any taxable year beginning after December 31, 2016",
+      "quote_related": "so much of the remuneration paid (other than any excess parachute payment) by an applicable tax-exempt organization for the taxable year with respect to employment of any covered employee in excess of $1,000,000",
+      "related_provisions": "26 USC 4960(a); 26 USC 4960(c)(5); 26 USC 4960(c)(6)",
+      "suggested_fix": "Specify whether 'any employee' is for the taxable year or limited to the highest compensated employees, and separate the rule for former employees.",
+      "who_is_affected": "Exempt organizations with employees earning more than $1,000,000 (universities, hospitals, associations, cooperatives) and those employees (guess)."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "undefined_or_conflicting_term",
+      "explanation": "Section 4968(c) tests an institution by 'tuition-paying students' (with a location test that has no stated measuring period), while section 4968(e) defines the 'number of students' on a daily-average, full-time-equivalent basis 'for purposes of subsections (c) and (d)', and section 6033(o) requires the return to report both 'tuition-paying students taken into account under section 4968(c)' and 'the number of students ... determined under the rules of section 4968(e)'. An institution with 3,200 part-time tuition-paying students but 2,600 FTE students can be inside or outside the 3,000-student eligibility line depending on which basis applies, and the asset figure in (d) is divided by a student count whose year is not specified at all (while assets are fixed at the end of the preceding taxable year). The statute's own duplication of the two concepts shows the drafters had not decided which one governs.",
+      "provision": "26 USC 4968(c)(1)",
+      "quote_main": "which had at least 3,000 tuition-paying students during the preceding taxable year",
+      "quote_related": "shall be based on the daily average number of full-time students attending such institution (with part-time students taken into account on a full-time student equivalent basis)",
+      "related_provisions": "26 USC 4968(e); 26 USC 4968(d); 26 USC 6033(o)",
+      "suggested_fix": "Define 'tuition-paying students' and direct that it is measured on the full-time-equivalent basis of section 4968(e) for the same year as the assets.",
+      "who_is_affected": "Private colleges and universities near the eligibility thresholds (dozens of institutions; guess)."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "bad_cross_reference",
+      "explanation": "Subparagraph (B)(i), which applies to every group health plan subject to the reporting rule, requires a summary 'that includes such information described in clauses (i) through (iv) of subparagraph (A)', but subparagraph (A) information is produced only for plans of specified large employers or specified large plans (or where the opt-in election is made). A 60-person employer's plan must therefore furnish a summary of data that no one is required to compile for it, and the plan cannot know what to put in the document. The same structure repeats in the participant-request document under subparagraph (B)(ii), which points to clauses (iii) through (vi) 'as applicable' without saying who determines applicability.",
+      "provision": "26 USC 9826(b)(2)(B)(i)",
+      "quote_main": "a summary document for the group health plan that includes such information described in clauses (i) through (iv) of subparagraph (A), as specified by the Secretary through guidance",
+      "quote_related": "in the case of a group health plan that is offered by a specified large employer or that is a specified large plan, and is not offered as health insurance coverage",
+      "related_provisions": "26 USC 9826(b)(1); 26 USC 9826(b)(2)(A); 26 USC 9826(b)(3); 26 USC 4980D",
+      "suggested_fix": "Limit subparagraph (B)(i) to plans described in subparagraph (A) or specify the information to be summarized for other plans.",
+      "who_is_affected": "Non-large employer group health plans, and the pharmacy benefit managers required to produce the reports (small effect; guess)."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "missing_conforming_amendment",
+      "explanation": "Spaceports are now treated like airports for exempt facility bond purposes (section 142(a)(1), and volume-cap exemption under section 146(g)(3)), but section 147(c)(3) - which removes land acquired in connection with an airport, mass commuting facility, high-speed rail facility, dock or wharf from the 25-percent land-acquisition limitation - was not extended. A governmental unit financing a $100,000,000 spaceport with $30,000,000 of land would fail section 147(c)(1)(A) and lose tax exemption, while an identical airport issue would not, even though a spaceport needs far more land than a terminal. The detailed spaceport rules in 142(p) (ground leases from the United States, governmental ownership) show the drafters considered spaceport property generally, so the omission of the land rule appears inadvertent.",
+      "provision": "26 USC 147(c)(3)",
+      "quote_main": "25 percent or more of the net proceeds of such issue are to be used (directly or indirectly) for the acquisition of land (or an interest therein)",
+      "quote_related": "Any land acquired by a governmental unit (or issuing authority) in connection with an airport, mass commuting facility, high-speed intercity rail facility, dock, or wharf shall not be taken into account under paragraph (1) if",
+      "related_provisions": "26 USC 142(a)(1); 26 USC 142(p); 26 USC 146(g)(3)",
+      "suggested_fix": "Add 'spaceport' to the facilities described in section 147(c)(3).",
+      "who_is_affected": "Governmental units and spaceport developers issuing exempt facility bonds (few issuers, but each issue is large; guess)."
+    }
+  ],
+  "events": [],
+  "reasoning_tail": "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"
+}

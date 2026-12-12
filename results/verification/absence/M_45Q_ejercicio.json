@@ -1,0 +1,25 @@
+{
+  "id": "M_45Q_ejercicio",
+  "claim": "Main provision: 26 USC 45Q(b)(1)(A)\nRelated provisions: 26 USC 45Q(a)(3); 26 USC 45Q(h)(1); Pub. L. 119-21, sec. 70522(d)(2) (effective date)\nDefect type: effective_date\nQuoted text (main): \"for any taxable year beginning in a calendar year after 2024 and before 2027, $17, and\"\nQuoted text (related): \"\"\nExplanation: The 2025 rewrite of 45Q(b)(1)(A) applies (under the uncodified effective date in sec. 70522(d)(2)) to facilities or equipment placed in service after July 4, 2025, and it states the base amount only for taxable years beginning in a calendar year after 2024 (prior text covered taxable years beginning after 2016). A fiscal-year taxpayer whose taxable year began, for example, October 1, 2024 and which places new carbon capture equipment in service between July 5 and September 30, 2025 is governed by the amended text, but no applicable dollar amount exists for a taxable year beginning in calendar 2024, so its section 45Q(a)(3) credit for that year is zero (e.g., 100,000 tons at $85 with the wage bonus = $8.5m lost). The continuous year coverage of the provision before and after the amendment shows no gap was intended.",
+  "status": 200,
+  "wallMs": 200095,
+  "usage": {
+    "prompt_tokens": 2340741,
+    "completion_tokens": 9185,
+    "total_tokens": 2349926,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 8820
+    }
+  },
+  "usd": 0.2386666,
+  "data": {
+    "confirmed_defect_statement": "Section 45Q(b)(1)(A) provides an applicable dollar amount only for taxable years beginning after 2024, so a fiscal-year taxpayer whose taxable year begins in 2024 but in which post-July 4, 2025 carbon capture equipment is placed in service has a zero applicable dollar amount for that year under section 45Q(a)(3).",
+    "quotes": "for any taxable year beginning in a calendar year after 2024 and before 2027, $17, and || for any taxable year beginning in a calendar year after 2026, an amount equal to the product of $17 and the inflation adjustment factor || the applicable dollar amount (as determined under subsection (b)(1)) per metric ton of qualified carbon oxide which is—",
+    "reasoning": "The quoted text is accurate: section 45Q(b)(1)(A) supplies an amount only for taxable years beginning after 2024 (and before 2027) or after 2026. A taxable year beginning October 1, 2024, is in neither category, and section 45Q(a)(3) takes its rate from that same subsection. Section 15 does not fill the gap because it is limited to changes in a 'rate of tax imposed by this chapter' and does not provide an amount for a credit. No other provision in the Code supplies a 2024 applicable dollar amount or a transition rule for this case.",
+    "resolving_provisions": "26 USC 15 (bears on the effective-date issue but does not resolve it; it applies only to a change in a 'rate of tax imposed by this chapter')",
+    "verdict": "DEFECT_CONFIRMED"
+  }
+}

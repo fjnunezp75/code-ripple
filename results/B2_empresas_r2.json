@@ -1,0 +1,113 @@
+{
+  "focusFile": "salidas/focos/B2_empresas.txt",
+  "usaProspectivas": true,
+  "effort": "high",
+  "status": 200,
+  "wallMs": 1586456,
+  "attempts": 1,
+  "usage": {
+    "prompt_tokens": 2348915,
+    "completion_tokens": 93043,
+    "total_tokens": 2441958,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 89452
+    }
+  },
+  "usd": 0.281413,
+  "finish": "stop",
+  "findings": [
+    {
+      "confidence": "high",
+      "defect_type": "bad_cross_reference",
+      "explanation": "The 2025 inflation rule for $1202 was added as a second paragraph numbered (4) at the end of subsection (b), but it refers to the \"$75,000,000 amounts in paragraphs (1)(A) and (1)(B)\". Those amounts are not in subsection (b)(1) (which contains the $10,000,000 and $15,000,000 per-issuer limits) - they are in subsection (d)(1)(A) and (B), the qualified-small-business gross-assets test. As placed, the provision adjusts nothing: a corporation with $80,000,000 of gross assets in 2027 still fails $1202(d)(1), so its stock is not qualified small business stock and its investors get no exclusion. In addition, the section now has two paragraphs numbered (4), so $1202(b)(3)(A)'s references to \"paragraph (4)(A)\" and \"(B)\" and $1202(b)(5)(A)'s reference to \"paragraph (4)(B)\" no longer have a unique referent (the second (4)(B) is the cost-of-living multiplier, so reading it there would strip the $15,000,000 amount of its multiplication by the dollar amount).",
+      "provision": "26 USC 1202(b), second paragraph (4) (inflation adjustment)",
+      "quote_main": "In the case of any taxable year beginning after 2026, the $75,000,000 amounts in paragraphs (1)(A) and (1)(B) shall each be increased by an amount equal to",
+      "quote_related": "(A) the aggregate gross assets of such corporation (or any predecessor thereof) at all times on or after the date of the enactment of the Revenue Reconciliation Act of 1993 and before the issuance did not exceed $75,000,000",
+      "related_provisions": "26 USC 1202(b)(1); 26 USC 1202(b)(3)(A); 26 USC 1202(b)(5)(A); 26 USC 1202(d)(1)",
+      "suggested_fix": "Renumber the second paragraph (4) as section 1202(b)(6) and provide: \"In the case of any taxable year beginning after 2026, the $75,000,000 amounts in subsection (d)(1)(A) and (B) shall each be increased by the cost-of-living adjustment determined under section 1(f)(3) for such year by substituting 'calendar year 2025' for 'calendar year 2016' in subparagraph (A)(ii) thereof.\"",
+      "who_is_affected": "All QSBS issuers and their investors; QSBS investments run into the tens of billions of dollars, so the lost indexing can push growth companies over the $75,000,000 line (estimate)."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "bad_cross_reference",
+      "explanation": "Section 6039K(e) (like 6039L(d), 6726 and 6011(e)(8)) requires or enforces reports for a \"qualified rural opportunity fund\" defined in section 1400Z-2(b)(2)(C). In the current text subsection (b)(2) has only subparagraphs (A) and (B); the (C) definition appears only in the amendment to section 1400Z-2 that is enacted but applies to amounts invested after December 31, 2026. For any return period before that date there is thus no operative definition, yet a fund that omits the rural report is exposed to $500 per day under section 6726. Even after the amendment takes effect, 6039K(e)(2) substitutes section 1400Z-2(b)(2)(C) for section 1400Z-2(d)(1), although the dates on which fund assets are measured remain in (d)(1) (the new (b)(2)(C) only says to use rules similar to (d)(1)), so the substituted cross-reference is still not the right one for the date-based reporting in 6039K(b)(5)(D).",
+      "provision": "26 USC 6039K(e)",
+      "quote_main": "Every qualified rural opportunity fund (as defined in section 1400Z-2(b)(2)(C)) shall file the annual return required under subsection (a)",
+      "quote_related": "(B) Determination of basis (i) In general Except as otherwise provided in this clause or subsection (c), the taxpayer's basis in the investment shall be zero.",
+      "related_provisions": "26 USC 1400Z-2(b)(2); 26 USC 6039L(d); 26 USC 6726; 26 USC 6011(e)(8)",
+      "suggested_fix": "Insert the definition of \"qualified rural opportunity fund\" in current section 1400Z-2(d) (for example as a new (d)(1A)) and conform section 6039K(e) to reference that provision, keeping the measurement dates under 1400Z-2(d)(1).",
+      "who_is_affected": "Qualified opportunity fund sponsors and their investors with rural holdings; hundreds of funds and tens of billions of dollars of OZ investment (guess)."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "filing_status_anomaly",
+      "explanation": "The new passenger-vehicle interest deduction has neither a joint-return requirement (as in sections 221(e)(2), 224(f) and 225(e)) nor a separate-return halving of its dollar cap (as in section 163(h)(3)(B)(ii)), so each spouse filing separately gets a full $10,000 limit. Take a couple with two car loans paying $8,000 of interest each and $150,000 of combined MAGI: a joint return deducts only $10,000 (the cap), while two separate returns deduct $8,000 each for $16,000, because each spouse's $75,000 of income is below the $100,000 separate threshold. Since the deduction is also allowed to non-itemizers through section 63(b)(7), millions of couples can benefit; the explicit halving in the neighboring housing-interest rule shows that the omission here is not a considered choice.",
+      "provision": "26 USC 163(h)(4)(C)(i)",
+      "quote_main": "The amount of interest taken into account by a taxpayer under subparagraph (B) for any taxable year shall not exceed $10,000.",
+      "quote_related": "$1,000,000 limitation The aggregate amount treated as acquisition indebtedness for any period shall not exceed $1,000,000 ($500,000 in the case of a married individual filing a separate return).",
+      "related_provisions": "26 USC 163(h)(3)(B)(ii); 26 USC 221(e)(2); 26 USC 224(f); 26 USC 63(b)(7)",
+      "suggested_fix": "Add: \"In the case of a married individual filing a separate return, clause (i) shall be applied by substituting '$5,000' for '$10,000' and clause (ii) by substituting '$50,000' for '$100,000'.\"",
+      "who_is_affected": "Married couples with two vehicle loans who file separately; potentially hundreds of thousands of taxpayers, a few thousand dollars each (guess)."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "effective_date",
+      "explanation": "Section 1400Z-1 now gives every designation a 10-year term running from \"the January 1 following the date ... certified and designated\", and it sets July 1, 2026 as the first decennial determination date. Designations certified in 2018 therefore run through December 31, 2028, while a designation made from the July 2026 round would start January 1, 2027. Because the 25-percent cap is stated for tracts designated \"during any period\", a State that already used its full quota has no capacity to designate new tracts while the old designations remain in effect: a State with 1,000 low-income communities that designated 250 tracts in 2018 could designate none on July 1, 2026, even though Congress expressly created a 2026 determination round. The statute contains no rule that earlier designations are disregarded or terminate when new ones take effect.",
+      "provision": "26 USC 1400Z-1(e)",
+      "quote_main": "A designation as a qualified opportunity zone shall remain in effect for the period beginning on the applicable start date and ending on the day before the date that is 10 years after the applicable start date.",
+      "quote_related": "the number of population census tracts in a State that may be designated as qualified opportunity zones under this section during any period may not exceed 25 percent of the number of low-income communities in the State",
+      "related_provisions": "26 USC 1400Z-1(c)(2)(C); 26 USC 1400Z-1(b)(1); 26 USC 1400Z-1(d)(1)",
+      "suggested_fix": "Add to subsection (e): \"Designations made for a determination period shall not be taken into account in applying subsection (d)(1) to another determination period, and any designation still in effect for a tract when a new designation for such tract takes effect shall terminate on the day before the new designation's applicable start date.\"",
+      "who_is_affected": "All States and OZ funds; if the cumulative reading is right, the entire 2026 round is inoperative (guess)."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "undefined_or_conflicting_term",
+      "explanation": "The new sound-recording expensing provision caps in one sentence both \"the aggregate cost of any qualified sound recording production\" and \"the aggregate, cumulative cost of all such ... productions in the taxable year\" at $150,000, using a single \"as exceeds\". The two readings differ enormously: a label producing 50 albums at $100,000 each could expense all $5,000,000 under the per-production reading, but only $150,000 under the annual-aggregate reading. The parallel film and theater rule is expressly per-production ($15,000,000 for each production), while the phrase \"aggregate, cumulative cost of all such ... productions in the taxable year\" is drafting typically used for an annual cap, so the statute does not disclose which result was intended.",
+      "provision": "26 USC 181(a)(2)(C)",
+      "quote_main": "Paragraph (1) shall not apply to so much of the aggregate cost of any qualified sound recording production, or to so much of the aggregate, cumulative cost of all such qualified sound recording productions in the taxable year, as exceeds $150,000.",
+      "quote_related": "(A) In general Paragraph (1) shall not apply to so much of the aggregate cost of any qualified film or television production or any qualified live theatrical production as exceeds $15,000,000.",
+      "related_provisions": "26 USC 181(a)(1); 26 USC 181(f); 26 USC 168(k)(2)(A)(i)(VI)",
+      "suggested_fix": "\"Paragraph (1) shall not apply to so much of the aggregate cost of any qualified sound recording production as exceeds $150,000.\"",
+      "who_is_affected": "Independent record labels and recording artists; the difference for a mid-size label is in the millions of dollars of expensed cost (guess)."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "missing_conforming_amendment",
+      "explanation": "Section 56(b)(2)(A) was written when section 174(a) allowed immediate expensing, so \"the amount allowable as a deduction\" was the whole expenditure. After the 2025 split, section 174(a) applies only to foreign R&E and allows only a 15-year amortization, so the phrase no longer has a single referent. If it means the full expenditure, a taxpayer with $1,000,000 of foreign R&E gets a regular deduction of about $66,667 a year for 15 years but AMT deductions of $100,000 a year for 10 years - a negative preference of $33,333 in year one, the opposite of the provision's add-back purpose. If it means the annual deduction, the same dollars are amortized 15 years for regular tax and then amortized again over 10 years for AMT, which is even more clearly absurd. Neither outcome is what the unchanged text contemplates, and the material-participation exception in section 56(b)(2)(C) does not resolve the ambiguity.",
+      "provision": "26 USC 56(b)(2)(A)",
+      "quote_main": "shall be capitalized and shall be amortized ratably over the 10-year period beginning with the taxable year in which the expenditures were made.",
+      "quote_related": "be allowed an amortization deduction of such expenditures ratably over the 15-year period beginning with the midpoint of the taxable year in which such expenditures are paid or incurred.",
+      "related_provisions": "26 USC 174(a)(2)(B); 26 USC 174A(a); 26 USC 59(e)",
+      "suggested_fix": "Amend section 56(b)(2)(A) to apply only to amounts allowable under section 174A(a) and to section 174(a) amounts to the extent they exceed the deduction that would be allowed over a 10-year amortization.",
+      "who_is_affected": "Taxpayers with foreign research expenditures who are subject to the AMT; a narrow group (guess)."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "missing_conforming_amendment",
+      "explanation": "After the 2025 split, section 174 governs only foreign research (its operative text now addresses \"foreign research or experimental expenditures\"), while domestic R&E is governed by section 174A. Section 168(i)(11) was not conformed and still defines \"research and experimentation\" solely by reference to section 174, so property used in domestic research - the ordinary case for a United States laboratory - may no longer fall within section 168(e)(3)(B)(v)'s 5-year treatment for section 1245 property used in research and experimentation. Such equipment would be classified by its class life instead: for example, a piece of laboratory equipment with a 10-year class life becomes 10-year property rather than 5-year property, delaying its depreciation by several years. No other provision supplies the 5-year rule for domestic research property.",
+      "provision": "26 USC 168(i)(11)",
+      "quote_main": "The term \"research and experimentation\" has the same meaning as the term research and experimental has under section 174.",
+      "quote_related": "any section 1245 property used in connection with research and experimentation",
+      "related_provisions": "26 USC 174; 26 USC 174A(b); 26 USC 168(e)(3)(B)(v)",
+      "suggested_fix": "\"The term 'research and experimentation' has the same meaning as the terms research or experimental under section 174 or 174A.\"",
+      "who_is_affected": "Laboratories, tech and pharma companies depreciating research equipment; thousands of taxpayers (guess)."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "undefined_or_conflicting_term",
+      "explanation": "Section 1062 defines \"qualified farmland property\", \"qualified farmer\" and \"applicable net tax liability\", but it never defines \"qualified sale or exchange\", which is the operative event fixing the end of the 10-year use period. Subsection (e) instead speaks of \"the sale or exchange described in subsection (a)\". Read literally, the term could incorporate the covenant requirement of (d)(2)(A)(ii) - creating circularity, because the covenant is itself measured by the date of the sale - or it could mean simply the sale to a qualified farmer. The reading matters: a 2027 sale to a non-qualified farmer under a 10-year farm covenant would satisfy one reading and not the other, and the $120,000 net tax liability in the example could be spread over four installments only under the broader reading.",
+      "provision": "26 USC 1062(d)(2)(A)(i)",
+      "quote_main": "during substantially all of the 10-year period ending on the date of the qualified sale or exchange",
+      "quote_related": "In the case of any sale or exchange described in subsection (a) by a partnership or S corporation, the election under subsection (a) shall be made at the partner or shareholder level.",
+      "related_provisions": "26 USC 1062(a); 26 USC 1062(d)(2)(A)(ii); 26 USC 1062(e)",
+      "suggested_fix": "\"For purposes of this section, the term 'qualified sale or exchange' means a sale or exchange of qualified farmland property to a qualified farmer described in subsection (a).\"",
+      "who_is_affected": "Farmland sellers electing the installment payment; likely thousands of taxpayers (guess)."
+    }
+  ],
+  "events": [],
+  "reasoning_tail": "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"
+}

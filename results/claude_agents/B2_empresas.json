@@ -1,0 +1,145 @@
+{"findings": [
+{
+"provision": "26 USC 1202(h)(2)(C)",
+"related_provisions": "26 USC 1202(g)(2)(A); 26 USC 1202(a)(1)(B); 26 USC 1202(c)(1)(B); 26 USC 1045(b)(5)",
+"defect_type": "missing_conforming_amendment",
+"quote_main": "(C) from a partnership to a partner of stock with respect to which requirements similar to the requirements of subsection (g) are met at the time of the transfer (without regard to the 5-year holding period requirement).",
+"quote_related": "which was held by such entity for at least 3 years (more than 5 years in the case of stock acquired on or before the applicable date)",
+"explanation": "P.L. 119-21 replaced the single 5-year holding rule with a 3-year rule for stock acquired after July 4, 2025 and conformed (b)(2), (g)(2)(A) and (j)(1)(A), but left (h)(2)(C), which lets a partnership distribute QSBS in kind only if the (g) requirements are met 'without regard to the 5-year holding period requirement'. For post-enactment stock the (g)(2)(A) requirement is a 3-year requirement, which the parenthetical does not waive. Example: a venture fund buys post-enactment stock in January 2026 and distributes it to its partners in December 2027 after 23 months. Section 1202(h) then does not apply, so the partners did not acquire the stock 'at its original issue' under (c)(1)(B), and the stock is not QSBS in their hands. A partner who sells in 2031 at a $5,000,000 gain gets no exclusion instead of 100% (about $1.19M of tax). Pre-enactment stock still gets the waiver. Conforming the three neighbouring provisions and not this one shows an oversight; the parenthetical exists to waive whatever holding period applies.",
+"who_is_affected": "Partners of venture capital, private equity and angel funds (and section 1045 rollovers, which import subsection (h)) that receive in-kind distributions of post-July 4, 2025 QSBS held by the fund for less than 3 years, commonly at IPO or lock-up expiry. Guess: thousands of partners, hundreds of millions of dollars of excludable gain a year once the 2025+ vintages mature.",
+"suggested_fix": "In section 1202(h)(2)(C), strike 'the 5-year holding period requirement' and insert 'any holding period requirement of subsection (g)(2)(A)'.",
+"confidence": "high"
+},
+{
+"provision": "26 USC 280C(c)(1)",
+"related_provisions": "26 USC 41(a); 26 USC 38(c); 26 USC 39; 26 USC 41(h); 26 USC 280C(b)(1); 26 USC 174A(a)",
+"defect_type": "undefined_or_conflicting_term",
+"quote_main": "The domestic research or experimental expenditures (as defined in section 174A(b)) otherwise taken into account as a deduction or charged to capital account under this chapter shall be reduced by the amount of the credit allowed under section 41(a).",
+"quote_related": "equal to the amount of the credit allowable for the taxable year under section 45C (determined without regard to section 38(c))",
+"explanation": "The rewritten 280C(c)(1) reduces domestic R&E by the credit 'allowed', with no taxable-year link and no '(determined without regard to section 38(c))' clause. The replaced text used the credit 'determined for the taxable year', the reduced-credit election in (c)(2)(B) still uses 'determined', and the parallel 45C rule in (b)(1) says 'allowable for the taxable year ... (determined without regard to section 38(c))'. A research credit is 'allowed' only when it clears the section 38(c) limit, which may be years later as a section 39 carryforward, or never if it expires. Example: a loss-making startup with $1,000,000 of domestic R&E and an $80,000 credit that it cannot use. On one reading it deducts the full $1,000,000 now, and nothing says which later year's expenditures the $80,000 reduces once the credit is used. If the credit expires, the taxpayer is never reduced, getting both the credit's carryforward value and the full deduction. Partnerships and S corporations cannot compute their own 174A deduction at all, because 'allowed' depends on each partner's or shareholder's own section 38(c) limitation.",
+"who_is_affected": "All research-credit claimants that do not elect the reduced credit, especially start-ups and pass-throughs whose credits are limited by section 38(c), carried forward, or used under the section 41(h) payroll election. Guess: tens of thousands of taxpayers and billions of dollars of R&E deductions a year.",
+"suggested_fix": "In section 280C(c)(1), strike 'the credit allowed under section 41(a)' and insert 'the credit determined for the taxable year under section 41(a) (determined without regard to section 38(c))'.",
+"confidence": "medium"
+},
+{
+"provision": "26 USC 280C(c)(3)",
+"related_provisions": "26 USC 280C(b)(3); 26 USC 280C(b)(4); 26 USC 41(f)(1)",
+"defect_type": "bad_cross_reference",
+"quote_main": "(3) Controlled groups Paragraph (3) of subsection (b) shall apply for purposes of this subsection.",
+"quote_related": "(4) Controlled groups In the case of a corporation which is a member of a controlled group of corporations (within the meaning of section 41(f)(5))",
+"explanation": "Section 280C(c)(3), part of the 280C(c) amended by P.L. 119-21, applies 'paragraph (3) of subsection (b)' to the research credit. In subsection (b), paragraph (3) is the 45C 'Election of reduced credit'; the controlled-group rule is paragraph (4). Read literally, the R&D controlled-group rule imports a second, redundant reduced-credit election and gives no authority to apply the 174A reduction on a group basis. Example: a three-member controlled group computes one research credit of $3,000,000 under section 41(f)(1) and allocates it among members. No operative rule says how each member's domestic R&E is reduced under (c)(1), or whether the (c)(2) election is made member by member or for the group. The heading 'Controlled groups' shows the intended target is (b)(4). The 2025 revival of the deduction reduction for domestic R&E makes this mismatch decisive again.",
+"who_is_affected": "Every controlled group or commonly controlled set of trades or businesses claiming the research credit. Guess: several thousand groups, which together claim most of the roughly $15-20 billion of annual research credits.",
+"suggested_fix": "In section 280C(c)(3), strike 'Paragraph (3) of subsection (b)' and insert 'Paragraph (4) of subsection (b)'.",
+"confidence": "high"
+},
+{
+"provision": "26 USC 1400Z-2(d)(2)(D)(ii)",
+"related_provisions": "26 USC 1400Z-2(b)(2); 26 USC 6039K(e); 26 USC 6039L(d); P.L. 119-21 sec. 70421(c)(5)",
+"defect_type": "effective_date",
+"quote_main": "(50 percent of such adjusted basis in the case of property in a qualified opportunity zone comprised entirely of a rural area (as defined in subsection (b)(2)(C)(ii))",
+"quote_related": "Every qualified rural opportunity fund (as defined in section 1400Z–2(b)(2)(C)) shall file the annual return required under subsection (a)",
+"explanation": "The 50% rural substantial-improvement rule took effect on July 4, 2025 (sec. 70421(c)(5)(C)). The 'rural area' definition it cross-references is in the new subsection (b)(2)(C)(ii), which applies only to amounts invested after December 31, 2026. The current section 1400Z-2(b)(2) has only subparagraphs (A) and (B), so from July 2025 through 2026 the rule points to a definition that is not in force. Example: in 2026 a QOF buys a building in a small-town tract for $2,000,000, with $1,400,000 allocable to the building, and spends $800,000 on improvements within 30 months. This passes the intended 50% test but fails the 100% test. Without an operative definition the fund cannot know whether the property is QOZ business property, whether it meets the 90% asset test, or whether it owes the section 1400Z-2(f) penalty. The same timing gap affects sections 6039K(e) and 6039L(d), which apply to taxable years beginning after July 4, 2025 and also rely on the not-yet-effective (b)(2)(C).",
+"who_is_affected": "QOFs and QOZ businesses holding property in rural opportunity zones, for substantial-improvement tests and fund returns covering July 2025 through 2026. Guess: hundreds of funds and several hundred million dollars of rural real-estate investment.",
+"suggested_fix": "In section 1400Z-2(d)(2)(D)(ii), strike '(as defined in subsection (b)(2)(C)(ii))' and insert '(as defined in subsection (b)(2)(C)(ii) as amended by section 70421(c)(2) of Public Law 119-21, applied without regard to the effective date of such amendment)'.",
+"confidence": "high"
+},
+{
+"provision": "26 USC 1202(b)(4) (second paragraph (4), inflation adjustment)",
+"related_provisions": "26 USC 1202(d)(1)(A); 26 USC 1202(d)(1)(B); 26 USC 1202(b)(1); 26 USC 1202(b)(3)(A); 26 USC 1202(b)(5)(A)",
+"defect_type": "bad_cross_reference",
+"quote_main": "the $75,000,000 amounts in paragraphs (1)(A) and (1)(B) shall each be increased by an amount equal to—",
+"quote_related": "(B) the aggregate gross assets of such corporation immediately after the issuance (determined by taking into account amounts received in the issuance) do not exceed $75,000,000, and",
+"explanation": "P.L. 119-21 sec. 70431(c)(2) added the inflation adjustment for the $75,000,000 gross-asset test at the end of subsection (b) instead of subsection (d). Within subsection (b), paragraph (1)(A) is 'the applicable dollar limit' and (1)(B) is '10 times the aggregate adjusted bases'; neither contains $75,000,000. The $75,000,000 amounts are in (d)(1)(A) and (B). Read literally, the indexing has nothing to operate on, so the gross-asset ceiling stays at $75,000,000 even though the Act clearly meant to index it from 2027. Example: if the 2027 cost-of-living adjustment is 3%, a corporation with $76,500,000 of gross assets issuing stock in 2027 qualifies under the intended $77,250,000 ceiling but fails a literal reading. The duplicate numbering also makes the 'paragraph (4)(A)' and '(4)(B)' references in (b)(3)(A) and (b)(5)(A) ambiguous, because the inflation paragraph also has subparagraphs (A) and (B).",
+"who_is_affected": "C corporations near the $75M gross-asset ceiling that issue stock in 2027 and later, and their investors. Guess: hundreds of late-stage start-up financings a year, growing as inflation accumulates.",
+"suggested_fix": "Redesignate the second section 1202(b)(4) as section 1202(d)(4) and amend it to read 'In the case of any taxable year beginning after 2026, the $75,000,000 amounts in paragraphs (1)(A) and (1)(B) of this subsection shall each be increased by ...'.",
+"confidence": "medium"
+},
+{
+"provision": "26 USC 45S(a)(1)(B)",
+"related_provisions": "26 USC 45S(a)(1)(A); 26 USC 45S(b); 26 USC 45S(c)(4)(B); 26 USC 45S(d); 26 USC 280C(a)",
+"defect_type": "loophole",
+"quote_main": "the applicable percentage of the total amount of premiums paid or incurred by such employer during such taxable year with respect to such insurance policy.",
+"quote_related": "(A) The applicable percentage of the amount of wages paid to qualifying employees with respect to any period in which such employees are on family and medical leave.",
+"explanation": "The new premium-based option computes the credit on all premiums paid for the paid-leave policy. Unlike the wage option, it is not limited to premiums for 'qualifying employees', whose prior-year pay cannot exceed 60% of the section 414(q) amount. The 12-week cap and the hourly-wage limit in subsection (b) are written only for wages. Section 45S(c)(4)(B) excludes state-mandated leave from the credit computation, but it speaks of 'leave', not premiums. Example: an employer pays $40,000 a year for a policy covering 20 employees, 15 of whom earn over about $96,000, that provides only state-mandated paid family leave (as in New York). On the literal text it claims $10,000 (25%) under (a)(1)(B), while the wage option would allow little or nothing for the same coverage. The two options are presented as alternative ways to measure the same incentive for leave given to lower-paid qualifying employees, which shows that the asymmetry is unintended.",
+"who_is_affected": "Employers that insure paid family leave, especially in states with insured mandates (NY, NJ, CA, WA, MA and others) or that cover highly paid staff. Guess: tens of thousands of employers and tens to hundreds of millions of dollars of credit a year.",
+"suggested_fix": "In section 45S(a)(1)(B), insert 'to the extent such premiums are properly allocable to coverage of qualifying employees for family and medical leave not described in subsection (c)(4), and taking into account only premiums attributable to not more than 12 weeks of leave per employee' after 'with respect to such insurance policy'.",
+"confidence": "medium"
+},
+{
+"provision": "26 USC 1400Z-2(d)(2)(B)(i)(I) and (E) (as amended by P.L. 119-21 sec. 70421(c)(4), effective for property acquired after Dec. 31, 2026)",
+"related_provisions": "26 USC 1400Z-1(e)(2); 26 USC 1400Z-1(b)(3); 26 USC 1400Z-2(d)(2)(C)(i); 26 USC 1400Z-2(d)(2)(D)(i)(I)",
+"defect_type": "undefined_or_conflicting_term",
+"quote_main": "the term “applicable start date” means, with respect to any qualified opportunity zone designated under this section, the January 1 following the date on which such qualified opportunity zone was certified and designated by the Secretary under subsection (b)(1)(B).",
+"quote_related": "(or, in the case of a new corporation, such corporation was being organized for purposes of being a qualified opportunity zone business)",
+"explanation": "For stock and partnership interests acquired after 2026, sec. 70421(c)(4)(B) replaces 'December 31, 2017' in (d)(2)(B)(i)(I) and (C)(i) with 'the applicable date'. The new (E) defines that date 'for purposes of this subparagraph', which is (E) itself, not (B) or (C). The definition is the earliest (D)(i)(I) date for QOZ business property 'held by such qualified opportunity zone business', and that date is in turn the zone's applicable start date under 1400Z-1(e)(2). A new corporation or partnership that is 'being organized' and holds no property when the QOF buys its stock, which is the normal case for start-ups, has no applicable date, so the acquisition-date test cannot be applied. Separately, the 1400Z-1(e)(2) definition applies only to zones designated after July 4, 2025 (sec. 70421(b)(4)), and Puerto Rico tracts were deemed designated under (b)(3), not certified under (b)(1)(B). So property bought in 2027-2028 in original zones, which stay designated through 2028, has no applicable start date. Example: a QOF puts $5,000,000 of cash into a newly formed corporation in March 2027 before it buys any property; whether the stock is QOZ stock is indeterminate.",
+"who_is_affected": "QOFs making post-2026 investments in newly organized QOZ businesses or in original (2018) and Puerto Rico zones during 2027-2028. Guess: most new QOF deals, billions of dollars a year.",
+"suggested_fix": "In section 1400Z-2(d)(2)(E), strike 'this subparagraph' and insert 'this paragraph', and add at the end 'In the case of a corporation or partnership which holds no qualified opportunity zone business property at the time of the acquisition, or whose property is in a zone for which no applicable start date is determined under section 1400Z-1(e)(2), the applicable date is the later of December 31, 2017, or the date on which the relevant zone designation took effect.'",
+"confidence": "medium"
+},
+{
+"provision": "26 USC 168(n)(2)(G)",
+"related_provisions": "26 USC 168(k)(2)(E)(i); 26 USC 168(k)(2)(E)(ii); 26 USC 168(n)(2)(A)(iv)",
+"defect_type": "bad_cross_reference",
+"quote_main": "(G) Syndication For purposes of subparagraph (A)(iv), rules similar to the rules of subsection (k)(2)(E)(iii) shall apply.",
+"quote_related": "(ii) Syndication For purposes of subparagraph (A)(ii), if—",
+"explanation": "The same Act (sec. 70301(a)(3)) struck former 168(k)(2)(E)(i), the self-constructed property rule, and redesignated the syndication rule from (E)(iii) to (E)(ii). New section 168(n)(2)(G), which governs the original-use test for qualified production property, still points to '(k)(2)(E)(iii)', which no longer exists. As written, the qualified production property syndication rule incorporates nothing. The heading 'Syndication' shows the target was the provision now numbered (E)(ii). Example: a building placed in service with a lessee manufacturer and sold to a new owner within 3 months has no statutory rule deeming it originally placed in service on the sale date for the (A)(iv) original-use and (A)(vii) placed-in-service tests. The practical effect is limited because lessor-owned property used by a lessee is already excluded, but the cross-reference is plainly broken.",
+"who_is_affected": "Taxpayers electing 100% qualified production property depreciation for factory buildings bought in sale or syndication transactions shortly after first use. Guess: a small number of transactions, but each can involve tens of millions of dollars of basis.",
+"suggested_fix": "In section 168(n)(2)(G), strike 'subsection (k)(2)(E)(iii)' and insert 'subsection (k)(2)(E)(ii)'.",
+"confidence": "high"
+},
+{
+"provision": "26 USC 1202(a)(6)(B)",
+"related_provisions": "26 USC 1202(i)(1)(A); 26 USC 1223(1); 26 USC 1202(b)(4); 26 USC 1202(a)(1)",
+"defect_type": "undefined_or_conflicting_term",
+"quote_main": "the acquisition date for purposes of this section shall be the first day on which such stock was held by the taxpayer determined after the application of section 1223.",
+"quote_related": "(A) such stock shall be treated as having been acquired by the taxpayer on the date of such exchange, and",
+"explanation": "New (a)(6)(B) sets the acquisition date of all stock 'for purposes of this section' at the start of its section 1223 holding period. Subsection (i)(1)(A), also 'for purposes of this section', says stock received for property other than money or stock is acquired 'on the date of such exchange'. In a section 351 exchange, section 1223(1) tacks the holding period of contributed capital or section 1231 assets. Example: an LLC formed in 2021 incorporates in 2026. Under (i)(1)(A) the stock is post-July 4, 2025 stock, with 3/4/5-year tiers and a $15,000,000 cap. Under (a)(6)(B) the tacked portion is pre-enactment stock, needing more than 5 years and carrying a $10,000,000 cap, and hot assets give each share split dates. The 5-year clock may still start in 2026 under (i)(1)(A). The earlier analogous sentences in (a)(3) and (a)(4) applied only 'for purposes of this subsection', so widening the rule to the whole section creates a new direct conflict.",
+"who_is_affected": "Founders and investors in partnerships or LLCs that convert to C corporations after July 4, 2025 (a very common start-up path). Guess: thousands of conversions a year; per-issuer caps differ by $5M per holder.",
+"suggested_fix": "Add at the end of section 1202(a)(6)(B): 'This subparagraph shall not apply to stock acquired in an exchange described in subsection (i)(1), the acquisition date of which shall be determined under subsection (i)(1)(A).'",
+"confidence": "low"
+},
+{
+"provision": "26 USC 45F(c)(4)",
+"related_provisions": "26 USC 448(c)(1); 26 USC 460(e)(2)(A); 26 USC 263A(i)(2); 26 USC 45F(a)(1); 26 USC 45F(b)(1)",
+"defect_type": "trap",
+"quote_main": "(4) Eligible small business The term “eligible small business” means a business that meets the gross receipts test of section 448(c), determined—",
+"quote_related": "(1) In general A corporation or partnership meets the gross receipts test of this subsection for any taxable year",
+"explanation": "The new 50% rate and $600,000 cap for an 'eligible small business' depend on the section 448(c) gross receipts test. By its terms, that test can be met only by 'a corporation or partnership'. Every other provision that imports 448(c) for non-entity taxpayers adds a rule applying the test 'as if each trade or business of such taxpayer were a corporation or partnership' (e.g. 460(e)(2)(A), 263A(i)(2), 471(c)(3)); 45F(c)(4) omits it. Example: a sole proprietor (or single-member LLC) clinic with $3,000,000 of receipts spends $1,000,000 on qualified child care expenditures. On the literal text it gets 40% ($400,000, within the $500,000 cap) instead of the intended 50% ($500,000, within $600,000), a $100,000 difference. The test is also applied to 'a business' while the credit and its section 52 aggregation rules work at the taxpayer level, leaving the unit of measurement unclear.",
+"who_is_affected": "Individuals operating unincorporated businesses (Schedule C/F) and possibly trusts or estates that provide employer child care. Guess: hundreds to a few thousand taxpayers, about $100,000 each at most.",
+"suggested_fix": "Add at the end of section 45F(c)(4): 'In the case of any taxpayer which is not a corporation or a partnership, such gross receipts test shall be applied in the same manner as if each trade or business of such taxpayer were a corporation or partnership.'",
+"confidence": "low"
+},
+{
+"provision": "26 USC 1202(b)(1) and (b)(4) (applicable dollar limit)",
+"related_provisions": "26 USC 1202(b)(4)(A); 26 USC 1202(b)(4)(B)(ii); 26 USC 1202(b)(5)(B)",
+"defect_type": "undefined_or_conflicting_term",
+"quote_main": "the aggregate amount of such gain from dispositions of stock issued by such corporation which may be taken into account under subsection (a) for the taxable year shall not exceed the greater of—",
+"quote_related": "the aggregate amount of eligible gain taken into account by the taxpayer under subsection (a) for the taxable year and attributable to dispositions of stock issued by such corporation and acquired by the taxpayer on or before the applicable date.",
+"explanation": "Paragraph (1) applies one ceiling, 'the applicable dollar limit for the taxable year', to the aggregate gain from all stock of an issuer. Paragraph (4) now defines two different limits that depend on whether 'such stock' was acquired before or after the applicable date. When a holder sells both kinds of stock of the same issuer in one year, the statute does not say whether the aggregate is tested against the $10M limit, the $15M-based limit, or the two applied separately. Example: in 2031 a founder sells pre-enactment shares with $10,000,000 of gain and post-enactment shares with $15,000,000 of gain. The (4)(B) limit is $15M minus $10M of current-year pre-enactment gain, or $5M. The three readings exclude $10M, $5M or $15M of the $25M of gain. The structure of (4)(B)(ii), which coordinates same-year dispositions, implies the separate-application result, but (1) does not say so.",
+"who_is_affected": "Founders and early employees holding both pre- and post-July 4, 2025 QSBS of the same issuer who sell both in one year. Guess: hundreds of taxpayers a year, with up to $5M-$10M of excludable gain at stake each.",
+"suggested_fix": "Amend section 1202(b)(1)(A) to read '(A) the sum of the applicable dollar limits determined under paragraph (4)(A) and (4)(B), each applied only to eligible gain from stock described in such subparagraph, or'.",
+"confidence": "low"
+},
+{
+"provision": "26 USC 56(b)(2)(A)(ii)",
+"related_provisions": "26 USC 174(a)(2)(B); 26 USC 56(b)(2)(C); 26 USC 59(e)(2)(B)",
+"defect_type": "other",
+"quote_main": "in the case of foreign research or experimental expenditures described in section 174(a) and domestic research or experimental expenditures in section 174A(a), shall be amortized ratably over the 10-year period",
+"quote_related": "(B) be allowed an amortization deduction of such expenditures ratably over the 15-year period beginning with the midpoint of the taxable year in which such expenditures are paid or incurred.",
+"explanation": "As rewritten in 2025, the individual AMT adjustment takes 'the amount allowable as a deduction under section ... 174(a)' for foreign R&E, which is already only a 15-year midpoint amortization deduction, and amortizes it over 10 years from the year the expenditures were made. If 'amount' means the expenditure, the AMT recovers foreign R&E faster than the regular tax, the reverse of an AMT adjustment. If it means the annual 174(a) deduction, each year's 1/15 slice has to be re-amortized over a 10-year period that began in an earlier year, which is incoherent. Example: a non-materially-participating partner's $3,000,000 share of foreign R&E produces a $100,000 regular deduction in year 1. The AMT deduction is $300,000 on the first reading (a negative $200,000 adjustment) or $10,000 on the second. Section 56(b)(2) exists to slow recovery for AMT, and 59(e)(2)(B) deliberately leaves foreign R&E out of the optional 10-year writeoff, so a faster AMT recovery is unintended.",
+"who_is_affected": "Individuals, estates and trusts subject to AMT that hold passive interests in partnerships or S corporations incurring foreign R&E. Guess: a few thousand taxpayers and modest dollar amounts.",
+"suggested_fix": "In section 56(b)(2)(A)(ii), strike 'foreign research or experimental expenditures described in section 174(a) and' and add a clause '(iii) in the case of foreign research or experimental expenditures described in section 174(a), shall be amortized as provided in section 174(a)(2)(B).'",
+"confidence": "low"
+},
+{
+"provision": "26 USC 1062(a)",
+"related_provisions": "26 USC 6655(g)(1); 26 USC 6655(d); 26 USC 6654(d); 26 USC 1062(b)(2)(A)",
+"defect_type": "trap",
+"quote_main": "the portion of the net income tax of such taxpayer for the taxable year of the sale or exchange which is equal to the applicable net tax liability shall be paid in 4 equal installments.",
+"quote_related": "(i) the tax imposed by section 11 or subchapter L of chapter 1, whichever applies,",
+"explanation": "Section 1062 lets a seller of farmland to a qualified farmer pay the tax on the gain in 4 annual installments, the first due on the return due date. Nothing in sections 6654 or 6655, or in section 1062, excludes the deferred liability from the 'tax' on which estimated tax installments are computed (6655(g)(1) uses the full section 11 tax). Example: a large C corporation (taxable income of $1M or more in a prior year, so no prior-year safe harbor) sells farmland at a $10,000,000 gain, producing $2,100,000 of tax. To avoid a section 6655 addition it must prepay the full $2,100,000 through quarterly estimated payments during the year of sale, even though section 1062 says three quarters of it is payable in later years. The statute's own design of installments due on later return due dates shows that full prepayment through estimated tax is unintended.",
+"who_is_affected": "Large C corporations (and individuals without a prior-year safe harbor) selling farmland to qualified farmers. Guess: dozens to hundreds of sales a year, with deferral benefits of several hundred thousand dollars each.",
+"suggested_fix": "Add to section 1062(b): 'For purposes of sections 6654 and 6655, the tax for the taxable year of the sale or exchange shall be determined by taking into account only the first installment of the applicable net tax liability, and each later installment shall be treated as tax for the taxable year in which it is due.'",
+"confidence": "low"
+}
+]}

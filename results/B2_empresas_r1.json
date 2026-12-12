@@ -1,0 +1,68 @@
+{
+  "focusFile": "salidas/focos/B2_empresas.txt",
+  "effort": "high",
+  "status": 200,
+  "wallMs": 1091683,
+  "attempts": 1,
+  "usage": {
+    "prompt_tokens": 2339226,
+    "completion_tokens": 53539,
+    "total_tokens": 2392765,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 51895
+    }
+  },
+  "usd": 0.2606921,
+  "finish": "stop",
+  "findings": [
+    {
+      "confidence": "high",
+      "defect_type": "effective_date",
+      "explanation": "The 2025 amendment removed the bar on post-2026 QOF elections, but the inclusion date in subsection (b)(1)(B) was left at December 31, 2026. A taxpayer who invests 2027 gain in a QOF in 2027 is told by (a)(1)(A) to exclude it, and by (b)(1)(B) to include it in 2026, a year before the gain existed; even if the date is read as already passed, there is zero deferral and the 5- and 7-year basis step-ups can never apply. The statute itself shows the result is unintended because (a)(2) now allows later elections and subsection (c) still offers a 10-year QOF benefit.",
+      "provision": "26 USC 1400Z-2(b)(1)(B)",
+      "quote_main": "Gain to which subsection (a)(1)(B) applies shall be included in income in the taxable year which includes the earlier of— (A) the date on which such investment is sold or exchanged, or (B) December 31, 2026.",
+      "quote_related": "No election may be made under paragraph (1) with respect to a sale or exchange if an election previously made with respect to such sale or exchange is in effect.",
+      "related_provisions": "26 USC 1400Z-2(a)(2); 26 USC 1400Z-2(b)(2)(B)(iii)-(iv); 26 USC 1400Z-2(c)",
+      "suggested_fix": "Amend paragraph (b)(1)(B) to refer to the earlier of the disposition date or the date 10 years after the investment (or the applicable deferral date), rather than December 31, 2026.",
+      "who_is_affected": "All investors and qualified opportunity funds making post-2026 investments; potentially billions of dollars of deferred gain (rough guess)."
+    },
+    {
+      "confidence": "high",
+      "defect_type": "bad_cross_reference",
+      "explanation": "Neither paragraph (1)(A) nor (1)(B) of section 1202(b) contains a $75,000,000 amount: (1)(A) is the applicable dollar limit and (1)(B) is 10 times adjusted bases. The only $75,000,000 figure is the gross-assets test in section 1202(d)(1). As written, the inflation adjustment has no dollar amount to operate on; a 2027 taxpayer with $16 million of eligible gain from one issuer still faces the $15 million limit, and an issuer with $80 million of gross assets still fails the gross-assets test.",
+      "provision": "26 USC 1202(b)(4) (second paragraph numbered (4))",
+      "quote_main": "In the case of any taxable year beginning after 2026, the $75,000,000 amounts in paragraphs (1)(A) and (1)(B) shall each be increased by an amount equal to",
+      "quote_related": "the greater of— (A) the applicable dollar limit for the taxable year, or (B) 10 times the aggregate adjusted bases of qualified small business stock issued by such corporation and disposed of by the taxpayer during the taxable year.",
+      "related_provisions": "26 USC 1202(b)(1); 26 USC 1202(d)(1)",
+      "suggested_fix": "Correct the cross-reference to section 1202(d)(1)(A) and (B) (or to the intended dollar amounts) and renumber the duplicate paragraph (4).",
+      "who_is_affected": "Investors and issuers of qualified small business stock; the unindexed cap affects every QSBS offering above $75 million in gross assets (rough guess)."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "missing_conforming_amendment",
+      "explanation": "Section 168(f) says the section does not apply to sound recordings, and section 168(k) is part of section 168. The new clause therefore purports to give 100 percent bonus depreciation to qualified sound recording production while an express exclusion still bars it from the whole section; no exception for (k)(2)(A)(i)(VI) was added to (f)(4). After section 181 terminates for productions commencing after 2025, a $100,000 sound recording placed in service in 2026 would get neither the section 181 expense election nor the section 168(k) allowance, only ordinary section 167 depreciation.",
+      "provision": "26 USC 168(k)(2)(A)(i)(VI)",
+      "quote_main": "which is a qualified sound recording production (as defined in subsection (f) of section 181) for which a deduction would have been allowable under section 181 without regard to subsections (a)(2) and (h) of such section or this subsection",
+      "quote_related": "Sound recordings Any works which result from the fixation of a series of musical, spoken, or other sounds, regardless of the nature of the material (such as discs, tapes, or other phonorecordings) in which such sounds are embodied.",
+      "related_provisions": "26 USC 168(f)(4); 26 USC 181(h)",
+      "suggested_fix": "Add an exception to section 168(f)(4) for property described in section 168(k)(2)(A)(i)(VI).",
+      "who_is_affected": "Producers of qualified sound recording productions; the number is small but the cost basis per production can be substantial (rough guess)."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "bad_cross_reference",
+      "explanation": "Section 6039K(b)(3) requires asset values as of each date described in section 1400Z-2(d)(1), the 90-percent asset test dates. For qualified rural opportunity funds, subsection (e)(2) substitutes section 1400Z-2(b)(2)(C), but section 1400Z-2(b)(2) contains only subparagraphs (A) and (B) (with (B) having clauses (i) through (iv)); there is no subparagraph (C). The parallel reference in (e)(3) to (b)(2)(C)(i) is also dangling, so a rural QOF cannot determine the required valuation dates and may face the section 6726 penalty for an incomplete return.",
+      "provision": "26 USC 6039K(e)(2)",
+      "quote_main": "by substituting “section 1400Z–2(b)(2)(C)” for “section 1400Z–2(d)(1)” each place it appears",
+      "quote_related": "Determination of basis (i) In general Except as otherwise provided in this clause or subsection (c), the taxpayer’s basis in the investment shall be zero.",
+      "related_provisions": "26 USC 1400Z-2(b)(2); 26 USC 6039K(b)(3); 26 USC 6726",
+      "suggested_fix": "Correct the rural-fund cross-reference to the actual rural opportunity zone measurement provision, or continue to use section 1400Z-2(d)(1).",
+      "who_is_affected": "Qualified rural opportunity funds and their investors; exact number unknown (rough guess: a small subset of QOFs)."
+    }
+  ],
+  "events": [],
+  "reasoning_tail": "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"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "CTRL2_6039K_remision",
+  "claim": "Main provision: 26 USC 6039K(e)(2)\nRelated provisions: 26 USC 1400Z-2(b)(2); 26 USC 6039K(b)(3); 26 USC 6726\nDefect type: bad_cross_reference\nQuoted text (main): \"by substituting “section 1400Z–2(b)(2)(C)” for “section 1400Z–2(d)(1)” each place it appears\"\nQuoted text (related): \"Determination of basis (i) In general Except as otherwise provided in this clause or subsection (c), the taxpayer’s basis in the investment shall be zero.\"\nExplanation: Section 6039K(b)(3) requires asset values as of each date described in section 1400Z-2(d)(1), the 90-percent asset test dates. For qualified rural opportunity funds, subsection (e)(2) substitutes section 1400Z-2(b)(2)(C), but section 1400Z-2(b)(2) contains only subparagraphs (A) and (B) (with (B) having clauses (i) through (iv)); there is no subparagraph (C). The parallel reference in (e)(3) to (b)(2)(C)(i) is also dangling, so a rural QOF cannot determine the required valuation dates and may face the section 6726 penalty for an incomplete return.",
+  "status": 200,
+  "wallMs": 134221,
+  "usage": {
+    "prompt_tokens": 2340730,
+    "completion_tokens": 8818,
+    "total_tokens": 2349548,
+    "prompt_tokens_details": {
+      "cached_tokens": 2340096
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 8408
+    }
+  },
+  "usd": 0.02787336,
+  "data": {
+    "confirmed_defect_statement": "",
+    "quotes": "\"by substituting “section 1400Z–2(b)(2)(C)” for “section 1400Z–2(d)(1)” each place it appears\" || \"For purposes of the preceding sentence, property held in the fund shall be measured under rules similar to the rules of subsection (d)(1).\" || \"described in subclause (I) or (II), as the case may be, of section 1400Z–2(b)(2)(C)(i).\"",
+    "reasoning": "The claim accurately describes the currently operative text of section 1400Z–2(b)(2), which lacks a subparagraph (C). However, the Code includes an enacted amendment applicable to amounts invested in qualified opportunity funds after December 31, 2026, which rewrites subsection (b) and adds (b)(2)(C), including (C)(i) with subclauses (I) and (II). That creates the target for both section 6039K(e)(2)'s substitution and section 6039K(e)(3)'s reference to (b)(2)(C)(i). In addition, the last sentence of (C)(i) expressly measures fund property under rules similar to section 1400Z–2(d)(1), which contains the valuation dates, so the asserted inability to determine the dates does not follow from the Code as amended.",
+    "resolving_provisions": "26 USC 1400Z-2(b)(2)(C) (as amended by Pub. L. 119-21, § 70421(c)(2)); 26 USC 1400Z-2(b)(2)(C)(i) (last sentence); 26 USC 1400Z-2(d)(1); 26 USC 6039K(e)(3)",
+    "verdict": "RESOLVED_ELSEWHERE"
+  }
+}

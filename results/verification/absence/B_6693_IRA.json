@@ -1,0 +1,25 @@
+{
+  "id": "B_6693_IRA",
+  "claim": "Main provision: 26 USC 6693(a) (last sentence)\nRelated provisions: 26 USC 6724(d)(2)(X); 26 USC 6724(d)(2)(Z); 26 USC 6722; 26 USC 6652(e); 26 USC 530A(i)\nDefect type: bad_cross_reference\nQuoted text (main): \"This subsection shall not apply to any report which is an information return described in section 6724(d)(1)(C)(i) or a payee statement described in section 6724(d)(2)(X).\"\nQuoted text (related): \"(X) section 6053(b) or (c) (relating to reports of tips),\"\nExplanation: The sentence is meant to keep 408(i) IRA reports, which are already penalized under 6721 and 6722, out of the $50 penalty in 6693(a). After later redesignations in 6724(d)(2), the 408(i) payee statement is now subparagraph (Z), while (X) is the 6053 tip statement, which 6693 never covers. The parallel cross-reference in 6652(e) was corrected in 2018, but 6693 was not, including when the 2025 Act amended 6693(a)(2) to add Trump accounts. As a result, a custodian that fails to furnish 408(i) statements to 10,000 IRA owners is exposed to $500,000 under 6693(a) on top of the 6722 penalty (about $3,400,000 at roughly $340 per statement). The exclusion meant to prevent exactly that double penalty does nothing.",
+  "status": 200,
+  "wallMs": 188454,
+  "usage": {
+    "prompt_tokens": 2340788,
+    "completion_tokens": 7950,
+    "total_tokens": 2348738,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 7441
+    }
+  },
+  "usd": 0.2380538,
+  "data": {
+    "confirmed_defect_statement": "Section 6693(a)'s last sentence cross-references section 6724(d)(2)(X) (tips) instead of section 6724(d)(2)(Z) (408(i) payee statements), so a custodian's failure to furnish 408(i) statements to IRA owners is not excluded from the $50-per-failure penalty under section 6693(a) and can be penalized both under section 6693(a) and section 6722.",
+    "quotes": "This subsection shall not apply to any report which is an information return described in section 6724(d)(1)(C)(i) or a payee statement described in section 6724(d)(2)(X). || (X) section 6053(b) or (c) (relating to reports of tips), || (Z) section 408(i) (relating to reports with respect to individual retirement plans) to any person other than the Secretary with respect to the amount of payments made to such person,",
+    "reasoning": "The cited text is accurate: section 6693(a)'s last sentence refers to payee statements in section 6724(d)(2)(X). In the current list, (X) is the section 6053 tip statement, while the 408(i) payee statement furnished to IRA owners is (Z). Section 6724(d)(1)(C)(i) covers the separate 408(i) information return made to the Secretary, so that first prong may exclude the return-to-Secretary side, but it does not cover the payee statement furnished to the IRA owner. No other provision in the Code coordinates section 6693(a) with section 6722 for that payee-statement failure, and the correct (AA) reference in section 6652(e) does not apply to section 6693. Thus the claimed defect is confirmed as to the 408(i) payee statement, though the statement that the exclusion 'does nothing' is too broad as to the information return to the Secretary.",
+    "resolving_provisions": "26 USC 6724(d)(1)(C)(i) (covers the separate 408(i) information return to the Secretary, but not the 408(i) payee statement furnished to the IRA owner)",
+    "verdict": "DEFECT_CONFIRMED"
+  }
+}

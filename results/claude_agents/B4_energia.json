@@ -1,0 +1,145 @@
+{"findings": [
+{
+"provision": "26 USC 45Y(h)",
+"related_provisions": "26 USC 48E(i); 26 USC 25D(d)(1), (2) and (4); 26 USC 45Y(d)(4); 26 USC 48E(e)(4)",
+"defect_type": "bad_cross_reference",
+"quote_main": "No credit shall be determined under this section with respect to any production of electricity during the taxable year with respect to property described in paragraph (1) or (4) of section 25D(d)",
+"quote_related": "The term “qualified solar water heating property expenditure” means an expenditure for property to heat water for use in a dwelling unit located in the United States",
+"explanation": "Both new denials (45Y(h) and the identical 48E(i), each headed 'wind and solar leasing arrangements') identify the targeted property by cross-reference to paragraphs (1) and (4) of section 25D(d). But 25D(d)(1) is solar WATER HEATING property; residential solar ELECTRIC property is 25D(d)(2) (25D(d)(4) is small wind). A solar water heater generates no electricity and can never be a 45Y/48E qualified facility, so the solar half of both denials is a nullity, while leased rooftop photovoltaic systems, the actual target, remain fully creditable. Example: a third-party owner installs a $30,000 rooftop PV system leased to a homeowner and placed in service in 2027; it still earns a 48E credit of $9,000 (30%) to $15,000 (with energy-community and domestic-content adders), while a leased residential wind turbine is denied. The headings, the pairing with small wind (the other electricity-generating 25D category) and the 'lessee' substitution show that paragraph (2) was intended.",
+"who_is_affected": "Residential solar lease/third-party-ownership providers and their tax-equity investors (and the Treasury); residential TPO solar is several billion dollars of installations per year, so roughly $1-3 billion of credits per year through the wind/solar termination window (estimate).",
+"suggested_fix": "In sections 45Y(h) and 48E(i), strike “paragraph (1) or (4) of section 25D(d)” and insert “paragraph (2) or (4) of section 25D(d)”.",
+"confidence": "high"
+},
+{
+"provision": "26 USC 50(a)(4)",
+"related_provisions": "26 USC 6418(a); 26 USC 6418(g)(3); 26 USC 7701(a)(51)(D)(i)(II); 26 USC 6417(e); 26 USC 48E(d)(6)(B)",
+"defect_type": "loophole",
+"quote_main": "means any taxpayer who has been allowed a credit under section 48E(a) for any taxable year beginning after the date which is 2 years after the date of enactment of this paragraph",
+"quote_related": "the transferee taxpayer specified in such election (and not the eligible taxpayer) shall be treated as the taxpayer for purposes of this title with respect to such credit (or such portion thereof)",
+"explanation": "The new 100% recapture applies only to an applicable payment 'made by a specified taxpayer' within 10 years after 'such taxpayer placed in service' the 48E property, and a specified taxpayer is one 'allowed a credit under section 48E(a)'. When the project owner sells its 48E credit under 6418, the transferee and not the owner is treated as the taxpayer with respect to the credit, so the owner, which placed the property in service and later pays a specified foreign entity under an effective-control O&M or licensing contract, was never 'allowed' the credit, and the transferee, which was allowed it, neither placed the property in service nor made the payment. Example: an owner places a $200m storage project in service in 2028, sells the $60m credit to a bank, and in 2030 signs an exclusive O&M contract with a Chinese-controlled firm: nobody owes the $60m recapture, whereas an owner that kept the credit, or a tax-exempt using 6417 (whose credit 6417(e) deems 'allowed'), would. The same Act renumbered the cross-reference in 6418(g)(3) but extended the transferee basis and notification rules only to dispositions and cessations, not to applicable payments, and 50(a)(5) shows applicable payments were meant to be fully integrated into recapture; the same gap arises for partnership-owned projects (partners are allowed the credit, the partnership makes the payment).",
+"who_is_affected": "Utility-scale 48E projects placed in service from mid-2027 that monetize credits by transfer or partnership allocation (the large majority); tens of billions of dollars of credits fall outside the anti-foreign-control clawback (estimate).",
+"suggested_fix": "Amend 50(a)(4)(C) to read “any taxpayer who has been allowed a credit under section 48E(a), or who placed in service property with respect to which such a credit was determined (including a credit transferred under section 6418 or allocated to partners or shareholders), for any taxable year beginning after ...”, and add “or an applicable payment described in paragraph (4) is made” to section 6418(g)(3)(B).",
+"confidence": "medium"
+},
+{
+"provision": "26 USC 6695B(a)(3)",
+"related_provisions": "26 USC 6417(a), (d)(1)(D), (d)(6) and (e); 26 USC 6662(m); 26 USC 6662(d)(2); 26 USC 7701(a)(52)(D)(iii)",
+"defect_type": "loophole",
+"quote_main": "resulted in the disallowance of an applicable energy credit (as defined in section 6662(m)(2)) and an understatement of income tax (within the meaning of section 6662(d)(2)) for the taxable year",
+"quote_related": "In the case of an applicable entity which made an election under subsection (a) with respect to an applicable credit for which there is a disallowance described in section 6662(m)(2), subparagraph (A) shall apply with respect to any excessive payment",
+"explanation": "The new supplier-certification penalty (and the reduced 1% substantial-understatement threshold in 6662(m)) is triggered only by an 'understatement of income tax' under 6662(d)(2), which is computed on tax shown on the return. When the buyer takes its 45X, 45Y or 48E credit by elective payment, the credit becomes 'a payment against the tax' and is reduced to zero (6417(a), (e)); an overstated material-assistance cost ratio then produces an 'excessive payment' under 6417(d)(6), never an understatement. Example: a supplier falsely certifies that $40m of battery cells were not made by a prohibited foreign entity; a municipal utility (or a taxable 45X manufacturer that elected direct pay under 6417(d)(1)(D)) receives a $30m payment that is later disallowed: no 6695B penalty can be imposed on the supplier, whereas the identical false certification given to a taxable buyer that claims the credit triggers 6695B and 6662(m). 6417(d)(6)(D), enacted by the same Act, expressly contemplates 6662(m)(2) disallowances for elective-payment entities, showing Congress meant the new penalty regime to reach them.",
+"who_is_affected": "Suppliers of components to tax-exempt, governmental, cooperative and 45X direct-pay claimants; 45X direct-pay claims alone run to billions of dollars a year (estimate).",
+"suggested_fix": "In section 6695B(a)(3), insert “or an excessive payment (within the meaning of section 6417(d)(6)(C))” after “an understatement of income tax (within the meaning of section 6662(d)(2))”, and measure the threshold by reference to the sum of the two.",
+"confidence": "medium"
+},
+{
+"provision": "26 USC 45X(b)(3)(D)",
+"related_provisions": "26 USC 7701(a)(52)(A)(ii) and (C)(i)(II); 26 USC 45X(c)(1)(C); 26 USC 45X(b)(3)(A)",
+"defect_type": "loophole",
+"quote_main": "This section shall not apply to any wind energy component produced and sold after December 31, 2027.",
+"quote_related": "in the case of any wind energy component (as such term is defined in section 45X(c)(4)(A)) which is sold—",
+"explanation": "The wind termination applies only to components 'produced and sold' after 2027, so a blade, nacelle, tower, offshore foundation or offshore wind vessel produced in 2027 and sold in 2028-2032 is not terminated (full credit through 2029, then the general 75/50/25% phase-out). At the same time the prohibited-foreign-entity material-assistance rule imported by 45X(c)(1)(C) supplies a threshold for wind components only if 'sold' during calendar 2026 (85%) or 2027 (90%); for a sale in 2028 or later there is no 'threshold percentage applicable under subparagraph (C)', so no cost ratio can be 'less than' it and the component can never contain material assistance. Example: nacelles for 3.5 MW turbines produced in December 2027 and sold in March 2028 earn $175,000 each (5 cents x 3,500,000 W) even if all their direct material costs come from a prohibited foreign entity, while the same nacelle sold in December 2027 needed a 90% non-PFE ratio; a related offshore wind vessel finished in 2027 and sold in 2028 earns 10% of its price with no PFE test. The threshold table stopping at 2027 shows the drafters assumed no wind component would be creditable after 2027, so both the stockpiling route and the PFE escape are unintended.",
+"who_is_affected": "US wind component and offshore-vessel manufacturers (a few dozen firms); potentially hundreds of millions to over $1 billion of credits (estimate).",
+"suggested_fix": "In section 45X(b)(3)(D), strike “produced and sold after December 31, 2027” and insert “produced after December 31, 2027, or sold after December 31, 2027”.",
+"confidence": "medium"
+},
+{
+"provision": "26 USC 7701(a)(52)(D)(iv)(II)(aa)",
+"related_provisions": "26 USC 45Y(b)(1)(E) (material assistance); 26 USC 48E(b)(6); 26 USC 48E(c)(3); 26 USC 7701(a)(52)(D)(v)(I)",
+"defect_type": "effective_date",
+"quote_main": "placed into service before January 1, 2030 (or, in the case of an applicable facility, as defined in section 45Y(d)(4)(B), before January 1, 2028) in a facility the construction of which began before August 1, 2025, or",
+"quote_related": "The term “qualified facility” shall not include any facility for which construction begins after December 31, 2025, if the construction of such facility includes any material assistance from a prohibited foreign entity (as defined in section 7701(a)(52)).",
+"explanation": "The existing-binding-contract election removes pre-June 16, 2025 contract costs from the material assistance cost ratio only for property placed in service 'in a facility the construction of which began before August 1, 2025'. But the material-assistance disqualifications for 45Y and 48E reach only facilities, interconnection property and energy storage whose construction begins after December 31, 2025 (45Y(b)(1)(E), 48E(b)(6), 48E(c)(3)). Any facility meeting item (aa) is therefore never subject to the cost-ratio test, and any facility subject to the test can never meet item (aa): the exception, including its special January 1, 2028 deadline for wind and solar 'applicable facilities', can never operate. Example: a developer signed a binding contract in May 2025 for $50m of inverters and transformers for a storage project that begins construction in March 2026; those costs must be counted in its ratio against the 55% storage threshold, although this is exactly the case the election describes. The anti-stockpiling directive in clause (v)(I) and the wind/solar parenthetical show Congress expected the exception to have effect.",
+"who_is_affected": "Developers of 45Y/48E generation and storage projects beginning construction in 2026 or later that rely on supply contracts signed before June 16, 2025; plausibly many GW and hundreds of millions of dollars of credits (estimate).",
+"suggested_fix": "In section 7701(a)(52)(D)(iv)(II)(aa), strike “began before August 1, 2025” and insert “began before [a date after December 31, 2025, such as January 1, 2027]”.",
+"confidence": "medium"
+},
+{
+"provision": "26 USC 45X(b)(3)(A)",
+"related_provisions": "26 USC 45X(b)(3)(C); 26 USC 45X(c)(1)(A)(v); 26 USC 45X(b)(1)(M)",
+"defect_type": "other",
+"quote_main": "Subject to subparagraphs (C) and (D), in the case of any eligible component sold after December 31, 2029, the amount determined under this subsection with respect to such component shall be equal to the product of—",
+"quote_related": "In the case of any applicable critical mineral (other than metallurgical coal) produced after December 31, 2030, the amount determined under this subsection with respect to such mineral shall be equal to the product of—",
+"explanation": "Before 2025, 45X(b)(3)(C) said the general phase-out 'shall not apply' to applicable critical minerals; Pub. L. 119-21 struck that exclusion and substituted a separate production-date phase-out for minerals beginning with production after 2030 (75% in 2031, 50% in 2032, 25% in 2033). Because critical minerals are 'eligible components' and (A) is merely 'subject to' (C), the general sale-date phase-out now also applies to every mineral not covered by (C), i.e. minerals produced in or before 2030 and sold after 2029. Example: lithium hydroxide produced and sold in 2030 gets 75% of the 10% credit instead of 100%; lithium produced in December 2030 and sold in January 2032 gets 25% under (A), while lithium produced in January 2031 and sold in January 2032 gets 75% under (C), so later production earns more, and if (A) and (C) are applied cumulatively the 2031-2033 percentages are cut again. The new mineral-specific schedule starting only with 2031 production shows that 2030 production was meant to receive the full credit.",
+"who_is_affected": "Domestic processors of applicable critical minerals (lithium, nickel, cobalt, graphite, rare earths, etc.); credit equals 10% of production costs, so plausibly hundreds of millions of dollars for 2030-2033 (estimate).",
+"suggested_fix": "In section 45X(b)(3)(A), insert “(other than an applicable critical mineral)” after “in the case of any eligible component”.",
+"confidence": "medium"
+},
+{
+"provision": "26 USC 48(a)(2)(C)",
+"related_provisions": "26 USC 48(a)(2)(A); 26 USC 48(a)(15); 26 USC 48(a)(9)(A)(i); 26 USC 45V(c)(3)(C)",
+"defect_type": "undefined_or_conflicting_term",
+"quote_main": "For purposes of energy property described in subparagraph (A)(ii), the energy percentage applicable to such property pursuant to such subparagraph shall not be increased or otherwise adjusted by any provision of this section.",
+"quote_related": "in the case of a facility which is designed and reasonably expected to produce qualified clean hydrogen which is described in subparagraph (D) of such section, 6 percent.",
+"explanation": "For property whose construction begins on or after June 16, 2025, Pub. L. 119-21 cut the residual rate in 48(a)(2)(A)(ii) to 0 percent for 'any energy property to which clause (i) does not apply' and added (C), which forbids that percentage from being 'increased or otherwise adjusted by any provision of this section'. Property of a specified clean hydrogen production facility is merely 'treated as energy property' by 48(a)(15) and is not listed in (2)(A)(i), and the opening of (2)(A) excepts only paragraphs (6) and (7), not (15); on the text it falls into the 0% bucket, and (C) blocks both the 48(a)(15)(A)(ii) rates (1.2% to 6%) and the 5x increase in 48(a)(9), itself 'determined after the application of ... paragraph (15)'. Yet the same Act kept 45V (and so the 48(a)(15) election, which incorporates 45V(c)(3)) open for facilities beginning construction before 2028. Example: a $500m electrolytic hydrogen plant beginning construction in 2026 that elects 48 gets either $150m (6% x 5) or $0 depending on which provision is read as controlling.",
+"who_is_affected": "Clean hydrogen projects beginning construction between June 16, 2025 and December 31, 2027 that elect the investment credit; a few dozen projects with billions of dollars of eligible basis (estimate).",
+"suggested_fix": "In section 48(a)(2)(A), strike “paragraphs (6) and (7)” and insert “paragraphs (6), (7), and (15)”, and in section 48(a)(2)(C) insert “(other than property treated as energy property under paragraph (15))” after “subparagraph (A)(ii)”.",
+"confidence": "low"
+},
+{
+"provision": "26 USC 40A(d)(3)(C)",
+"related_provisions": "26 USC 40A(b)(4)(A); 26 USC 40A(d)(3)(A) and (B); 26 USC 6418(f)(1)(A)(xii)",
+"defect_type": "missing_conforming_amendment",
+"quote_main": "then there is hereby imposed on such person a tax equal to 10 cents a gallon for each gallon of such agri-biodiesel.",
+"quote_related": "The small agri-biodiesel producer credit of any eligible small agri-biodiesel producer for any taxable year is 20 cents for each gallon of qualified agri-biodiesel production of such producer.",
+"explanation": "Pub. L. 119-21 doubled the small agri-biodiesel producer credit from 10 to 20 cents a gallon (and extended it through 2026 and made it transferable), but the recapture tax imposed when the fuel is not used for a qualifying purpose still reads '10 cents a gallon'. The other two recapture taxes in the same paragraph are pegged to 'the rate applicable under subsection (b)(1)(A)' and '(b)(2)(A)', showing the design is full recapture of the credit. Example: a producer claims $3,000,000 on the 15,000,000-gallon cap; if the fuel is diverted to a non-qualifying use, the recapture tax is only $1,500,000, leaving $1,500,000 of credit for non-qualifying fuel.",
+"who_is_affected": "Small agri-biodiesel producers (under 60 million gallons capacity) and downstream users that divert fuel; tens of producers, at most tens of millions of dollars a year (estimate).",
+"suggested_fix": "In section 40A(d)(3)(C), strike “10 cents a gallon” and insert “the rate applicable under subsection (b)(4)(A)”.",
+"confidence": "high"
+},
+{
+"provision": "26 USC 6418(f)(1)(A)(xii)",
+"related_provisions": "26 USC 87(2); 26 USC 6418(a) and (b); 26 USC 196(c)(11); 26 USC 40A(a)(3)",
+"defect_type": "undefined_or_conflicting_term",
+"quote_main": "So much of the biodiesel fuels credit determined under section 40A which consists of the small agri-biodiesel producer credit determined under subsection (b)(4) of such section.",
+"quote_related": "the biodiesel fuels credit determined with respect to the taxpayer for the taxable year under section 40A(a), and",
+"explanation": "The small agri-biodiesel producer credit is the only 6418 eligible credit whose amount must be included in gross income (section 87(2)). Section 6418 was written for non-includible credits: the transferee '(and not the eligible taxpayer)' is treated as 'the taxpayer for purposes of this title with respect to such credit', the cash price is excluded from the seller's income and is not deductible by the buyer, and nothing coordinates with section 87. Read literally, the 87 inclusion moves to the transferee: on a $3,000,000 credit sold for $2,760,000, the buyer includes $3,000,000 (about $630,000 of tax at 21%) and loses about $390,000, while the producer receives $2,760,000 tax-free instead of netting about $2,370,000 had it used the credit; read the other way, the producer includes $3,000,000 although the cash it received is excluded. Either way the result depends on an unresolved conflict that the Act did not address when it made this credit transferable (and the 196(c) deduction for expired includible credits raises the same question).",
+"who_is_affected": "Small agri-biodiesel producers and credit buyers for 2025-2026 fuel; tens of producers, tens of millions of dollars (estimate).",
+"suggested_fix": "Add to section 87: “In the case of any credit (or portion thereof) transferred under section 6418, paragraph (2) shall apply to the eligible taxpayer and not to the transferee taxpayer, and the amount so included shall be reduced by the amount of any consideration excluded under section 6418(b)(2).”",
+"confidence": "medium"
+},
+{
+"provision": "26 USC 48E(e)(4)(A)",
+"related_provisions": "26 USC 48E(b)(1)(B); 26 USC 48E(b)(6); 26 USC 48E(e)(4)(C); 26 USC 45Y(d)(4)(A)",
+"defect_type": "loophole",
+"quote_main": "This section shall not apply to any qualified property placed in service by the taxpayer after December 31, 2027, which is part of an applicable facility.",
+"quote_related": "The terms “qualified facility” and “qualified interconnection property” shall not include any facility or property the construction, reconstruction, or erection of which begins after December 31, 2025",
+"explanation": "The 48E qualified investment for a facility is the basis of 'qualified property' plus expenditures for qualified interconnection property of facilities up to 5 MW (48E(b)(1)(B)). The wind/solar termination switches off only 'qualified property', a defined term (48E(b)(2)) that does not include interconnection property, which is owned by the utility and enters the credit base as expenditures; the facility itself remains a qualified facility. The same Act shows the drafters knew the two are distinct, naming both expressly in 48E(b)(6), whereas 45Y(d)(4) terminates the whole 'applicable facility'. Example: a 5 MW solar facility that begins construction in 2027 and is placed in service in 2028 gets no credit on its panels, but its $1,000,000 utility upgrade still yields a $300,000-$500,000 48E credit.",
+"who_is_affected": "Developers of small (5 MW or less) wind and solar facilities placed in service after 2027; likely tens of millions of dollars a year (estimate).",
+"suggested_fix": "In section 48E(e)(4)(A), insert “, or to any expenditure for qualified interconnection property in connection with an applicable facility placed in service after December 31, 2027” before the period.",
+"confidence": "low"
+},
+{
+"provision": "26 USC 50(a)(2)(E)",
+"related_provisions": "26 USC 48E(d)(1); 26 USC 48E(e)(4); 26 USC 6418(g)(4)",
+"defect_type": "bad_cross_reference",
+"quote_main": "Rules similar to the rules of this paragraph shall apply in cases where qualified progress expenditures were taken into account under the rules referred to in section 48(b), 48A(b)(3), 48B(b)(3), 48C(b)(2), 48D(b)(5), or 48E(e).",
+"quote_related": "Certain progress expenditure rules made applicable Rules similar to the rules of subsections (c)(4) and (d) of section 46",
+"explanation": "Every other cite in this list points to the progress-expenditure rule of the relevant credit, but the 48E progress-expenditure rule is in 48E(d)(1); 48E(e) is the phase-out subsection, now containing the 2025 wind/solar termination in (e)(4), and refers to no progress-expenditure rules. As a result there is no statutory recapture of 48E credits taken on qualified progress expenditures when the property never becomes creditable. The 2025 termination makes this concrete: a wind farm with a multi-year build that claims 48E progress-expenditure credits on 2026-2027 spending and is then placed in service in 2028 (after December 31, 2027) is outside 48E under (e)(4), yet 50(a)(2) cannot recapture the credits already taken (e.g., 30% of $300m of progress expenditures, $90m). Section 50(a) was amended by the same Act without correcting the cite.",
+"who_is_affected": "Large wind, solar and other 48E projects with construction periods of 2 years or more that elect progress-expenditure treatment; potentially hundreds of millions of dollars (estimate).",
+"suggested_fix": "In section 50(a)(2)(E), strike “48E(e)” and insert “48E(d)(1)”.",
+"confidence": "medium"
+},
+{
+"provision": "26 USC 45Q(b)(1)(A)",
+"related_provisions": "26 USC 45Q(a)(3); 26 USC 45Q(h)(1); Pub. L. 119-21, sec. 70522(d)(2) (effective date)",
+"defect_type": "effective_date",
+"quote_main": "for any taxable year beginning in a calendar year after 2024 and before 2027, $17, and",
+"quote_related": "",
+"explanation": "The 2025 rewrite of 45Q(b)(1)(A) applies (under the uncodified effective date in sec. 70522(d)(2)) to facilities or equipment placed in service after July 4, 2025, and it states the base amount only for taxable years beginning in a calendar year after 2024 (prior text covered taxable years beginning after 2016). A fiscal-year taxpayer whose taxable year began, for example, October 1, 2024 and which places new carbon capture equipment in service between July 5 and September 30, 2025 is governed by the amended text, but no applicable dollar amount exists for a taxable year beginning in calendar 2024, so its section 45Q(a)(3) credit for that year is zero (e.g., 100,000 tons at $85 with the wage bonus = $8.5m lost). The continuous year coverage of the provision before and after the amendment shows no gap was intended.",
+"who_is_affected": "Fiscal-year owners of carbon capture equipment placed in service in the July-September 2025 window; very few taxpayers, up to several million dollars each (estimate).",
+"suggested_fix": "In section 45Q(b)(1)(A)(i), strike “after 2024” and insert “after 2016”.",
+"confidence": "medium"
+},
+{
+"provision": "26 USC 6435",
+"related_provisions": "26 USC 6427(l)(1) and (i); 26 USC 4082(a); 26 USC 6675",
+"defect_type": "loophole",
+"quote_main": "the Secretary shall pay to such person an amount (without interest) equal to the tax described in subsection (b)(2)(A) with respect to such diesel fuel or kerosene.",
+"quote_related": "an amount equal to the aggregate amount of tax imposed on such fuel under section 4041 or 4081, as the case may be, reduced by any payment made to the ultimate vendor under paragraph (4)(C)(i)",
+"explanation": "New 6435 refunds the 4081 tax previously paid on diesel or kerosene that is later removed from a terminal as indelibly dyed (exempt) fuel, and bars the refund only if that tax was already 'credited or refunded'. Section 6427(l)(1) separately refunds to the ultimate purchaser the 'aggregate amount of tax imposed' on diesel used in a nontaxable use (which the dyed fuel will be), reduced only by vendor payments under (l)(4)(C)(i), not by 6435 payments; if the 6435 claim is paid first, nothing in either section bars the second refund of the same tax. 6435 also has no claim-period rule comparable to 6427(i), so claims are not time-limited. Example: 100,000 gallons on which $24,400 of diesel tax was paid can produce a $24,400 refund to the terminal remover under 6435 and another $24,400 to a farm user under 6427(l).",
+"who_is_affected": "Fuel terminal operators and nontaxable-use purchasers of re-dyed fuel; probably small amounts in practice (guess).",
+"suggested_fix": "Add to section 6435: “No payment shall be made under section 6427 with respect to any fuel for which a payment is made under this section, and rules similar to the rules of section 6427(i)(1) shall apply to claims under this section.”",
+"confidence": "low"
+}
+]}

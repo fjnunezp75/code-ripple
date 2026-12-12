@@ -1,0 +1,25 @@
+{
+  "id": "I_7701a52_excepcion",
+  "claim": "Main provision: 26 USC 7701(a)(52)(D)(iv)(II)(aa)\nRelated provisions: 26 USC 45Y(b)(1)(E) (material assistance); 26 USC 48E(b)(6); 26 USC 48E(c)(3); 26 USC 7701(a)(52)(D)(v)(I)\nDefect type: effective_date\nQuoted text (main): \"placed into service before January 1, 2030 (or, in the case of an applicable facility, as defined in section 45Y(d)(4)(B), before January 1, 2028) in a facility the construction of which began before August 1, 2025, or\"\nQuoted text (related): \"The term “qualified facility” shall not include any facility for which construction begins after December 31, 2025, if the construction of such facility includes any material assistance from a prohibited foreign entity (as defined in section 7701(a)(52)).\"\nExplanation: The existing-binding-contract election removes pre-June 16, 2025 contract costs from the material assistance cost ratio only for property placed in service 'in a facility the construction of which began before August 1, 2025'. But the material-assistance disqualifications for 45Y and 48E reach only facilities, interconnection property and energy storage whose construction begins after December 31, 2025 (45Y(b)(1)(E), 48E(b)(6), 48E(c)(3)). Any facility meeting item (aa) is therefore never subject to the cost-ratio test, and any facility subject to the test can never meet item (aa): the exception, including its special January 1, 2028 deadline for wind and solar 'applicable facilities', can never operate. Example: a developer signed a binding contract in May 2025 for $50m of inverters and transformers for a storage project that begins construction in March 2026; those costs must be counted in its ratio against the 55% storage threshold, although this is exactly the case the election describes. The anti-stockpiling directive in clause (v)(I) and the wind/solar parenthetical show Congress expected the exception to have effect.",
+  "status": 200,
+  "wallMs": 193654,
+  "usage": {
+    "prompt_tokens": 2340901,
+    "completion_tokens": 7243,
+    "total_tokens": 2348144,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6747
+    }
+  },
+  "usd": 0.2377116,
+  "data": {
+    "confirmed_defect_statement": "Section 7701(a)(52)(D)(iv)(II)(aa) conditions the existing-contract election on construction beginning before August 1, 2025, while the 45Y and 48E material-assistance disqualifications apply only when construction begins after December 31, 2025, so the election cannot be used for the facilities to which those cost-ratio tests apply.",
+    "quotes": "placed into service before January 1, 2030 (or, in the case of an applicable facility, as defined in section 45Y(d)(4)(B), before January 1, 2028) in a facility the construction of which began before August 1, 2025, or || The term “qualified facility” shall not include any facility for which construction begins after December 31, 2025, if the construction of such facility includes any material assistance from a prohibited foreign entity || The term “energy storage technology” shall not include any property the construction of which begins after December 31, 2025, if the construction of such property includes any material assistance from a prohibited foreign entity",
+    "reasoning": "The cited text does condition the election on property being placed in service in a facility whose construction began before August 1, 2025. For 45Y and 48E, material assistance is relevant only where construction begins after December 31, 2025, so any facility that can satisfy item (aa) is outside the cost-ratio restriction, and any facility inside it cannot satisfy item (aa). The (bb) branch is limited to constituent elements, materials, or subcomponents used in a product sold before the deadline, and 45X(c)(1)(C) merely adjusts that deadline; neither makes item (aa) operative for a manufactured product or eligible component placed in service in a post-2025 construction facility. Section 7701(a)(52)(J) only directs how beginning of construction is determined under existing IRS notices and does not override these dates. The parenthetical's express reference to an applicable facility under section 45Y(d)(4)(B) confirms that item (aa) was meant to reach these credits, but the dates make it inoperative.",
+    "resolving_provisions": "",
+    "verdict": "DEFECT_CONFIRMED"
+  }
+}

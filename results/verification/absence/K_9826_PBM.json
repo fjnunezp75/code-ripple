@@ -1,0 +1,25 @@
+{
+  "id": "K_9826_PBM",
+  "claim": "Main provision: 26 USC 9826(c)\nRelated provisions: 26 USC 9826(b)(1); 26 USC 9826(b)(2)(B); 26 USC 9826(b)(3); 26 USC 4980D(g); 26 USC 4980D(d)(1)-(2); 26 USC 4980D(e)(1)\nDefect type: trap\nQuoted text (main): \"A group health plan, upon request of a participant or beneficiary, shall provide to such participant or beneficiary—\"\nQuoted text (related): \"in the case of any contract between a group health plan and an entity providing pharmacy benefit management services on behalf of such plan\"\nExplanation: Section 9826(c) requires every group health plan to give participants, on request, the summary document in (b)(2)(B)(ii) and the claim-level spread in (b)(2)(A)(i)(III). The only source of that data is the PBM report under (b)(1), and (b)(1) applies only where the plan itself contracts with the PBM. In fully insured coverage the PBM contracts with the issuer. It can be made to report only through the (b)(3) opt-in, and that opt-in is open only to specified large employers or plans (100 or more). Section 4980D(g) also reaches only a PBM acting 'on behalf of a group health plan', so an issuer's PBM that ignores an opt-in faces no Code sanction. Example: a fully insured employer with 75 employees cannot opt in and receives no report. If 10 participants request the summary and it cannot be furnished for 90 days, §4980D(a) imposes $100 x 90 x 10 = $90,000 on the employer under §4980D(e)(1), and the §4980D(d) insured-small-employer relief stops at 50 employees. Section 9826 itself says (b)(2)(B) applies 'with respect to any group health plan', and it built the (b)(3) opt-in for insured coverage. That shows Congress meant the data to flow from the issuer's PBM and the sanction to fall on that PBM, not on employers who cannot obtain the data.",
+  "status": 200,
+  "wallMs": 210653,
+  "usage": {
+    "prompt_tokens": 2340906,
+    "completion_tokens": 11565,
+    "total_tokens": 2352471,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 11174
+    }
+  },
+  "usd": 0.2398731,
+  "data": {
+    "confirmed_defect_statement": "Section 9826(c) requires a group health plan to furnish PBM-derived summary and claim-level information on participant request, but for fully insured plans the PBM reports to the issuer and can be required to report only through the §9826(b)(3) opt-in available to specified large employers/plans, leaving a smaller fully insured employer liable under §4980D(e)(1) for data it cannot obtain.",
+    "quotes": "A group health plan, upon request of a participant or beneficiary, shall provide to such participant or beneficiary— || in the case of any contract between a group health plan and an entity providing pharmacy benefit management services on behalf of such plan || any requirement under section 9826 that applies with respect to an entity providing pharmacy benefit management services on behalf of a group health plan",
+    "reasoning": "The cited text matches the claim. Section 9826(c) imposes the request obligation on the plan itself, while §9826(b)(1) sources the report only from a PBM contracting with the plan; for insurer-held PBMs, §9826(b)(3) is the sole opt-in route and it is limited to specified large employers or specified large plans. Section 4980D(g) treats a PBM as the plan/employer only where the requirement applies to a PBM acting for a group health plan, not an issuer's PBM. Nothing else in the Code supplies the data to a 75-employee fully insured employer or exempts it: §4980D(d)(1)-(2) covers insured small employers of 50 or fewer, and the reasonable-cause/correction rule in §4980D(c)(2) does not provide the missing report and requires correction within 30 days.",
+    "resolving_provisions": "",
+    "verdict": "DEFECT_CONFIRMED"
+  }
+}

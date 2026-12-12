@@ -1,0 +1,145 @@
+{"findings": [
+{
+"provision": "26 USC 164(b)(7)(B)(i)",
+"related_provisions": "26 USC 164(b)(6)(B); 26 USC 164(b)(7)(B)(iii); 26 USC 1(j)(2)(D)",
+"defect_type": "filing_status_anomaly",
+"quote_main": "shall be reduced by 30 percent of the excess (if any) of the taxpayer’s modified adjusted gross income over the threshold amount (half the threshold amount in the case of a married individual filing a separate return)",
+"quote_related": "shall not exceed the applicable limitation amount (half the applicable limitation amount in the case of a married individual filing a separate return)",
+"explanation": "For a married-filing-separately (MFS) filer the threshold is halved, but the 30 percent reduction is taken from the full, unhalved applicable limitation amount and only the result is halved under 164(b)(6)(B), so two separate filers phase down at half the joint rate. Example for 2025: each spouse has MAGI of $300,000 and $20,000 of state and local tax; jointly the cap is $40,000 - 30% x $100,000 = $10,000, but separately each spouse gets ($40,000 - 30% x $50,000) / 2 = $12,500, or $25,000 in total. That is $15,000 more deduction, worth about $5,250 at 35 percent, and MFS costs these couples almost nothing because the MFS brackets, NIIT and Additional Medicare thresholds are exactly half the joint ones. The statute halves the cap, the threshold and (through 6(B)) the $10,000 floor, which shows it meant MFS to equal half of joint; the unhalved 30 percent rate breaks that parity.",
+"who_is_affected": "Married couples with combined MAGI of about $500,000 to $700,000 (2025; indexed afterwards) and state and local tax of $20,000 or more, through 2029. Mostly in high-tax and community-property states. Guess: several hundred thousand returns and roughly $1 billion or more a year.",
+"suggested_fix": "In section 164(b)(7)(B)(i), insert “(60 percent in the case of a married individual filing a separate return)” after “30 percent”.",
+"confidence": "high"
+},
+{
+"provision": "26 USC 163(h)(3)(F)(ii)(I)",
+"related_provisions": "26 USC 163(h)(3)(F)(i)(III); 26 USC 163(h)(3)(F)(i)(IV); 26 USC 163(h)(3)(F)(i)(V); 26 USC 163(h)(3)(B)",
+"defect_type": "bad_cross_reference",
+"quote_main": "such refinanced indebtedness shall be treated for purposes of clause (i)(III) as incurred on the date that the original indebtedness was incurred",
+"quote_related": "(III) Mortgage insurance premiums treated as interest Clause (iv) of subparagraph (E) shall not apply.",
+"explanation": "Pub. L. 119-21 §70108 inserted a new subclause (III) on mortgage insurance premiums, renumbered the December 15, 2017 grandfather rule as subclause (IV), and conformed the cross-reference in subclause (V), but not the one in the refinancing rule. The refinancing rule therefore deems refinanced debt incurred on the original date only 'for purposes of clause (i)(III)', which is now the mortgage-insurance rule and has no date test, so refinanced grandfathered debt counts as incurred on the refinancing date and loses the $1,000,000 limit. Example: a 2015 mortgage of $1,000,000 refinanced at a $950,000 balance in 2026 now falls under the $750,000 cap, and interest on $200,000 (about $13,000 a year at 6.5 percent) is disallowed. Clause (ii) does nothing except preserve the grandfather on refinancing, so this result is plainly unintended.",
+"who_is_affected": "Homeowners with acquisition debt incurred on or before December 15, 2017 (or under the binding-contract rule) above $750,000 who refinance. Guess: 100,000 to 300,000 households, with thousands of dollars of lost deductions each year.",
+"suggested_fix": "In section 163(h)(3)(F)(ii)(I), strike “clause (i)(III)” and insert “clause (i)(IV)”.",
+"confidence": "high"
+},
+{
+"provision": "26 USC 6211(b)(4)(A)",
+"related_provisions": "26 USC 23(a)(4); 26 USC 6401(b)(1); 26 USC 7405",
+"defect_type": "missing_conforming_amendment",
+"quote_main": "So much of the credit allowed under paragraph (1) as does not exceed $5,000 shall be treated as a credit allowed under subpart C and not as a credit allowed under this subpart.",
+"quote_related": "credits allowable under sections 21 by reason of subsection (g) thereof, 24 by reason of subsections (d) and (i)(1) thereof, 25A by reason of subsection (i) thereof, 32, 34, 35, 36, 36B, 6428, 6428A, 6428B, and 7527A",
+"explanation": "Section 23(a)(4), new in 2025, makes up to $5,000 of the adoption credit refundable as a subpart C credit, so section 6401(b) refunds it as an overpayment. Section 6211(b)(4), however, treats only the listed refundable credits as negative tax when computing a deficiency, and section 23 is not on the list. If the IRS disallows a $5,000 refundable adoption credit already paid to a family with no tax liability, the disallowed amount is not a deficiency: it cannot be assessed through deficiency procedures, the family gets no Tax Court prepayment forum, and the government must sue for an erroneous refund under section 7405. Congress added every other refundable credit to this list, including the temporary 2021 refundable versions of sections 21 and 24, which shows the omission is unintended.",
+"who_is_affected": "The IRS and adoption-credit claimants with little or no tax liability (tens of thousands of returns a year). Refundable amounts may reach several hundred million dollars a year (guess).",
+"suggested_fix": "In section 6211(b)(4)(A), insert “23 by reason of subsection (a)(4) thereof,” before “24 by reason of”.",
+"confidence": "high"
+},
+{
+"provision": "26 USC 224(a)",
+"related_provisions": "26 USC 224(c); 26 USC 224(d)(3); 26 USC 6041(a), (d)(3); 26 USC 6041A(a), (e)(3); 26 USC 6050W(e), (f)(2)",
+"defect_type": "trap",
+"quote_main": "the qualified tips received during the taxable year that are included on statements furnished to the individual pursuant to section 6041(d)(3), 6041A(e)(3), 6050W(f)(2), or 6051(a)(18), or reported by the taxpayer on Form 4137 (or successor)",
+"quote_related": "the amount which would otherwise be reported under subsection (a)(2) with respect to such transactions exceeds $20,000, and",
+"explanation": "A non-employee can deduct tips only if they appear on a statement required under 6041, 6041A or 6050W, since Form 4137 is the employee form for unreported tips subject to FICA. No statement is required below the $2,000 threshold of 6041(a) and 6041A, below the $20,000 and 200-transaction de minimis of 6050W(e), or at all for cash tips paid directly by individual customers, who are not engaged in a trade or business. Examples: an app driver with $15,000 of receipts (including $3,000 of tips designated as tips) over 150 trips, or a booth-renting stylist with $6,000 of cash tips from customers, gets no statement and therefore no deduction, while an employee receiving the same tips qualifies. Section 224(c) expressly provides for tips earned in a non-employee business, and 224(d)(3) expressly covers tips 'paid in cash', so the statute itself shows these taxpayers were meant to be covered.",
+"who_is_affected": "Self-employed and gig-economy tip earners below the information-reporting thresholds, through 2028. Guess: one to several million individuals, with deductions of hundreds to a few thousand dollars each.",
+"suggested_fix": "In section 224(a), insert before the period “, or, in the case of qualified tips described in subsection (c), substantiated in such other manner as the Secretary may prescribe”.",
+"confidence": "medium"
+},
+{
+"provision": "26 USC 128(a)",
+"related_provisions": "26 USC 3401(a)(18); 26 USC 3121(a)(18); 26 USC 3306(b)(13); 26 USC 6051(a)(3), (a)(9); 26 USC 129",
+"defect_type": "missing_conforming_amendment",
+"quote_main": "Gross income of an employee does not include amounts paid by the employer as a contribution to the Trump account of such employee or of any dependent of such employee",
+"quote_related": "it is reasonable to believe that the employee will be able to exclude such payment or benefit from income under section 127, 129, 134(b)(4), or 134(b)(5)",
+"explanation": "Section 128 excludes up to $2,500 of employer contributions to Trump accounts made under a program modeled on section 129(d), but the parallel wage exceptions for withholding, FICA and FUTA list sections 127 and 129 and not 128, and section 6051 has no reporting item for these amounts (contrast 6051(a)(9) for section 129). As a result, a $2,500 employer contribution to an employee's child's Trump account is income-tax 'wages' under 3401(a): the employer must withhold on it and report it in W-2 box 1 under 6051(a)(3), even though it is excludable and the employee has no return line to back it out. It is also subject to FICA (about $191 from each side) and FUTA. Because the benefit is modeled on section 129, which is excluded from all three wage bases, treating it as withholding wages is plainly inconsistent with the exclusion.",
+"who_is_affected": "Employers that adopt Trump account contribution programs and their employees (potentially millions of employees). The direct mismatch is up to $2,500 per employee per year (guess).",
+"suggested_fix": "In sections 3121(a)(18), 3306(b)(13) and 3401(a)(18), insert “128,” before “129,”, and add to section 6051(a) a paragraph requiring the total amount excluded under section 128.",
+"confidence": "medium"
+},
+{
+"provision": "26 USC 530A(b)(1)",
+"related_provisions": "26 USC 408(a)(1); 26 USC 530A(b)(1)(A)(ii)(II); 26 USC 530A(c)(2)(B); 26 USC 530A(e); 26 USC 530A(h)(1)",
+"defect_type": "other",
+"quote_main": "The term “Trump account” means an individual retirement account (as defined in section 408(a)) which is not designated as a Roth IRA and which meets the following requirements",
+"quote_related": "contributions will not be accepted for the taxable year on behalf of any individual in excess of the amount in effect for such taxable year under section 219(b)(1)(A)",
+"explanation": "A Trump account must be an IRA as defined in section 408(a), whose governing instrument must refuse contributions above the section 219(b)(1)(A) amount ($7,500 for 2026), except for rollovers under 408(d)(3), 402(c), 403(a)(4), 403(b)(8) and 457(e)(16). A qualified rollover contribution under 530A(e) is not one of those, and 530A(h)(1) switches off section 408(d) entirely before age 18. Example: if a child's account has grown to $12,000 and the parent moves it to another trustee by the transfer of the whole balance that 530A(e) requires, the receiving account must either refuse it or fail to be an IRA, and hence a Trump account; the same conflict arises when exempt contributions (the $1,000 pilot payment and qualified general contributions), which 530A(c)(2)(B) deliberately places outside the $5,000 cap, push a year's total above the IRA limit. Section 530A(b)(1)(A)(ii)(II) expressly contemplates accounts funded by such rollovers, and 530A(h) switches off or adapts specific 408 subsections but overlooks 408(a)(1), so the conflict is unintended.",
+"who_is_affected": "Every Trump account beneficiary whose account is moved between trustees, or whose year's contributions including exempt contributions exceed the IRA limit. Potentially millions of children as balances grow (guess).",
+"suggested_fix": "Add to section 530A(h): “Section 408(a)(1) shall not apply to any qualified rollover contribution, exempt contribution, or contribution permitted under subsection (c)(2) made to a Trump account before the calendar year in which the account beneficiary attains age 18.”",
+"confidence": "medium"
+},
+{
+"provision": "26 USC 172(d)",
+"related_provisions": "26 USC 224(c); 26 USC 225; 26 USC 172(d)(3), (d)(4), (d)(8); 26 USC 224(h); 26 USC 225(g)",
+"defect_type": "loophole",
+"quote_main": "exceeds the sum of the deductions (other than the deduction allowed under this section) allocable to the trade or business in which such qualified tips are received",
+"quote_related": "the deductions allowable by this chapter which are not attributable to a taxpayer’s trade or business shall be allowed only to the extent of the amount of the gross income not derived from such trade or business",
+"explanation": "Section 172(d) bars the section 151 and 199A deductions from net operating loss (NOL) computations but has no rule for the new sections 224 and 225. Those deductions are measured by income from a trade or business (including the business of being an employee), and 224(c) itself treats the deduction as potentially 'allocable to the trade or business', so they are business deductions that 172(d)(4) does not limit. Example: a bartender with $20,000 of wages, $25,000 of reported tips and a $40,000 Schedule C start-up loss has no NOL without section 224 ($45,000 of gross income against $40,000 of business deductions), but with the $25,000 tips deduction has a $20,000 NOL that carries forward indefinitely against any income, even after the deduction terminates in 2028. Congress's express exclusion of the comparable 151 and 199A deductions shows that a deduction meant only to exempt current-year tip or overtime income was not meant to generate carryforward losses.",
+"who_is_affected": "Tip and overtime earners who also have business losses, through 2028, with carryforwards thereafter. Guess: tens of thousands of taxpayers and tens of millions of dollars.",
+"suggested_fix": "Add to section 172(d): “(10) Deductions for qualified tips and overtime compensation.—The deductions under sections 224 and 225 shall not be allowed.”",
+"confidence": "medium"
+},
+{
+"provision": "26 USC 224(c)",
+"related_provisions": "26 USC 1402(a), (a)(4), (a)(7), (a)(16); 26 USC 3121(q)",
+"defect_type": "missing_conforming_amendment",
+"quote_main": "In the case of qualified tips received by an individual during any taxable year in the course of a trade or business (other than the trade or business of performing services as an employee) of such individual",
+"quote_related": "the gross income derived by an individual from any trade or business carried on by such individual, less the deductions allowed by this subtitle which are attributable to such trade or business",
+"explanation": "Net earnings from self-employment are gross business income less 'the deductions allowed by this subtitle which are attributable to such trade or business'. Section 1402(a) expressly removes the NOL, personal-exemption and former section 199 deductions but has no rule for section 224, even though 224(c) ties the self-employed tips deduction to a specific trade or business and caps it at that business's net income. Example: a self-employed driver with $40,000 of net profit, including $10,000 of qualified tips, could argue the $10,000 deduction reduces net earnings from self-employment, saving about $1,413 of self-employment tax ($10,000 x 92.35% x 15.3%) and reducing Social Security earnings credits. An employee receiving the same tips still pays FICA, because tips remain wages under 3121(q). The disparity comes from not conforming 1402(a), whose express exclusions of comparable below-the-line deductions would otherwise have covered it.",
+"who_is_affected": "Self-employed tip earners, through 2028. Guess: up to a few million individuals and hundreds of millions of dollars of self-employment tax and Social Security trust fund revenue if the argument is taken.",
+"suggested_fix": "In section 1402(a), add a paragraph providing that “the deduction provided by section 224 shall not be allowed”.",
+"confidence": "low"
+},
+{
+"provision": "26 USC 199A(c)(4)(D)",
+"related_provisions": "26 USC 224(a); 26 USC 224(b)(1), (b)(2)(A); 26 USC 224(c)",
+"defect_type": "trap",
+"quote_main": "(D) any amount with respect to which a deduction is allowable to the taxpayer under section 224(a) for the taxable year.",
+"quote_related": "The amount allowable as a deduction under subsection (a) (after application of paragraph (1)) shall be reduced (but not below zero)",
+"explanation": "This anti-double-benefit rule removes from qualified business income (QBI) any amount for which a deduction is 'allowable under section 224(a)'. Section 224 itself uses 'allowable under subsection (a)' to mean the amount before the $25,000 cap and the MAGI phase-out in 224(b), so read that way all qualified tips leave QBI even when only part, or none, is actually deducted. Example: a self-employed, non-specified-service driver with $90,000 of QBI (including $40,000 of tips) and MAGI of $90,000 deducts only $25,000 under 224, yet QBI falls to $50,000 and the 199A deduction falls from $13,000 to $10,000. The $15,000 of tips above the cap thus gets neither benefit. A rule meant to prevent a double benefit should not deny any benefit, and the cap is a policy limit on 224, not a reason to deny 199A.",
+"who_is_affected": "Self-employed tip earners with tips above $25,000 or MAGI above $150,000 ($300,000 joint), through 2028. Guess: tens of thousands of taxpayers and hundreds of dollars to a few thousand dollars each.",
+"suggested_fix": "In section 199A(c)(4)(D), strike “any amount with respect to which a deduction is allowable to the taxpayer under section 224(a)” and insert “any amount of qualified tips to the extent allowed as a deduction to the taxpayer under section 224 (after application of subsections (b) and (c) thereof)”.",
+"confidence": "low"
+},
+{
+"provision": "26 USC 68(b)",
+"related_provisions": "26 USC 164(b)(5)(H)(ii)(III); 26 USC 151(d)(3)(A), (B); 26 USC 642(b)(2)(C)(i)(I); 26 USC 1(f)(7)(A)",
+"defect_type": "bad_cross_reference",
+"quote_main": "This section shall be applied after the application of any other limitation on the allowance of any itemized deduction.",
+"quote_related": "need only be determined with respect to adjusted gross incomes up to the applicable amount (as determined under section 68(b) ).",
+"explanation": "Pub. L. 119-21 §70111 rewrote section 68 entirely, so subsection (b) is now an ordering rule and the 'applicable amount' of former 68(b)(1)-(2) no longer exists. Several provisions still rely on it: the IRS general sales tax tables are limited to AGI 'up to the applicable amount (as determined under section 68(b))', and the qualified disability trust deduction is computed 'by treating such trust as an individual described in section 68(b)(1)(C)'. The phase-out in 151(d)(3) and the rounding rule in 1(f)(7)(A) also point to 68(b). As a result, the AGI range for the optional sales-tax tables, and any phase-out of a qualified disability trust's $4,150 (indexed) deduction, are now undefined, although these references worked under the pre-2025 Code.",
+"who_is_affected": "Itemizers who use the optional sales-tax tables (millions of returns, small dollar effect), qualified disability trusts with large AGI (few), and IRS table preparation. Small revenue effect (guess).",
+"suggested_fix": "In sections 1(f)(7)(A), 151(d)(3), 164(b)(5)(H)(ii)(III) and 642(b)(2)(C)(i)(I), strike the references to section 68(b), substituting a stated inflation-adjusted dollar amount where a threshold is needed.",
+"confidence": "medium"
+},
+{
+"provision": "26 USC 24(k)(2)(A)(i)",
+"related_provisions": "26 USC 24(i)(1); 26 USC 24(k)(3)(A); 26 USC 24(k)(3)(C)(ii)(I); 26 USC 6211(b)(4)(A)",
+"defect_type": "bad_cross_reference",
+"quote_main": "For application of refundable credit to residents of Puerto Rico, see subsection (i)(1).",
+"quote_related": "24 by reason of subsections (d) and (i)(1) thereof",
+"explanation": "Pub. L. 119-21 §70104(c) amended section 24(i) generally, so paragraph (1) now indexes the $1,400 refundable cap and is no longer the 2021 fully refundable credit. Section 24(k) still points to subsection (i)(1) in several places: for Puerto Rico residents; for computing the American Samoa payment 'without regard to the application of this section to bona fide residents of Puerto Rico under subsection (i)(1)'; and in a substitution of 'bona fide resident of Puerto Rico or American Samoa' for words that no longer appear in (i)(1). Section 6211(b)(4)(A) likewise treats the credit allowable 'by reason of' (i)(1) as negative tax, which now refers to an inflation adjustment. As a result, the possession-payment formula and deficiency computations for open 2021 refundable child-credit claims rest on cross-references that no longer say what they meant.",
+"who_is_affected": "Treasury's payments to American Samoa, and taxpayers and the IRS in open 2021 child tax credit cases. Small dollar effect (guess).",
+"suggested_fix": "In sections 24(k)(2)(A)(i), 24(k)(3)(A), 24(k)(3)(C)(ii)(I) and 6211(b)(4)(A), replace each reference to subsection (i)(1) of section 24 with a reference to “section 24(i)(1) as in effect for taxable years beginning in 2021”.",
+"confidence": "medium"
+},
+{
+"provision": "26 USC 151(d)(5)(A)",
+"related_provisions": "26 USC 152(d)(1)(B); 26 USC 151(d)(5)(B); 26 USC 642(b)(2)(C)(iii); 26 USC 6334(d)(4); 26 USC 24(h)(4)",
+"defect_type": "missing_conforming_amendment",
+"quote_main": "The term “exemption amount” means zero.",
+"quote_related": "whose gross income for the calendar year in which such taxable year begins is less than the exemption amount (as defined in section 151(d))",
+"explanation": "Pub. L. 119-21 §70103 made the zero exemption amount permanent, so read literally the qualifying-relative gross income test now requires gross income below $0. Any parent or other relative with $1 of income would then fail to be a dependent for the $500 credit under 24(h)(4), head-of-household status, or section 21. The IRS applies an indexed $4,150 amount ($5,200 for 2025) by relying on 151(d)(5)(B) and administrative guidance, but that rule speaks only to whether a deduction is allowable 'under this section', not to 152(d). For other provisions keyed to the exemption amount, Congress wrote explicit replacements that apply 'in any taxable year in which the exemption amount under section 151(d) is zero' (642(b)(2)(C)(iii), 6334(d)(4)). Making the zero permanent without a similar fix in 152(d)(1)(B) leaves a permanent statutory ambiguity.",
+"who_is_affected": "Taxpayers who claim qualifying relatives (millions of returns), currently protected only by administrative interpretation.",
+"suggested_fix": "In section 152(d)(1)(B), insert “, determined without regard to section 151(d)(5)(A)” after “section 151(d))”.",
+"confidence": "low"
+},
+{
+"provision": "26 USC 25A(g)(1)(A)",
+"related_provisions": "26 USC 24(h)(7)(A)(i); 26 USC 25A(i); 26 USC 6213(g)(2)(J)",
+"defect_type": "undefined_or_conflicting_term",
+"quote_main": "(ii) in the case of a credit with respect to the qualified tuition and related expenses of an individual other than the taxpayer or the taxpayer’s spouse, the name and social security number of such individual.",
+"quote_related": "the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse)",
+"explanation": "The rewritten identification rule requires the claimant's own social security number and the student's number only when the student is neither the taxpayer nor the spouse. Unlike 24(h)(7)(A)(i), whose definition 25A(g)(1)(C) borrows, it never says whose number is needed on a joint return. Example: on a joint return, a spouse with a qualifying SSN pays tuition for the other spouse, who has only an ITIN; read literally, the couple can claim up to $2,500 of American Opportunity credit ($1,000 refundable) for the spouse-student without a qualifying SSN, while the same expenses of a dependent child without such an SSN are barred. Conversely, if 'the individual' means both spouses, a mixed-status couple loses the credit even for an SSN-holding child, contrary to the 'at least 1 spouse' rule used for the child tax credit. The resulting ambiguity also affects math-error assessments under 6213(g)(2)(J).",
+"who_is_affected": "Mixed-status married couples claiming education credits. Guess: tens of thousands of returns, up to $2,500 per student.",
+"suggested_fix": "In section 25A(g)(1)(A), insert “(or, in the case of a joint return, the social security number of at least 1 spouse)” after “such individual’s social security number” in clause (i), and strike “other than the taxpayer or the taxpayer’s spouse” in clause (ii).",
+"confidence": "low"
+}
+]}

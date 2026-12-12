@@ -1,0 +1,25 @@
+{
+  "id": "L_951B_cadenas",
+  "claim": "Main provision: 26 USC 951B(a)(1)\nRelated provisions: 26 USC 951B(c); 26 USC 959(b); 26 USC 954(c)(6)(A); 26 USC 960(b)(2); 26 USC 958(b)(4); 26 USC 951A(d)(1)(A)\nDefect type: trap\nQuoted text (main): \"by substituting “foreign controlled foreign corporation” for “controlled foreign corporation” each place it appears therein, and\"\nQuoted text (related): \"shall not, when distributed through a chain of ownership described under section 958(a), be also included in the gross income of another controlled foreign corporation in such chain\"\nExplanation: Section 951B applies subpart F to a foreign controlled US shareholder 'separately', replacing 'controlled foreign corporation' with 'foreign controlled foreign corporation' (FCFC) everywhere, while 951B(c) defines an FCFC as a foreign corporation 'other than a controlled foreign corporation'. As a result, the chain-relief rules (959(b), 954(c)(6) and 960(b)(2)) work only in a chain made entirely of CFCs or entirely of FCFCs, never across a mixed CFC/FCFC chain. Example: FP owns 100% of USCo and 55% of FCo1, and USCo's wholly owned CFC-A owns the other 45%; FCo1 is an FCFC, not a CFC (restored 958(b)(4) blocks attribution from FP), so USCo includes $45 of FCo1's $100 tested income through 951B. When FCo1 distributes that $45 of previously taxed earnings to CFC-A, neither 959(b) nor 954(c)(6) applies because the payor is not a CFC and the recipient is not an FCFC, so the $45 is foreign personal holding company income of CFC-A and USCo includes it a second time. The previously-taxed-earnings system and 951B's 'in addition to' design show Congress meant one level of tax, and under 2018-2025 law both entities were CFCs and the chain rules applied.",
+  "status": 200,
+  "wallMs": 376998,
+  "usage": {
+    "prompt_tokens": 2340897,
+    "completion_tokens": 23975,
+    "total_tokens": 2364872,
+    "prompt_tokens_details": {
+      "cached_tokens": 2340096
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 23453
+    }
+  },
+  "usd": 0.035468559999999996,
+  "data": {
+    "confirmed_defect_statement": "Section 951B applies subpart F separately to foreign controlled foreign corporations (FCFCs), but because section 951B(c) defines an FCFC to exclude any controlled foreign corporation (CFC), the chain-relief rules in sections 959(b), 960(b)(2), and 954(c)(6) cannot apply to a distribution between an FCFC and a CFC, so previously taxed earnings distributed through a mixed CFC/FCFC chain are taxed again as foreign personal holding company income.",
+    "quotes": "by substituting “foreign controlled foreign corporation” for “controlled foreign corporation” each place it appears therein, and || means a foreign corporation, other than a controlled foreign corporation, which would be a controlled foreign corporation if section 957(a) were applied || shall not, when distributed through a chain of ownership described under section 958(a), be also included in the gross income of another controlled foreign corporation in such chain",
+    "reasoning": "Section 951B(a)(1)(B) substitutes “foreign controlled foreign corporation” for “controlled foreign corporation” throughout subpart F, but section 951B(c) defines an FCFC as a foreign corporation “other than a controlled foreign corporation.” Section 959(b) (and the derivative rule in section 960(b)(2)) requires both the distributing corporation and the other corporation in the chain to be CFCs, while the 951B-substituted version requires both to be FCFCs; section 954(c)(6)(A) likewise requires the payor to be a CFC (or, as substituted, an FCFC). In the mixed chain described, FCo1 is an FCFC and CFC-A is a CFC, so neither version applies: the normal rule fails because FCo1 is not a CFC, and the FCFC rule fails because CFC-A is not an FCFC. Section 951B(d)(1)'s regulatory authority is expressly limited to provisions “other than this subpart,” so it does not authorize bridging 959(b) or 954(c)(6), and no coordination, transition, or effective-date rule addresses mixed CFC/FCFC chains.",
+    "resolving_provisions": "",
+    "verdict": "DEFECT_CONFIRMED"
+  }
+}

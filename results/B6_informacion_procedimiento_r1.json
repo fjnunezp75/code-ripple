@@ -1,0 +1,90 @@
+{
+  "focusFile": "salidas/focos/B6_informacion_procedimiento.txt",
+  "effort": "high",
+  "status": 200,
+  "wallMs": 1578550,
+  "attempts": 1,
+  "usage": {
+    "prompt_tokens": 2335054,
+    "completion_tokens": 85317,
+    "total_tokens": 2420371,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 82388
+    }
+  },
+  "usd": 0.2761639,
+  "finish": "stop",
+  "findings": [
+    {
+      "confidence": "medium",
+      "defect_type": "trap",
+      "explanation": "Section 72(t)(2)(N) excepts a long-term care distribution only when it is one 'to which section 401(a)(39) applies', but section 401(a)(39) is written as a rule for 'A trust forming part of a defined contribution plan' under section 401(a) and is not incorporated into sections 408, 403(b) or 457(b) anywhere in the Code. An IRA owner age 52 who withdraws $2,500 to pay certified long-term care premiums (with a $300,000 balance, the 10-percent and $2,500 limits are not exceeded) still owes the 10-percent additional tax of $250, while a 401(k) participant with identical facts owes nothing. That the drafters intended the rule to reach these vehicles is shown by the parallel references in section 403(b)(11)(E) and section 457(d)(1)(A)(v) and by section 6050Z, which requires issuers to report premium statements without regard to the type of retirement vehicle.",
+      "provision": "26 USC 72(t)(2)(N)",
+      "quote_main": "(N) Qualified long-term care distributions (i) In general Any qualified long-term care distribution to which section 401(a)(39) applies.",
+      "quote_related": "A trust forming part of a defined contribution plan shall not be treated as failing to constitute a qualified trust under this section solely by reason of allowing qualified long-term care distributions.",
+      "related_provisions": "26 USC 401(a)(39); 26 USC 403(b)(11); 26 USC 457(d)(1)(A); 26 USC 6050Z",
+      "suggested_fix": "Amend section 72(t)(2)(N) to read: 'Any qualified long-term care distribution (as defined in section 401(a)(39)(B), applied without regard to whether the plan is described in section 401(a)).'",
+      "who_is_affected": "Holders of IRAs, 403(b) annuities and 457(b) accounts who pay long-term care premiums from the account; potentially millions of account owners, though only those who actually use the provision (a guess)."
+    },
+    {
+      "confidence": "high",
+      "defect_type": "bad_cross_reference",
+      "explanation": "The inflation adjustment is written to increase 'the $2,500 amount in clause (i)(II)', but clause (i)(II) is the limit equal to 10 percent of the present value of the nonforfeitable accrued benefit; the $2,500 amount is clause (i)(III). As a result the intended dollar cap is frozen at $2,500 forever, while the protective 10-percent-of-present-value limit is itself inflated by a cost-of-living factor. For example, an employee with a $20,000 accrued benefit has a 10-percent limit of $2,000; after several years of inflation the literal text raises that 10-percent limit (say to $2,400) even though the accrual did not change, while the $2,500 cap never moves. The statutory phrase 'the $2,500 amount' shows the target was clause (i)(III).",
+      "provision": "26 USC 401(a)(39)(B)(ii)",
+      "quote_main": "the $2,500 amount in clause (i)(II) shall be increased by an amount equal to - (I) such dollar amount, multiplied by (II) the cost-of-living adjustment determined under section 1(f)(3)",
+      "quote_related": "(II) An amount equal to 10 percent of the present value of the nonforfeitable accrued benefit of the employee under the plan. (III) $2,500.",
+      "related_provisions": "26 USC 401(a)(39)(B)(i); 26 USC 72(t)(2)(N); 26 USC 6050Z",
+      "suggested_fix": "Strike 'clause (i)(II)' and insert 'clause (i)(III)' in section 401(a)(39)(B)(ii).",
+      "who_is_affected": "Every participant in a defined contribution plan who is eligible for long-term care distributions (the whole universe of DC-plan participants, millions), although the dollar effect per participant is small."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "bad_cross_reference",
+      "explanation": "Section 6039K(e) defines a 'qualified rural opportunity fund' by reference to section 1400Z-2(b)(2)(C), and section 1400Z-2(d)(2)(D)(ii) itself refers to 'subsection (b)(2)(C)(ii)' for the 50-percent substantial-improvement rule for rural property, but section 1400Z-2 contains no subsection (b)(2) at all. A rural fund therefore cannot determine whether it is a qualified rural opportunity fund (and so whether section 6011(e)(8) requires magnetic-media filing and sections 6039K(e)/6039L(d) apply), and a rural fund with a $5,000,000 adjusted basis must double its basis ($5,000,000 of additions) instead of meeting the intended 50-percent test ($2,500,000) or lose the credit. Because the missing subsection is cited both by section 1400Z-2 itself and by the 2025 filing provisions, the omission is a gap in the statutory scheme rather than an intentional limitation.",
+      "provision": "26 USC 6011(e)(8)",
+      "quote_main": "any return filed by a qualified opportunity fund or qualified rural opportunity fund under section 6039K shall be filed on magnetic media or other machine-readable form.",
+      "quote_related": "Every qualified rural opportunity fund (as defined in section 1400Z–2(b)(2)(C)) shall file the annual return required under subsection (a)",
+      "related_provisions": "26 USC 6039K(e); 26 USC 6039L(d); 26 USC 1400Z-2(d)(2)(D)(ii)",
+      "suggested_fix": "Add the rural opportunity fund rules (including the definition of qualified rural opportunity fund and the 50-percent substantial improvement threshold) as section 1400Z-2(b)(2)(C), or renumber every cross-reference to the subsection where those rules are located.",
+      "who_is_affected": "Rural opportunity zone funds and the businesses they finance; small in number, but the entire rural OZ incentive is at stake (a guess)."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "undefined_or_conflicting_term",
+      "explanation": "Section 6695B(a)(3) requires 'an applicable energy credit (as defined in section 6662(m)(2))', but section 6662(m)(2) defines 'disallowance of an applicable energy credit', not 'applicable energy credit', and it defines that disallowance by reference to 45X, 45Y and 48E - not all of which are 'energy credits' in the section 48 sense. The same paragraph also requires 'an understatement of income tax ... for the taxable year' without saying whose taxable year: the supplier making the certification usually has no income tax effect, while the understatement arises on the buyer's return. A steel supplier that overstates domestic content on a certification, causing a $20,000,000 45X credit to be disallowed to a developer, has $0 of tax on its own return, so a literal reading finds no understatement attributable to it and imposes no penalty; a reading that attributes the buyer's understatement to the supplier makes the supplier liable for a return it never saw. Section 6696(d)(1) compounds the problem by measuring the 6-year period from 'the return ... with respect to which the penalty is assessed', which is unidentified for a 6695B penalty.",
+      "provision": "26 USC 6695B(a)(3)",
+      "quote_main": "resulted in the disallowance of an applicable energy credit (as defined in section 6662(m)(2)) and an understatement of income tax (within the meaning of section 6662(d)(2)) for the taxable year",
+      "quote_related": "the term “disallowance of an applicable energy credit” means the disallowance of a credit under section 45X, 45Y, or 48E by reason of overstating the material assistance cost ratio (as determined under section 7701(a)(52))",
+      "related_provisions": "26 USC 6662(m)(2); 26 USC 7701(a)(52); 26 USC 6696(d)",
+      "suggested_fix": "Replace the parenthetical with '(within the meaning of section 6662(m)(2))' and add 'determined with respect to the taxpayer that claimed the credit and on whose return the understatement arises'.",
+      "who_is_affected": "Suppliers of solar, wind, battery and critical-mineral components that issue domestic-content certifications, and their customers; thousands of suppliers and billions of dollars of credits (a guess)."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "trap",
+      "explanation": "Section 224(a) allows the tip deduction only for tips shown on a 6041, 6041A or 6050W statement, on a W-2, or on Form 4137, and Form 4137 is available only to employees (it computes the employee's FICA on unreported tips). For a self-employed tipped worker whose customers pay through a third-party settlement organization, no 1099-K is required below $20,000 and 200 transactions, and no 1099-NEC is required below the new $2,000 threshold, so $15,000 of genuine tips that are fully included in the worker's income generate no deduction at all - while an employee with the same $15,000 of tips gets the deduction from the W-2. Because the statement thresholds and the deduction were enacted together in 2025, nothing suggests that self-employed workers with modest tips were meant to be excluded from a deduction advertised for tipped workers.",
+      "provision": "26 USC 224(a)",
+      "quote_main": "the qualified tips received during the taxable year that are included on statements furnished to the individual pursuant to section 6041(d)(3), 6041A(e)(3), 6050W(f)(2), or 6051(a)(18), or reported by the taxpayer on Form 4137",
+      "quote_related": "only if - (1) the amount which would otherwise be reported under subsection (a)(2) with respect to such transactions exceeds $20,000, and (2) the aggregate number of such transactions exceeds 200.",
+      "related_provisions": "26 USC 6041(a); 26 USC 6050W(e); 26 USC 6051(a)(18)",
+      "suggested_fix": "Amend section 224(a) to allow the deduction for qualified tips substantiated on the taxpayer's return by records, in any case in which no information return is required under section 6041 or 6050W.",
+      "who_is_affected": "Self-employed and platform-based tipped workers (rideshare, delivery, salon chair renters); hundreds of thousands of workers, dollar effect per worker up to a few thousand dollars (a guess)."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "other",
+      "explanation": "Two separate 2025-2026 public laws amended section 7508A, and each added a subsection lettered (f): one defines 'significant fire', the other provides that a period disregarded for filing is treated as an extension for purposes of section 6511(b)(2)(A). The section now has two operative subsections bearing the same designation, so any reference to 'section 7508A(f)' by the IRS, taxpayers, courts or later legislation is ambiguous, and a later amendment to 'subsection (f)' could hit either rule. Unlike a typographical error, both subsections carry substantive rules (one a definition used by the postponement authority, one a refund-limitation rule), so the ambiguity can change the outcome of a refund claim.",
+      "provision": "26 USC 7508A(f)",
+      "quote_main": "(f) Significant fire For purposes of this section, the term “significant fire” means any fire with respect to which assistance is provided under section 420 of the Robert T. Stafford Disaster Relief and Emergency Assistance Act.",
+      "quote_related": "(f) 1 Application to limitation on credit or refund For purposes of section 6511(b)(2)(A), any period disregarded under this section with respect to the time prescribed for filing any return of tax shall be treated as an extension of time for filing such return.",
+      "related_provisions": "26 USC 7508A(e); 26 USC 6511(b)(2)(A)",
+      "suggested_fix": "Renumber the second subsection as (g) and add a table of cross-references for provisions citing section 7508A(f).",
+      "who_is_affected": "Taxpayers in federally declared disaster areas and significant-fire areas who rely on postponed filing dates; millions of taxpayers, although the practical harm requires a citation to the ambiguous subsection (a guess)."
+    }
+  ],
+  "events": [],
+  "reasoning_tail": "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"
+}

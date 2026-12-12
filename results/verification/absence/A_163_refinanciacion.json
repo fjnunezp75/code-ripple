@@ -1,0 +1,25 @@
+{
+  "id": "A_163_refinanciacion",
+  "claim": "Main provision: 26 USC 163(h)(3)(F)(ii)(I)\nRelated provisions: 26 USC 163(h)(3)(F)(i)(III); 26 USC 163(h)(3)(F)(i)(IV); 26 USC 163(h)(3)(F)(i)(V); 26 USC 163(h)(3)(B)\nDefect type: bad_cross_reference\nQuoted text (main): \"such refinanced indebtedness shall be treated for purposes of clause (i)(III) as incurred on the date that the original indebtedness was incurred\"\nQuoted text (related): \"(III) Mortgage insurance premiums treated as interest Clause (iv) of subparagraph (E) shall not apply.\"\nExplanation: Pub. L. 119-21 §70108 inserted a new subclause (III) on mortgage insurance premiums, renumbered the December 15, 2017 grandfather rule as subclause (IV), and conformed the cross-reference in subclause (V), but not the one in the refinancing rule. The refinancing rule therefore deems refinanced debt incurred on the original date only 'for purposes of clause (i)(III)', which is now the mortgage-insurance rule and has no date test, so refinanced grandfathered debt counts as incurred on the refinancing date and loses the $1,000,000 limit. Example: a 2015 mortgage of $1,000,000 refinanced at a $950,000 balance in 2026 now falls under the $750,000 cap, and interest on $200,000 (about $13,000 a year at 6.5 percent) is disallowed. Clause (ii) does nothing except preserve the grandfather on refinancing, so this result is plainly unintended.",
+  "status": 200,
+  "wallMs": 149986,
+  "usage": {
+    "prompt_tokens": 2340803,
+    "completion_tokens": 4505,
+    "total_tokens": 2345308,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3987
+    }
+  },
+  "usd": 0.2363328,
+  "data": {
+    "confirmed_defect_statement": "In 26 USC 163(h)(3)(F)(ii)(I) the refinancing rule deems refinanced indebtedness incurred on the original date only \"for purposes of clause (i)(III)\", but after the 2025 amendment clause (i)(III) is the mortgage-insurance-premium rule and the December 15, 2017 grandfather is now clause (i)(IV), so refinanced pre-2017 acquisition debt is treated as incurred on the refinancing date and is subjected to the $750,000 limitation instead of the grandfathered $1,000,000 limitation.",
+    "quotes": "such refinanced indebtedness shall be treated for purposes of clause (i)(III) as incurred on the date that the original indebtedness was incurred || (III) Mortgage insurance premiums treated as interest Clause (iv) of subparagraph (E) shall not apply. || subclause (IV) shall be applied by substituting “April 1, 2018” for “December 15, 2017”",
+    "reasoning": "The text of 163(h)(3)(F)(ii)(I) as given does say what the claim says: the deemed-incurrence rule runs only 'for purposes of clause (i)(III)'. In the same subsection, clause (i)(III) is now the mortgage insurance premium rule, which contains no date test, while the December 15, 2017 grandfather is clause (i)(IV)'s 'Subclause (II) shall not apply to any indebtedness incurred on or before December 15, 2017'. The conforming update in clause (i)(V), which refers to 'subclause (IV)', shows the renumbering occurred and that cross-references to the grandfather were otherwise updated, leaving the refinancing reference as the outlier. No other provision in the Code (no coordination rule, definition, effective-date rule, or regulatory authority in section 163) renumbers or redirects that reference or preserves grandfather treatment for refinancings, and section 108(h)(2)'s coordination sentence only tells the reader to apply another provision without regard to this subparagraph. The result is that refinancing grandfathered debt after 2017 forfeits the $1,000,000 limit, which is contrary to the evident purpose of the refinancing rule.",
+    "resolving_provisions": "",
+    "verdict": "DEFECT_CONFIRMED"
+  }
+}

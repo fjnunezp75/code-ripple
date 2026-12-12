@@ -1,0 +1,25 @@
+{
+  "id": "F_1202h_QSBS",
+  "claim": "Main provision: 26 USC 1202(h)(2)(C)\nRelated provisions: 26 USC 1202(g)(2)(A); 26 USC 1202(a)(1)(B); 26 USC 1202(c)(1)(B); 26 USC 1045(b)(5)\nDefect type: missing_conforming_amendment\nQuoted text (main): \"(C) from a partnership to a partner of stock with respect to which requirements similar to the requirements of subsection (g) are met at the time of the transfer (without regard to the 5-year holding period requirement).\"\nQuoted text (related): \"which was held by such entity for at least 3 years (more than 5 years in the case of stock acquired on or before the applicable date)\"\nExplanation: P.L. 119-21 replaced the single 5-year holding rule with a 3-year rule for stock acquired after July 4, 2025 and conformed (b)(2), (g)(2)(A) and (j)(1)(A), but left (h)(2)(C), which lets a partnership distribute QSBS in kind only if the (g) requirements are met 'without regard to the 5-year holding period requirement'. For post-enactment stock the (g)(2)(A) requirement is a 3-year requirement, which the parenthetical does not waive. Example: a venture fund buys post-enactment stock in January 2026 and distributes it to its partners in December 2027 after 23 months. Section 1202(h) then does not apply, so the partners did not acquire the stock 'at its original issue' under (c)(1)(B), and the stock is not QSBS in their hands. A partner who sells in 2031 at a $5,000,000 gain gets no exclusion instead of 100% (about $1.19M of tax). Pre-enactment stock still gets the waiver. Conforming the three neighbouring provisions and not this one shows an oversight; the parenthetical exists to waive whatever holding period applies.",
+  "status": 200,
+  "wallMs": 207199,
+  "usage": {
+    "prompt_tokens": 2340873,
+    "completion_tokens": 10652,
+    "total_tokens": 2351525,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 10046
+    }
+  },
+  "usd": 0.23941330000000002,
+  "data": {
+    "confirmed_defect_statement": "Section 1202(h)(2)(C) still waives only 'the 5-year holding period requirement' from the subsection (g) conditions even though section 1202(g)(2)(A) now imposes a 3-year holding requirement for stock acquired after the applicable date, so a partnership's in-kind distribution of such stock before the end of that 3-year period is not a transfer described in subsection (h) and the distributee partner cannot be treated as acquiring the stock at original issue under section 1202(c)(1)(B).",
+    "quotes": "(C) from a partnership to a partner of stock with respect to which requirements similar to the requirements of subsection (g) are met at the time of the transfer (without regard to the 5-year holding period requirement). || and which was held by such entity for at least 3 years (more than 5 years in the case of stock acquired on or before the applicable date) || (B) the applicable percentage of any gain from the sale or exchange of qualified small business stock acquired after the applicable date and held for at least 3 years.",
+    "reasoning": "The quoted text is accurate: section 1202(h)(2)(C) conditions a partnership's in-kind distribution on 'requirements similar to the requirements of subsection (g)' being met 'at the time of the transfer (without regard to the 5-year holding period requirement).' After the 2025 amendment, section 1202(g)(2)(A) (like (b)(2) and (j)(1)(A)) requires that the entity have held the stock 'for at least 3 years (more than 5 years in the case of stock acquired on or before the applicable date)', so the holding-period requirement for post-enactment stock is 3 years, which the parenthetical does not waive. Because (h) therefore does not apply to a distribution of stock held less than 3 years, the partner's receipt is not covered by the 'except as provided in subsections (f) and (h)' exception in (c)(1)(B), and the stock is not QSBS in the partner's hands. No transition rule, coordination provision, or definition elsewhere in the Code addresses this mismatch: section 1045(b)(5) merely incorporates 1202(h), section 1202(a)(6) merely defines the applicable date and acquisition date, and section 1202(k) contains only general regulatory authority. The pattern of conforming (b)(2), (g)(2)(A), and (j)(1)(A) to the dual 3-year/5-year rule while leaving (h)(2)(C) unchanged supports the conclusion that this is an oversight rather than a deliberate rule.",
+    "resolving_provisions": "",
+    "verdict": "DEFECT_CONFIRMED"
+  }
+}

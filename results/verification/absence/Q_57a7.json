@@ -1,0 +1,25 @@
+{
+  "id": "Q_57a7",
+  "claim": "Main provision: 26 USC 57(a)(7)\nRelated provisions: 26 USC 1202(a)(3) (last sentence); 26 USC 1202(a)(4); 26 USC 1202(a)(6)(B); 26 USC 1223(13)\nDefect type: loophole\nQuoted text (main): \"stock acquired on or before the date of the enactment of the Creating Small Business Jobs Act of 2010, an amount equal to 7 percent of the amount excluded from gross income for the taxable year under section 1202.\"\nQuoted text (related): \"the acquisition date for purposes of this section shall be the first day on which such stock was held by the taxpayer determined after the application of section 1223.\"\nExplanation: The Act struck former 1202(a)(4)(C), which turned off the AMT preference for 100%-exclusion stock using 1202's acquisition-date rule (holding period tacked under 1223). It moved the condition into 57(a)(7) as 'stock acquired on or before' September 27, 2010, without that tacking rule, which applies only 'for purposes of this section' (1202). Example: stock bought in 2009 is rolled over under 1045 in 2012 into replacement stock. Section 1202 treats the replacement stock as acquired in 2009, so it gets only a 75% exclusion. But the stock was 'acquired' in 2012 for purposes of 57(a)(7), so the 7% preference no longer applies. On $10,000,000 of excluded gain, that removes a $700,000 preference, worth up to about $196,000 of AMT. Before 2025 the preference applied to such stock.",
+  "status": 200,
+  "wallMs": 276649,
+  "usage": {
+    "prompt_tokens": 2340806,
+    "completion_tokens": 14063,
+    "total_tokens": 2354869,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 13579
+    }
+  },
+  "usd": 0.2411121,
+  "data": {
+    "confirmed_defect_statement": "Section 57(a)(7) keys the 7-percent AMT preference to the literal date the stock was 'acquired,' while the 75-percent exclusion it taxes is determined under section 1202's acquisition-date rule that applies section 1223 tacking, so stock received in a section 1045 rollover gets the pre-2010 exclusion percentage without the corresponding AMT preference.",
+    "quotes": "In the case of stock acquired on or before the date of the enactment of the Creating Small Business Jobs Act of 2010 || the acquisition date for purposes of this section shall be the first day on which such stock was held by the taxpayer determined after the application of section 1223. || Except for purposes of subsections (a)(2) and (c)(2)(A) of section 1202, in determining the period for which the taxpayer has held property the acquisition of which resulted under section 1045",
+    "reasoning": "The quoted text of section 57(a)(7) is accurate, and section 1202(a)(4) (like 1202(a)(3) and (a)(6)(B)) redefines 'acquisition date' using section 1223 tacking expressly 'for purposes of this section,' and no provision extends that definition to section 57. Section 1223(13) does apply outside the two enumerated 1202 rules, but it is a holding-period rule: it includes the predecessor's period 'in determining the period for which the taxpayer has held property,' and does not change the date on which the replacement stock was actually acquired. The very existence of the separate acquisition-date rule in section 1202 confirms that section 1223 tacking alone does not alter acquisition date. No other provision in the Code, including the section 7701 definitions or any coordination rule, addresses acquisition date for the AMT preference. The result is that 75-percent-exclusion stock received in a section 1045 rollover escapes the 7-percent preference that would apply to the same stock absent the rollover.",
+    "resolving_provisions": "26 USC 1223(13) (bears on the point but does not resolve it)",
+    "verdict": "DEFECT_CONFIRMED"
+  }
+}

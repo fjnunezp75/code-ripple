@@ -1,0 +1,25 @@
+{
+  "id": "G_50a4_FEOC",
+  "claim": "Main provision: 26 USC 50(a)(4)\nRelated provisions: 26 USC 6418(a); 26 USC 6418(g)(3); 26 USC 7701(a)(51)(D)(i)(II); 26 USC 6417(e); 26 USC 48E(d)(6)(B)\nDefect type: loophole\nQuoted text (main): \"means any taxpayer who has been allowed a credit under section 48E(a) for any taxable year beginning after the date which is 2 years after the date of enactment of this paragraph\"\nQuoted text (related): \"the transferee taxpayer specified in such election (and not the eligible taxpayer) shall be treated as the taxpayer for purposes of this title with respect to such credit (or such portion thereof)\"\nExplanation: The new 100% recapture applies only to an applicable payment 'made by a specified taxpayer' within 10 years after 'such taxpayer placed in service' the 48E property, and a specified taxpayer is one 'allowed a credit under section 48E(a)'. When the project owner sells its 48E credit under 6418, the transferee and not the owner is treated as the taxpayer with respect to the credit, so the owner, which placed the property in service and later pays a specified foreign entity under an effective-control O&M or licensing contract, was never 'allowed' the credit, and the transferee, which was allowed it, neither placed the property in service nor made the payment. Example: an owner places a $200m storage project in service in 2028, sells the $60m credit to a bank, and in 2030 signs an exclusive O&M contract with a Chinese-controlled firm: nobody owes the $60m recapture, whereas an owner that kept the credit, or a tax-exempt using 6417 (whose credit 6417(e) deems 'allowed'), would. The same Act renumbered the cross-reference in 6418(g)(3) but extended the transferee basis and notification rules only to dispositions and cessations, not to applicable payments, and 50(a)(5) shows applicable payments were meant to be fully integrated into recapture; the same gap arises for partnership-owned projects (partners are allowed the credit, the partnership makes the payment).",
+  "status": 200,
+  "wallMs": 196262,
+  "usage": {
+    "prompt_tokens": 2340908,
+    "completion_tokens": 9518,
+    "total_tokens": 2350426,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9014
+    }
+  },
+  "usd": 0.23884980000000003,
+  "data": {
+    "confirmed_defect_statement": "Because §6418(a) makes a credit transferee, and not the project owner, the taxpayer for the transferred 48E credit, while §50(a)(4)(C) requires the same specified taxpayer both to have been allowed the credit and to have placed the property in service, an applicable payment made by the owner after a credit transfer triggers no 100% recapture under §50(a)(4).",
+    "quotes": "the term “specified taxpayer” means any taxpayer who has been allowed a credit under section 48E(a) for any taxable year beginning after the date which is 2 years after the date of enactment of this paragraph || the transferee taxpayer specified in such election (and not the eligible taxpayer) shall be treated as the taxpayer for purposes of this title with respect to such credit (or such portion thereof) || is disposed of, or otherwise ceases to be investment credit property with respect to the eligible taxpayer, before the close of the recapture period",
+    "reasoning": "The cited text is accurately described: §50(a)(4)(C) keys the 100% recapture to a taxpayer that was allowed the §48E credit, and §6418(a) expressly treats the transferee, not the eligible owner, as the taxpayer for that credit. The recapture-notification rule in §6418(g)(3)(B) is limited to a disposition or other cessation of investment credit property, while §50(a)(5) separately lists applicable payments, indicating they are not automatically folded into that notice/recapture framework. Section 48E(d)(6) is a separate eligibility denial and does not impose recapture on a transferred credit. Section 6417(e), by contrast, expressly deems the credit allowed to the applicable entity, which highlights the absence of an equivalent rule for §6418 transfers. Nothing in the Code resolves the mismatch for a post-transfer applicable payment.",
+    "resolving_provisions": "None that resolves. Provisions bearing on it: 26 USC 6418(g)(3)(B) (recapture notice only for disposition/cessation); 26 USC 50(a)(5) (applicable payments listed separately); 26 USC 48E(d)(6) (separate eligibility denial); 26 USC 6417(e) (deemed allowed for applicable entities).",
+    "verdict": "DEFECT_CONFIRMED"
+  }
+}

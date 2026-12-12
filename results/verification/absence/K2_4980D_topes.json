@@ -1,0 +1,25 @@
+{
+  "id": "K2_4980D_topes",
+  "claim": "Main provision: 26 USC 4980D(g)\nRelated provisions: 26 USC 4980D(e)(1); 26 USC 4980D(c)(2)-(3); 26 USC 4980D(b)(3); 26 USC 9826(b)(1)\nDefect type: trap\nQuoted text (main): \"(and the reference in subsection (e)(1) to the employer) shall be treated as including a reference to such entity.\"\nQuoted text (related): \"10 percent of the aggregate amount paid or incurred by the employer (or predecessor employer) during the preceding taxable year for group health plans, or\"\nExplanation: Subsection (g) makes the plan and 'the employer' in (e)(1) 'include' the PBM instead of replacing them. A PBM's own failure to deliver the §9826(b) semiannual report to the plan is therefore a failure of the 'group health plan', and the employer (the intended recipient of the report) remains liable under (e)(1) alongside the PBM, with no allocation rule. The employer also cannot 'correct' its vendor's default within the 30-day window of (c)(2). Meanwhile the reasonable-cause cap in (c)(3)(A) and the minimum tax in (b)(3) still key on 'the employer': its taxable year, its prior-year health spending, and an income-tax examination 'sent to the employer'. For a PBM serving many plans it is therefore unclear whether there is one cap, one cap per sponsor, or none. Example: a PBM serving 1,000 self-insured plans of 100 participants each misses a report by 60 days. The literal tax is $100 x 60 x 100 = $600,000 per plan ($600M in total), each employer is jointly liable for its $600,000, and the PBM's cap could be $500,000 in total or up to $500M. The separate liability rules in (e)(2)-(3) show that each liable person was meant to bear tax for its own failure.",
+  "status": 200,
+  "wallMs": 182827,
+  "usage": {
+    "prompt_tokens": 2340870,
+    "completion_tokens": 5729,
+    "total_tokens": 2346599,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5321
+    }
+  },
+  "usd": 0.2369515,
+  "data": {
+    "confirmed_defect_statement": "Section 4980D(g) makes a PBM an additional person within the 'group health plan' and 'employer' references rather than replacing the employer, so a PBM's failure to furnish a §9826(b) report can leave both the PBM and each plan's employer liable without an allocation rule, while the §4980D(c)(3) cap remains keyed to the employer's taxable year and spending and is indeterminate as applied to a multi-plan PBM.",
+    "quotes": "The following shall be liable for the tax imposed by subsection (a) on a failure: (1) Except as otherwise provided in this subsection, the employer. || (and the reference in subsection (e)(1) to the employer) shall be treated as including a reference to such entity. || 10 percent of the aggregate amount paid or incurred by the employer (or predecessor employer) during the preceding taxable year for group health plans, or",
+    "reasoning": "The operative text is additive: subsection (g) says the plan and employer references are 'treated as including' the PBM; it does not say the PBM is substituted for them. Nothing in §4980D or §9826 allocates the tax between the employer and the PBM, and §4980D(e)(1) continues to name the employer as liable. The cap in §4980D(c)(3)(A) is expressly measured by the employer's taxable year and the employer's prior-year group health spending, which is indeterminate when the same PBM serves many plans. Section 7701(c)'s rule that 'includes' is not exclusive in definitions supports, rather than resolves, the additive reading, and §4980D(e)(2)-(3)'s separate rules for certain persons do not address this overlap.",
+    "resolving_provisions": "",
+    "verdict": "DEFECT_CONFIRMED"
+  }
+}

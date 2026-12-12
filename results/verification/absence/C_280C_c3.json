@@ -1,0 +1,25 @@
+{
+  "id": "C_280C_c3",
+  "claim": "Main provision: 26 USC 280C(c)(3)\nRelated provisions: 26 USC 280C(b)(3); 26 USC 280C(b)(4); 26 USC 41(f)(1)\nDefect type: bad_cross_reference\nQuoted text (main): \"(3) Controlled groups Paragraph (3) of subsection (b) shall apply for purposes of this subsection.\"\nQuoted text (related): \"(4) Controlled groups In the case of a corporation which is a member of a controlled group of corporations (within the meaning of section 41(f)(5))\"\nExplanation: Section 280C(c)(3), part of the 280C(c) amended by P.L. 119-21, applies 'paragraph (3) of subsection (b)' to the research credit. In subsection (b), paragraph (3) is the 45C 'Election of reduced credit'; the controlled-group rule is paragraph (4). Read literally, the R&D controlled-group rule imports a second, redundant reduced-credit election and gives no authority to apply the 174A reduction on a group basis. Example: a three-member controlled group computes one research credit of $3,000,000 under section 41(f)(1) and allocates it among members. No operative rule says how each member's domestic R&E is reduced under (c)(1), or whether the (c)(2) election is made member by member or for the group. The heading 'Controlled groups' shows the intended target is (b)(4). The 2025 revival of the deduction reduction for domestic R&E makes this mismatch decisive again.",
+  "status": 200,
+  "wallMs": 91659,
+  "usage": {
+    "prompt_tokens": 2340769,
+    "completion_tokens": 2931,
+    "total_tokens": 2343700,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2592
+    }
+  },
+  "usd": 0.2355424,
+  "data": {
+    "confirmed_defect_statement": "Section 280C(c)(3) cross-references subsection (b)(3), the clinical-testing reduced-credit election, instead of subsection (b)(4), the controlled-group rule, so the research-credit reduction lacks any operative controlled-group application and instead imports a redundant, misfit election.",
+    "quotes": "\"(3) Controlled groups Paragraph (3) of subsection (b) shall apply for purposes of this subsection.\" || \"(3) Election of reduced credit (A) In general In the case of any taxable year for which an election is made under this paragraph—\" || \"(4) Controlled groups In the case of a corporation which is a member of a controlled group of corporations (within the meaning of section 41(f)(5))\"",
+    "reasoning": "The cited text is accurately quoted: 280C(c)(3) is headed \"Controlled groups\" but directs application of subsection (b)(3). In the Code as given, (b)(3) is the reduced-credit election for qualified clinical testing under section 45C, while the controlled-group rule is (b)(4). Section 41(f)(1) aggregates controlled-group members for computing the research credit, but it does not supply the missing 280C(c) rule for reducing domestic R&E on a group basis or for allocating that reduction among members. No other provision, definition, coordination rule, or effective-date rule in the Code resolves the mismatch.",
+    "resolving_provisions": "",
+    "verdict": "DEFECT_CONFIRMED"
+  }
+}

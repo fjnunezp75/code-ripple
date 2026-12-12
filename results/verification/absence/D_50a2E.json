@@ -1,0 +1,25 @@
+{
+  "id": "D_50a2E",
+  "claim": "Main provision: 26 USC 50(a)(2)(E)\nRelated provisions: 26 USC 48E(d)(1); 26 USC 48E(e)(4); 26 USC 6418(g)(4)\nDefect type: bad_cross_reference\nQuoted text (main): \"Rules similar to the rules of this paragraph shall apply in cases where qualified progress expenditures were taken into account under the rules referred to in section 48(b), 48A(b)(3), 48B(b)(3), 48C(b)(2), 48D(b)(5), or 48E(e).\"\nQuoted text (related): \"Certain progress expenditure rules made applicable Rules similar to the rules of subsections (c)(4) and (d) of section 46\"\nExplanation: Every other cite in this list points to the progress-expenditure rule of the relevant credit, but the 48E progress-expenditure rule is in 48E(d)(1); 48E(e) is the phase-out subsection, now containing the 2025 wind/solar termination in (e)(4), and refers to no progress-expenditure rules. As a result there is no statutory recapture of 48E credits taken on qualified progress expenditures when the property never becomes creditable. The 2025 termination makes this concrete: a wind farm with a multi-year build that claims 48E progress-expenditure credits on 2026-2027 spending and is then placed in service in 2028 (after December 31, 2027) is outside 48E under (e)(4), yet 50(a)(2) cannot recapture the credits already taken (e.g., 30% of $300m of progress expenditures, $90m). Section 50(a) was amended by the same Act without correcting the cite.",
+  "status": 200,
+  "wallMs": 146479,
+  "usage": {
+    "prompt_tokens": 2340815,
+    "completion_tokens": 5218,
+    "total_tokens": 2346033,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4751
+    }
+  },
+  "usd": 0.2366905,
+  "data": {
+    "confirmed_defect_statement": "Section 50(a)(2)(E) cross-references 48E(e), which contains the credit phase-out and the post-2027 wind/solar termination rather than the progress-expenditure rule in 48E(d)(1), so 48E progress-expenditure credits are not recaptured under the progress-expenditure recapture rule when the property is later placed in service after the termination date and never becomes creditable.",
+    "quotes": "Rules similar to the rules of this paragraph shall apply in cases where qualified progress expenditures were taken into account under the rules referred to in section 48(b), 48A(b)(3), 48B(b)(3), 48C(b)(2), 48D(b)(5), or 48E(e). || Certain progress expenditure rules made applicable Rules similar to the rules of subsections (c)(4) and (d) of section 46 shall apply for purposes of subsection (a). || This section shall not apply to any qualified property placed in service by the taxpayer after December 31, 2027, which is part of an applicable facility.",
+    "reasoning": "The main text does say what the claim says: 50(a)(2)(E) lists 48E(e) among the progress-expenditure rules. But 48E(d)(1) is the provision that actually applies the section 46 progress-expenditure rules, while 48E(e) is the credit phase-out, now including the 2025 wind/solar termination in 48E(e)(4). Section 6418(g)(4) only bars elective payment or transfer of credits allowed under progress-expenditure rules; it does not supply recapture. No general coordination rule, transition rule, or other Code provision restores the missing recapture for 48E progress expenditures. Thus the mismatch produces the claimed gap.",
+    "resolving_provisions": "None found; 26 USC 48E(d)(1), 26 USC 48E(e)(4), and 26 USC 6418(g)(4) bear on the issue but do not resolve it.",
+    "verdict": "DEFECT_CONFIRMED"
+  }
+}

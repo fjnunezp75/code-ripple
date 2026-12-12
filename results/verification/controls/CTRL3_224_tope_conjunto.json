@@ -1,0 +1,25 @@
+{
+  "id": "CTRL3_224_tope_conjunto",
+  "claim": "Main provision: 26 USC 224(b)(1)\nRelated provisions: 26 USC 225(b)(1), 224(b)(2), 225(b)(2)\nDefect type: filing_status_anomaly\nQuoted text (main): \"The amount allowed as a deduction under this section for any taxable year shall not exceed $25,000.\"\nQuoted text (related): \"The amount allowed as a deduction under this section for any taxable year shall not exceed $12,500 ($25,000 in the case of a joint return).\"\nExplanation: The two parallel deductions both phase out over $150,000 ($300,000 joint), but only the overtime cap doubles for joint returns. Two waiters each earning $25,000 of tips are capped at $25,000 combined as a married couple filing jointly, but at $50,000 as two single filers, so identical aggregate income is taxed differently by marital status. Because the phase-out threshold of section 224 is doubled for a joint return while its cap is not, and because section 225 doubles its cap, the omission in section 224 appears to be a drafting inconsistency rather than a deliberate design.",
+  "status": 200,
+  "wallMs": 116263,
+  "usage": {
+    "prompt_tokens": 2340673,
+    "completion_tokens": 4302,
+    "total_tokens": 2344975,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3908
+    }
+  },
+  "usd": 0.23621830000000002,
+  "data": {
+    "confirmed_defect_statement": "",
+    "quotes": "The amount allowed as a deduction under this section for any taxable year shall not exceed $25,000. || The amount allowed as a deduction under this section for any taxable year shall not exceed $12,500 ($25,000 in the case of a joint return). || ...reduced (but not below zero) by $100 for each $1,000 by which the taxpayer's modified adjusted gross income exceeds $150,000 ($300,000 in the case of a joint return).",
+    "reasoning": "The quoted text is accurate: section 224(b)(1) caps the tips deduction at a flat $25,000, while section 224(b)(2)(A) and section 225(b)(2)(A) both phase out over $150,000 ($300,000 on a joint return), and section 225(b)(1) expressly doubles its cap for joint returns. Section 224(f) (like section 225(e)) requires married individuals to file jointly to claim the deduction, so a couple cannot obtain two separate caps by filing separately; the return-level reading is confirmed by section 225's joint parenthetical, which would be superfluous if the caps were per spouse. No other provision in the Code (including section 63(b)(5), section 199A(c)(4)(D), or section 6213(g)(2)(Y), which merely reference section 224) coordinates, overrides, or adjusts the section 224 cap for joint returns, and no enacted-but-ineffective amendment addresses it. The differing treatment between two otherwise parallel deductions with identical phase-out thresholds and identical joint-filing rules is therefore an unresolved drafting asymmetry, not a resolved or merely apparent one.",
+    "resolving_provisions": "",
+    "verdict": "DEFECT_CONFIRMED"
+  }
+}

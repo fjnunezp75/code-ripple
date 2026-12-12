@@ -1,0 +1,7 @@
+work/
+launch/
+*.zip
+*.xml
+node_modules/
+__pycache__/
+.env

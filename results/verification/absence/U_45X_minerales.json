@@ -1,0 +1,25 @@
+{
+  "id": "U_45X_minerales",
+  "claim": "Main provision: 26 USC 45X(b)(3)(A)\nRelated provisions: 26 USC 45X(b)(3)(C); 26 USC 45X(c)(1)(A)(v); 26 USC 45X(b)(1)(M)\nDefect type: other\nQuoted text (main): \"Subject to subparagraphs (C) and (D), in the case of any eligible component sold after December 31, 2029, the amount determined under this subsection with respect to such component shall be equal to the product of—\"\nQuoted text (related): \"In the case of any applicable critical mineral (other than metallurgical coal) produced after December 31, 2030, the amount determined under this subsection with respect to such mineral shall be equal to the product of—\"\nExplanation: Before 2025, 45X(b)(3)(C) said the general phase-out 'shall not apply' to applicable critical minerals; Pub. L. 119-21 struck that exclusion and substituted a separate production-date phase-out for minerals beginning with production after 2030 (75% in 2031, 50% in 2032, 25% in 2033). Because critical minerals are 'eligible components' and (A) is merely 'subject to' (C), the general sale-date phase-out now also applies to every mineral not covered by (C), i.e. minerals produced in or before 2030 and sold after 2029. Example: lithium hydroxide produced and sold in 2030 gets 75% of the 10% credit instead of 100%; lithium produced in December 2030 and sold in January 2032 gets 25% under (A), while lithium produced in January 2031 and sold in January 2032 gets 75% under (C), so later production earns more, and if (A) and (C) are applied cumulatively the 2031-2033 percentages are cut again. The new mineral-specific schedule starting only with 2031 production shows that 2030 production was meant to receive the full credit.",
+  "status": 200,
+  "wallMs": 139368,
+  "usage": {
+    "prompt_tokens": 2340870,
+    "completion_tokens": 6338,
+    "total_tokens": 2347208,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5814
+    }
+  },
+  "usd": 0.237256,
+  "data": {
+    "confirmed_defect_statement": "Because §45X(b)(3)(A) applies the general sale-date phase-out to every eligible component sold after 2029 while §45X(b)(3)(C) applies only to applicable critical minerals produced after 2030, a mineral produced in 2030 and sold in 2032 is phased down to 25 percent under (A), whereas a mineral produced in 2031 and sold in 2032 receives 75 percent under (C).",
+    "quotes": "Subject to subparagraphs (C) and (D), in the case of any eligible component sold after December 31, 2029, the amount determined under this subsection with respect to such component shall be equal to the product of— || In the case of any applicable critical mineral (other than metallurgical coal) produced after December 31, 2030, the amount determined under this subsection with respect to such mineral shall be equal to the product of— || in the case of any applicable critical mineral, an amount equal to 10 percent (2.5 percent in the case of metallurgical coal) of the costs incurred by the taxpayer with respect to production of such mineral.",
+    "reasoning": "The cited text is accurate: §45X(c)(1)(A)(v) makes an applicable critical mineral an eligible component, and §45X(b)(1)(M) gives it the 10 percent credit (2.5 percent for metallurgical coal). Section 45X(b)(3)(A) applies the general sale-date phase-out to any eligible component sold after December 31, 2029, expressly subject to subparagraphs (C) and (D). Section 45X(b)(3)(C) applies only to applicable critical minerals produced after December 31, 2030. Thus minerals produced in or before 2030 are not covered by (C), so (A) applies by its terms, while later-produced minerals get the production-date schedule under (C). No other provision in the Code coordinates these rules, excludes pre-2031 production from (A), or provides a transition rule; the “subject to” clause does not fill that gap.",
+    "resolving_provisions": "26 USC 45X(b)(3)(A); 26 USC 45X(b)(3)(C); 26 USC 45X(c)(1)(A)(v); 26 USC 45X(b)(1)(M)",
+    "verdict": "DEFECT_CONFIRMED"
+  }
+}

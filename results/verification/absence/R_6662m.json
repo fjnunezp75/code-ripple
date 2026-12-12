@@ -1,0 +1,25 @@
+{
+  "id": "R_6662m",
+  "claim": "Main provision: 26 USC 6662(m)(1)\nRelated provisions: 26 USC 6662(d)(1); 26 USC 6662(m)(2); 26 USC 6695B(a)(3)\nDefect type: other\nQuoted text (main): \"for which there is a disallowance of an applicable energy credit for any taxable year, for purposes of determining whether there is a substantial understatement of income tax for such taxable year, subsection (d)(1) shall be applied—\"\nQuoted text (related): \"(m) Substantial understatement of income tax due to disallowance of applicable energy credits\"\nExplanation: The heading targets understatements 'due to' disallowed energy credits. The operative text, however, lowers the substantial-understatement threshold from 10% to 1% for the taxpayer's whole understatement for the year once there is any disallowance at all, however small. Example: a corporation with $500,000,000 of tax has an unrelated $8,000,000 transfer-pricing understatement, below the normal $10,000,000 threshold and so not penalized. If $10,000 of 45X credit is also disallowed for a cost-ratio error, the threshold drops to $5,000,000, and a 20% penalty, about $1,602,000, falls on the entire $8,010,000. Nearly all of that comes from items unrelated to energy credits. By contrast, 6695B(a)(3) ties its penalty to the understatement that the inaccuracy 'resulted in'.",
+  "status": 200,
+  "wallMs": 54098,
+  "usage": {
+    "prompt_tokens": 2340766,
+    "completion_tokens": 3479,
+    "total_tokens": 2344245,
+    "prompt_tokens_details": {
+      "cached_tokens": 2340096
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3009
+    }
+  },
+  "usd": 0.025207459999999998,
+  "data": {
+    "confirmed_defect_statement": "Section 6662(m)(1) reduces the substantial-understatement thresholds in section 6662(d)(1) from 10 percent to 1 percent for the taxpayer’s entire understatement whenever any applicable energy credit is disallowed, without limiting the threshold reduction or resulting penalty to the portion of the understatement attributable to that disallowed credit, so unrelated understatements can become penalized.",
+    "quotes": "for which there is a disallowance of an applicable energy credit for any taxable year, for purposes of determining whether there is a substantial understatement of income tax for such taxable year, subsection (d)(1) shall be applied— || in subparagraphs (A) and (B), by substituting “1 percent” for “10 percent” each place it appears || The term “disallowance of an applicable energy credit” means the disallowance of a credit under section 45X, 45Y, or 48E by reason of overstating the material assistance cost ratio",
+    "reasoning": "The cited text does what the claim says: once there is any disallowance of an applicable energy credit, section 6662(m)(1) directs that section 6662(d)(1) be applied with “1 percent” substituted for “10 percent” in subparagraphs (A) and (B), and without regard to subparagraph (C). Section 6662(m)(2) defines the triggering disallowance but supplies no de minimis threshold, allocation rule, or limitation to the portion of the understatement attributable to the energy credit. Thus an unrelated understatement can cross the lowered threshold and become a substantial understatement subject to the 20-percent penalty under section 6662(a) and (b)(2). I found no coordination provision, “notwithstanding” clause, regulatory delegation, or other Code rule that limits section 6662(m) to energy-credit-attributable understatements. The contrast with section 6695B(a)(3), which ties its penalty to the understatement the inaccuracy “resulted in,” does not override section 6662.",
+    "resolving_provisions": "",
+    "verdict": "DEFECT_CONFIRMED"
+  }
+}

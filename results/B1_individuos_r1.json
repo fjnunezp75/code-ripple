@@ -1,0 +1,134 @@
+{
+  "focusFile": "salidas/focos/B1_individuos.txt",
+  "effort": "high",
+  "status": 200,
+  "wallMs": 989031,
+  "attempts": 1,
+  "usage": {
+    "prompt_tokens": 2339673,
+    "completion_tokens": 112855,
+    "total_tokens": 2452528,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 108817
+    }
+  },
+  "usd": 0.29039480000000006,
+  "finish": "stop",
+  "findings": [
+    {
+      "provision": "26 USC 25B(a)",
+      "related_provisions": "26 USC 6433(a), 6433(d)(1)",
+      "defect_type": "loophole",
+      "quote_main": "an amount equal to the applicable percentage of so much of the qualified retirement savings contributions of the eligible individual for the taxable year as do not exceed $2,100",
+      "quote_related": "in an amount equal to the applicable percentage of so much of the qualified retirement savings contributions made by such eligible individual for the taxable year as does not exceed $2,000",
+      "explanation": "Section 25B (kept, and increased to $2,100 by the 2025 Act) and section 6433 (the Saver's Match) both subsidize the same qualified retirement savings contributions, and neither provision coordinates with the other. Section 6433(d)(1) carefully excludes amounts attributable to a match payment itself, but not amounts taken into account under section 25B, which shows the overlap was not considered. Example: a single filer with $20,000 AGI who contributes $2,000 to a traditional IRA in 2027 qualifies for a 50% credit ($1,000, usable against tax) and a 50% match ($1,000 paid into the account) - a 100% subsidy - even though the 2022 design had the match replace the credit.",
+      "who_is_affected": "Low- and moderate-income retirement savers below roughly $75,000 AGI; potentially millions of taxpayers, with up to $2,100 of double benefit each (guess).",
+      "suggested_fix": "Add to 25B(d)(1) (and to 6433(d)(1)) a rule that the same contribution shall not be taken into account under both sections.",
+      "confidence": "medium"
+    },
+    {
+      "provision": "26 USC 24(h)(5)",
+      "related_provisions": "26 USC 24(d)(1), 24(i)(1)",
+      "defect_type": "undefined_or_conflicting_term",
+      "quote_main": "The amount determined under subsection (d)(1)(A) with respect to any qualifying child shall not exceed $1,400, and such subsection shall be applied without regard to paragraph (4) of this subsection.",
+      "quote_related": "15 percent of so much of the taxpayer's earned income (within the meaning of section 32) which is taken into account in computing taxable income for the taxable year as exceeds $3,000",
+      "explanation": "The cap is applied to \"the amount determined under subsection (d)(1)(A)\", which is a single aggregate credit for all qualifying children, so the phrase \"with respect to any qualifying child\" identifies no per-child amount. With 3 children, $50,000 of earned income and no regular tax, the credit is $6,600 and the earned-income formula yields $7,125: read per child the refund is $4,200, read in the aggregate it is $1,400. The aggregate reading would make the 15%-of-earned-income phase-in and the special 3-or-more-children rule in (d)(1)(B)(ii) largely inoperative for families with several children, and section 24(i)(1) indexes the cap as if it were per child, so the aggregate reading defeats the section's own structure.",
+      "who_is_affected": "Families with two or more qualifying children; millions of returns, up to about $2,800 per three-child family at stake.",
+      "suggested_fix": "Provide that the aggregate amount determined under subsection (d)(1)(A) shall not exceed $1,400 multiplied by the number of qualifying children taken into account.",
+      "confidence": "low"
+    },
+    {
+      "provision": "26 USC 224(a)",
+      "related_provisions": "26 USC 224(c); 26 USC 6050W(e); 26 USC 6041(a); 26 USC 3401",
+      "defect_type": "trap",
+      "quote_main": "an amount equal to the qualified tips received during the taxable year that are included on statements furnished to the individual pursuant to section 6041(d)(3), 6041A(e)(3), 6050W(f)(2), or 6051(a)(18), or reported by the taxpayer on Form 4137",
+      "quote_related": "In the case of qualified tips received by an individual during any taxable year in the course of a trade or business (other than the trade or business of performing services as an employee) of such individual",
+      "explanation": "Section 224(c) expressly extends the tips deduction to self-employed individuals, but subsection (a) counts only tips shown on a third-party statement or on Form 4137. Cash tips to a self-employed worker appear on no statement, Form 4137 is an employee form (it computes the employee's share of FICA on unreported tips), and the 6050W statement for card tips is required only if the payee's transactions exceed $20,000 and 200 transactions. A booth-renting stylist with $18,000 of card tips and $5,000 of cash tips therefore gets no deduction, while an employee with identical tips gets the full deduction from the W-2 or Form 4137.",
+      "who_is_affected": "Tipped self-employed workers (stylists, drivers, independent servers); hundreds of thousands of taxpayers and up to $25,000 of deduction each (guess).",
+      "suggested_fix": "Add \", or documented on the individual's books and records in the case of an individual described in subsection (c)\" after “Form 4137 (or successor)”.",
+      "confidence": "medium"
+    },
+    {
+      "provision": "26 USC 224(b)(1)",
+      "related_provisions": "26 USC 225(b)(1), 224(b)(2), 225(b)(2)",
+      "defect_type": "filing_status_anomaly",
+      "quote_main": "The amount allowed as a deduction under this section for any taxable year shall not exceed $25,000.",
+      "quote_related": "The amount allowed as a deduction under this section for any taxable year shall not exceed $12,500 ($25,000 in the case of a joint return).",
+      "explanation": "The two parallel deductions both phase out over $150,000 ($300,000 joint), but only the overtime cap doubles for joint returns. Two waiters each earning $25,000 of tips are capped at $25,000 combined as a married couple filing jointly, but at $50,000 as two single filers, so identical aggregate income is taxed differently by marital status. Because the phase-out threshold of section 224 is doubled for a joint return while its cap is not, and because section 225 doubles its cap, the omission in section 224 appears to be a drafting inconsistency rather than a deliberate design.",
+      "who_is_affected": "Married couples where both spouses earn tips; up to $25,000 of deduction per couple.",
+      "suggested_fix": "In section 224(b)(1), substitute “$12,500 ($25,000 in the case of a joint return)” for “$25,000”.",
+      "confidence": "medium"
+    },
+    {
+      "provision": "26 USC 165(d)(1)",
+      "related_provisions": "26 USC 165(d)(2); 26 USC 162(a)",
+      "defect_type": "trap",
+      "quote_main": "shall be equal to 90 percent of the amount of such losses during such taxable year",
+      "quote_related": "the term “losses from wagering transactions” includes any deduction otherwise allowable under this chapter incurred in carrying on any wagering transaction.",
+      "explanation": "Paragraph (2) sweeps every deduction incurred in carrying on a wagering transaction into “losses from wagering transactions”, so the new permanent 10% disallowance falls on ordinary business deductions, not only on losing bets. A professional player with $500,000 of winnings, $450,000 of losing bets and $50,000 of travel and entry costs may deduct 90% of $500,000 = $450,000 and is taxed on $50,000 even though his net economic profit is zero; the disallowed 10% is not carried forward. Under the prior text losses were allowed dollar-for-dollar up to gains, so (d)(2) merely matched the gambling deductions with gambling income; a permanent 10% haircut on them is a new result that no provision of the section acknowledges.",
+      "who_is_affected": "Professional gamblers and gaming businesses; thousands of taxpayers (guess), 10% of all wagering losses.",
+      "suggested_fix": "Amend (d)(2) to apply only to losses from wagering transactions proper, and exclude deductions allowable under section 162 from the 90% limitation.",
+      "confidence": "medium"
+    },
+    {
+      "provision": "26 USC 128(a)",
+      "related_provisions": "26 USC 3121(a)(18); 26 USC 3306(b)(13)",
+      "defect_type": "missing_conforming_amendment",
+      "quote_main": "Gross income of an employee does not include amounts paid by the employer as a contribution to the Trump account of such employee or of any dependent of such employee",
+      "quote_related": "it is reasonable to believe that the employee will be able to exclude such payment or benefit from income under section 127, 129, 134(b)(4), or 134(b)(5)",
+      "explanation": "The new exclusion is from income tax only, and the FICA and FUTA definitions of wages were not conformed even though they expressly list the comparable employment exclusions under sections 127, 129, 134(b)(4), (5) and 139B. An employer's $2,500 Trump-account contribution for an employee therefore remains wages for social security, Medicare and unemployment tax - $191.25 of employee FICA, $191.25 of employer FICA and FUTA - even though it is excluded for income tax purposes, and the employee cannot recover it. The pattern of 3121(a)(18) and 3306(b)(13), which list each employment-related exclusion, indicates that these definitions are normally conformed when an exclusion is added.",
+      "who_is_affected": "Employees receiving section 128 contributions and their employers; roughly $400 of extra payroll tax per $2,500 contribution (guess).",
+      "suggested_fix": "Add section 128 to the lists in sections 3121(a)(18) and 3306(b)(13).",
+      "confidence": "low"
+    },
+    {
+      "provision": "26 USC 68(a)",
+      "related_provisions": "26 USC 151(d)(3); 26 USC 1(f)(7)(A); 26 USC 164(b)(5)(H)(iii)",
+      "defect_type": "bad_cross_reference",
+      "quote_main": "the amount of the itemized deductions otherwise allowable for the taxable year (determined without regard to this section) shall be reduced by 2⁄37 of the lesser of",
+      "quote_related": "In the case of any taxpayer whose adjusted gross income for the taxable year exceeds the applicable amount in effect under section 68(b), the exemption amount shall be reduced by the applicable percentage.",
+      "explanation": "The 2025 rewrite replaced the Pease limitation, which was keyed to an “applicable amount” in section 68(b), with a limitation keyed to the 37% bracket, and section 68 now has no subsection defining any applicable amount. Three provisions elsewhere still compute by reference to “section 68(b)”: the exemption phase-out in 151(d)(3), the rounding rule in 1(f)(7)(A), and the scope of the optional sales tax tables in 164(b)(5)(H)(iii). For the sales tax tables there is no longer any statutory ceiling on the adjusted gross income to which the tables must extend, and the exemption phase-out has no reference amount; the immediate revenue effect is nil only because section 151(d)(5)(A) sets the exemption at zero, so the defect is one of legal determinability rather than of dollars.",
+      "who_is_affected": "Any taxpayer using the sales tax tables or the exemption phase-out; administrative.",
+      "suggested_fix": "Strike “section 68(b)(2)” from section 1(f)(7)(A), and replace each reference to “section 68(b)” in sections 151(d)(3) and 164(b)(5)(H)(iii) with “section 68(a)(2)”.",
+      "confidence": "medium"
+    },
+    {
+      "provision": "26 USC 530A(d)(2)",
+      "related_provisions": "26 USC 6434(a), (b); 26 USC 139J; 26 USC 128",
+      "defect_type": "other",
+      "quote_main": "the investment in the contract shall not include (A) any qualified general contribution, (B) any contribution provided under section 6434, and (C) the amount of any contribution which is excluded from gross income under section 128",
+      "quote_related": "such eligible child shall be treated as making a payment against the tax imposed by subtitle A (for the taxable year for which the election was made) in an amount equal to $1,000",
+      "explanation": "Section 6434 treats the $1,000 pilot contribution as a payment of tax, not as income, and directs the Secretary to pay it into the child's Trump account; section 530A(d)(2)(B) nevertheless excludes it from the child's investment in the contract, so on a later distribution the $1,000 is included in gross income under section 72 as if it had been an excluded pre-tax contribution. A child born in 2026 who receives the $1,000 with no earnings and withdraws it at 59½ reports $1,000 of income (about $220 of tax at 22%) on money that was never included in income and for which no deduction was ever allowed. A basis exclusion is coherent for true exclusions such as 139J or 128, which defer income, but a payment of tax is not a deferred item, and nothing in section 6434 suggests the $1,000 is meant to be taxed when spent.",
+      "who_is_affected": "Children receiving the pilot contribution; up to $1,000 each for births in 2025-2028 (a few million children, guess).",
+      "suggested_fix": "Amend section 530A(d)(2)(B) so that the investment in the contract includes contributions provided under section 6434.",
+      "confidence": "low"
+    },
+    {
+      "provision": "26 USC 68(a)",
+      "related_provisions": "26 USC 213(a); 26 USC 165; 26 USC 163(d)",
+      "defect_type": "missing_conforming_amendment",
+      "quote_main": "the amount of the itemized deductions otherwise allowable for the taxable year (determined without regard to this section) shall be reduced by 2⁄37 of the lesser of",
+      "quote_related": "to the extent that such expenses exceed 7.5 percent of adjusted gross income",
+      "explanation": "The replaced limitation applies to “the itemized deductions otherwise allowable” without exception, so it now reduces medical expense deductions, personal casualty losses, investment interest and wagering losses. The prior version expressly excepted those categories from its reach, and the 2025 Act re-enacted the limitation without re-enacting any exception (its new subsection (b) only governs ordering with other limitations). Example: a joint filer with $1,000,000 AGI, a $150,000 medical deduction (after the 7.5% floor) and $20,000 of other itemized deductions, above a 37% bracket threshold of about $768,000, suffers a $9,189 reduction, $8,108 of it from medical expenses - roughly $3,000 of extra tax on catastrophic medical costs. Because section 213 already limits medical deductions to the excess over 7.5% of AGI, extending a Pease-type reduction to them is a substantive change that no text explains.",
+      "who_is_affected": "High-income itemizers with large medical, casualty, investment-interest or wagering deductions; tens of thousands of taxpayers (guess).",
+      "suggested_fix": "Add a subsection providing that itemized deductions for purposes of this section shall not include deductions under sections 213, 165(a) for casualty losses, 163(d) or 165(d).",
+      "confidence": "low"
+    },
+    {
+      "provision": "26 USC 529A(b)(2)(B)(i)",
+      "related_provisions": "26 USC 2503(b)(1), 2503(b)(2)(B)",
+      "defect_type": "missing_conforming_amendment",
+      "quote_main": "the amount in effect under section 2503(b) (determined by substituting “1996” for “1997” in paragraph (2)(B) thereof)",
+      "quote_related": "the cost-of-living adjustment determined under section 1(f)(3) for such calendar year by substituting “calendar year 1997” for “calendar year 2016” in subparagraph (A)(ii) thereof",
+      "explanation": "The ABLE annual contribution limit is defined by reference to the gift tax annual exclusion, but the 2025 amendment directs that the exclusion be recomputed with 1996 rather than 1997 as the CPI base year. Because 1996 prices are lower than 1997 prices, the recomputed figure exceeds the actual exclusion by roughly one year of inflation: if the 2025 exclusion is $19,000 and the CPI ratio is 1.023, the ABLE limit is about $19,400. A single donor who contributes the full ABLE limit therefore makes a taxable gift of about $400 (or consumes lifetime exemption), while a donor who gives exactly the annual exclusion cannot use all the ABLE room - the opposite of the limit's evident purpose of letting permitted ABLE contributions be made without gift tax consequences.",
+      "who_is_affected": "Contributors to ABLE accounts; small amounts but every ABLE account.",
+      "suggested_fix": "Strike “(determined by substituting ‘1996’ for ‘1997’ in paragraph (2)(B) thereof)” from section 529A(b)(2)(B)(i).",
+      "confidence": "low"
+    }
+  ],
+  "events": [],
+  "reasoning_tail": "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"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "O_7701a51_medicion",
+  "claim": "Main provision: 26 USC 7701(a)(51)(D)(i)(I)(bb)-(cc)\nRelated provisions: 26 USC 7701(a)(51)(G); 26 USC 7701(a)(51)(H); 26 USC 45Y(g)(13); 26 USC 48E(d)(6); 26 USC 45X(d)(4)\nDefect type: undefined_or_conflicting_term\nQuoted text (main): \"(bb) a single specified foreign entity owns at least 25 percent of such entity, (cc) one or more specified foreign entities own in the aggregate at least 40 percent of such entity\"\nQuoted text (related): \"in the case of a corporation, ownership (by vote or value) of more than 50 percent of the stock in such corporation\"\nExplanation: The foreign-influenced-entity definition uses two ownership thresholds but never says what is measured. Everywhere else the statute is explicit: subparagraph (G) defines control as 'ownership (by vote or value) of more than 50 percent of the stock' (and for a partnership, 'more than 50 percent of the profits interests or capital interests'), and subparagraph (H) only supplies attribution rules. As written, an S corporation or partnership whose single specified foreign entity holder has, say, a 30 percent profits interest but a 2 percent vote is either a foreign-influenced entity (profits measure) or not (vote measure), and either answer wipes out (or preserves) the entire 45Y, 48E, 45X, 45Q, 45U and 45Z credit for that taxpayer. Nothing in the text indicates which measure Congress intended, and the two outcomes differ by the whole credit.",
+  "status": 200,
+  "wallMs": 37574,
+  "usage": {
+    "prompt_tokens": 2340795,
+    "completion_tokens": 2155,
+    "total_tokens": 2342950,
+    "prompt_tokens_details": {
+      "cached_tokens": 2340096
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1653
+    }
+  },
+  "usd": 0.02454836,
+  "data": {
+    "confirmed_defect_statement": "Section 7701(a)(51)(D)(i)(I)(bb)-(cc) sets 25-percent single-holder and 40-percent aggregate ownership thresholds for 'foreign-influenced entity' status (disqualifying the taxpayer from the credits under sections 45Y, 48E, 45X, 45Q, 45U and 45Z) without specifying whether ownership is measured by vote, value, capital or profits, and no provision of the Code supplies the missing measure, so the same holder's interest can make the taxpayer a prohibited foreign entity or not depending on the unstated measure.",
+    "quotes": "(bb) a single specified foreign entity owns at least 25 percent of such entity, (cc) one or more specified foreign entities own in the aggregate at least 40 percent of such entity || For purposes of subparagraph (C)(v), the term “control” means— (i) in the case of a corporation, ownership (by vote or value) of more than 50 percent of the stock in such corporation || Determination of ownership For purposes of this paragraph, section 318(a)(2) shall apply for purposes of determining ownership of stock in a corporation. Similar principles shall apply for purposes of determining ownership of interests in any other entity.",
+    "reasoning": "The cited text is accurate: subparagraph (D)(i)(I) states bare 'owns at least 25 percent' and 'own in the aggregate at least 40 percent' thresholds with no measure of ownership. Subparagraph (G) shows that Congress knew how to specify a measure, but it is expressly confined to 'control' as used for subparagraph (C)(v), and subparagraph (H) supplies only attribution rules (section 318(a)(2) and similar principles), which say nothing about whether a direct holding is counted by vote, value, capital, or profits. The credit sections that incorporate the definition (45Y(g)(13), 48E(d)(6), 45X(d)(4), 45Q(f)(10), 45U(c)(3), 45Z(f)(8)) merely cross-reference 7701(a)(51) and add no clarifying measure. Subparagraph (K) gives only general regulatory authority and does not expressly address the point.",
+    "resolving_provisions": "",
+    "verdict": "DEFECT_CONFIRMED"
+  }
+}

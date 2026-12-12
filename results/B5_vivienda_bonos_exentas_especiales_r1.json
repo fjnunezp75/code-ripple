@@ -1,0 +1,134 @@
+{
+  "focusFile": "salidas/focos/B5_vivienda_bonos_exentas_especiales.txt",
+  "effort": "high",
+  "status": 200,
+  "wallMs": 1040676,
+  "attempts": 1,
+  "usage": {
+    "prompt_tokens": 2333101,
+    "completion_tokens": 57817,
+    "total_tokens": 2390918,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 53514
+    }
+  },
+  "usd": 0.26221859999999997,
+  "finish": "stop",
+  "findings": [
+    {
+      "confidence": "medium",
+      "defect_type": "effective_date",
+      "explanation": "Section 4475 imposes a brand-new excise tax but contains no effective date, no return or deposit date, no penalty for failure to collect, and no registration requirement; § 6302(b) (returns, stamps, coupons) does not cover chapter 36, and § 6415 (refund of collected taxes) covers only §§ 4251, 4261 and 4271, so a provider has no statutory route to recover an amount it collected and later determines was not taxable. Under the ordinary rule a new Code provision takes effect on enactment, so a $10,000 cash-funded transfer made the day after enactment owes $100 even though no forms, deposit rules or refund machinery existed; conversely a provider that under-collects in a quarter has no defined due date for the quarterly remittance. The absence of any date provision in a section that is otherwise complete (rates, liability, definitions, anti-conduit rule) indicates this was an oversight rather than a choice.",
+      "provision": "26 USC 4475",
+      "quote_main": "There is hereby imposed on any remittance transfer a tax equal to 1 percent of the amount of such transfer.",
+      "quote_related": "Credit or refund of any overpayment of tax imposed by section 4251, 4261, or 4271 may be allowed to the person who collected the tax and paid it to the Secretary",
+      "related_provisions": "26 USC 6302(b); 26 USC 6415(a); 26 USC 6601(a)",
+      "suggested_fix": "Add: \"This section shall apply to remittance transfers made after December 31, 2025, and tax collected under this section shall be repaid or credited under rules similar to section 6415.\"",
+      "who_is_affected": "All senders of cash-funded remittance transfers and every remittance transfer provider (money transmitters, banks handling cash wires): billions of dollars of transfers annually and roughly $1 billion of tax per $100 billion of eligible transfers (guess)."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "undefined_or_conflicting_term",
+      "explanation": "Section 4980D(g) makes a pharmacy benefit manager an \"employer\" and its arrangement a \"group health plan\" only for § 9826 requirements, but the excise tax's dollar cap in § 4980D(c)(3)(A) is computed from the employer's spending on group health plans and its taxable year, and the liability rule in (e)(1) uses \"including,\" so it is unclear whether the PBM is jointly liable with the plan employer or substituted for it. A PBM with 5,000-participant plan reports missing for 30 days faces a nominal $100 x 30 x 5,000 = $15,000,000, but if its own group-health spending is $20,000,000 its cap is $2,000,000, and if its own premiums are zero (it only administers), the cap is zero and the sanction disappears. Because § 9831(a)(2) is switched off only for § 9826 while § 4980D(d)(1) still exempts small employers' insured plans, the same failure is exempt in the employer's hands but not in the PBM's, a result the text does not explain.",
+      "provision": "26 USC 4980D(g)",
+      "quote_main": "any reference in this section to such group health plan (and the reference in subsection (e)(1) to the employer) shall be treated as including a reference to such entity.",
+      "quote_related": "10 percent of the aggregate amount paid or incurred by the employer (or predecessor employer) during the preceding taxable year for group health plans",
+      "related_provisions": "26 USC 4980D(c)(3)(A); 26 USC 4980D(e)(1); 26 USC 9831(a)(2); 26 USC 9826",
+      "suggested_fix": "Replace \"including a reference to such entity\" with \"and, in the case of such a requirement, the tax imposed by subsection (a) shall be computed with respect to such entity without regard to subsection (c)(3) and shall be limited to $100,000 for each plan year.\"",
+      "who_is_affected": "Pharmacy benefit managers and the group health plans (thousands of plans, tens of millions of participants) that contract with them."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "loophole",
+      "explanation": "Section 42(h)(4)(B) makes the volume-cap exemption all-or-nothing for a building: if the 25-percent aggregate test is met and at least one obligation issued after 2025 finances 5 percent of basis, paragraph (1) ceases to apply to the entire credit. Because the 25 percent can be made up mostly of bonds issued years earlier (already counted under § 146), a project with $20,000,000 of basis, $5,000,000 of 2018 bonds and a $1,000,000 2026 issue qualifies, so the State uses only $1,000,000 of 2026 cap yet the full annual credit (roughly $1,800,000 for 10 years) escapes the cap. The post-2025 issue-date condition shows the drafters were guarding against old financing riding along, but a 5-percent floor does not accomplish that; the 50-percent rule has this all-or-nothing structure, but there the majority of the basis had to be bond-financed.",
+      "provision": "26 USC 42(h)(4)(B)(ii)",
+      "quote_main": "25 percent or more of the aggregate basis of such building and the land on which the building is located is financed by 1 or more obligations described in subparagraph (A)",
+      "quote_related": "Paragraph (1) shall not apply to the portion of any credit allowable under subsection (a) which is attributable to eligible basis financed by any obligation the interest on which is exempt from tax under section 103",
+      "related_provisions": "26 USC 42(h)(4)(A); 26 USC 146(a)",
+      "suggested_fix": "Add at the end of clause (ii)(II): \"and such obligations are attributable to not less than 25 percent of the aggregate basis of such building and land\".",
+      "who_is_affected": "Low-income housing developers and State housing credit agencies; potentially billions of dollars of credit moved outside the volume cap."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "missing_conforming_amendment",
+      "explanation": "The amended § 4960(c)(2) contains no compensation ranking: it defines a covered employee as any employee or former employee who worked for the organization in any year after 2016, whereas the parallel for-profit provision, § 162(m)(3), still limits coverage to the PEO/PFO, the 3 highest paid officers (5 after 2026) and prior covered employees. Read literally, a tax-exempt hospital with 20 physicians or executives earning over $1,000,000 would compute the 21-percent tax on each of the 20 (after excluding the medical-services portion), instead of on the top 5, multiplying the tax several-fold; it also makes every employee's deferred compensation after 2016 a covered item. The side-by-side divergence between two provisions that have always been parallel suggests the § 4960 amendment was not fully conformed rather than deliberately changed.",
+      "provision": "26 USC 4960(c)(2)",
+      "quote_main": "any employee of an applicable tax-exempt organization (or any predecessor of such an organization) and any former employee of such an organization (or predecessor) who was such an employee during any taxable year beginning after December 31, 2016",
+      "quote_related": "in the case of taxable years beginning after December 31, 2026, such employee is among the 5 highest compensated employees for the taxable year other than any individual described in subparagraph (A) or (B).",
+      "related_provisions": "26 USC 162(m)(3); 26 USC 4960(c)(5)(C)(iv)",
+      "suggested_fix": "Strike the general definition and insert \"has the meaning given such term by section 162(m)(3), determined by substituting 'applicable tax-exempt organization' for 'taxpayer'.\"",
+      "who_is_affected": "Tax-exempt hospitals, universities and large charities with multiple employees above $1 million (thousands of organizations)."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "undefined_or_conflicting_term",
+      "explanation": "The 2025 amendment added the spaceport exception to § 149(b), but the only definition of \"spaceport\" is § 142(p), which by its terms is \"For purposes of subsection (a)(1)\" of § 142; § 149 contains no definition and no cross-reference. A private spaceport operator relying on U.S. government launch payments therefore cannot identify which facilities, or whose property, is \"the spaceport\", and § 142(p)(3) (no public-use requirement) cannot be invoked in a § 149 analysis by its own terms. Because § 149(b)(1) otherwise makes any federally guaranteed bond taxable, the uncertainty can cost the entire interest exclusion for the issue, not just a minor adjustment.",
+      "provision": "26 USC 149(b)(3)(F)",
+      "quote_main": "A bond shall not be treated as federally guaranteed merely because of the payment of rent, user fees, or other charges by the United States (or any agency or instrumentality thereof) in exchange for the use of the spaceport",
+      "quote_related": "For purposes of subsection (a)(1), the term “spaceport” means any facility located at or in close proximity to a launch site or reentry site used for",
+      "related_provisions": "26 USC 142(p)(1); 26 USC 149(b)(1)",
+      "suggested_fix": "Add after \"spaceport\" in § 149(b)(3)(F): \"(as defined in section 142(p))\".",
+      "who_is_affected": "Spaceport operators and issuers of spaceport bonds; small number of issuers but large bond issues."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "trap",
+      "explanation": "Spaceport bonds are exempt from the volume cap (§ 146(g)(3)) and § 149(b)(3)(F) contemplates U.S. government payments to the spaceport, yet § 142(b)(1)(A) still requires the financed property to be owned by a governmental unit. The typical spaceport manufacturing, assembly and repair facility described in § 142(p)(1)(A) is owned and operated by a private launch company, and § 142(p)(3) expressly says the facility need not be open to the public, so the structure of the new provisions assumes private use that the ownership rule forbids. A private company with a $200,000,000 spaceport therefore gets no benefit unless a State or municipality takes title and leases it back under the § 142(b)(1)(B) safe harbor (irrevocable election to forgo depreciation, lease term limits, FMV purchase option).",
+      "provision": "26 USC 142(b)(1)(A)",
+      "quote_main": "only if all of the property to be financed by the net proceeds of the issue is to be owned by a governmental unit",
+      "quote_related": "A facility shall not be required to be available for use by the general public to be treated as a spaceport for purposes of this section.",
+      "related_provisions": "26 USC 142(a)(1); 26 USC 142(p)(3); 26 USC 146(g)(3)",
+      "suggested_fix": "Add to § 142(b)(1)(C): \"and spaceport property used by a person other than a governmental unit shall be treated as owned by a governmental unit if title is held by such unit and such person does not claim depreciation with respect to such property.\"",
+      "who_is_affected": "Private space launch and spacecraft manufacturing companies and the governmental units they would need as titleholders."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "missing_conforming_amendment",
+      "explanation": "Section 4968(d)(1) measures a college's endowment per student by the fair market value of assets, with no reduction for indebtedness, while the analogous § 4942(e)(1)(B) minimum investment return for private foundations and § 4968's own § 4940(c) analogue reduce assets. A college with $2,400,000,000 of assets, $1,200,000,000 of acquisition indebtedness secured by them and 2,000 students has a student adjusted endowment of $1,200,000 (4 percent tier); net of the debt it is $600,000 (1.4 percent tier), a difference of millions in tax. Because the asset definition was copied from § 4942(e) but its debt provision was not, the omission looks like a drafting gap rather than a deliberate base.",
+      "provision": "26 USC 4968(d)(1)",
+      "quote_main": "the aggregate fair market value of the assets of such institution (determined as of the end of the preceding taxable year), other than those assets which are used directly in carrying out the institution’s exempt purpose",
+      "quote_related": "the acquisition indebtedness with respect to such assets (determined under section 514(c)(1) without regard to the taxable year in which the indebtedness was incurred)",
+      "related_provisions": "26 USC 4942(e)(1)(B)",
+      "suggested_fix": "Add at the end of paragraph (1): \", reduced by the acquisition indebtedness with respect to such assets\".",
+      "who_is_affected": "Private colleges and universities with debt-financed endowment or operating assets (a few dozen institutions)."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "trap",
+      "explanation": "Increasing the § 129 exclusion to $7,500 without touching the § 21 dollar limit means an employee can now exclude an amount that completely zeroes the dependent care credit, because the § 21(c) base is reduced dollar for dollar by the § 129 exclusion. For a joint-return couple with two children, $12,000 of care expenses and a 20-percent credit rate, excluding $6,000 gives $0 credit, while excluding $5,000 (the pre-2025 maximum) gave 20% x $1,000 = $200; the extra $1,000 exclusion saves at most 12% income tax plus 7.65% FICA = $196.50, so electing more is worse. Before 2025 the maximum exclusion ($5,000) was below the two-child § 21 limit ($6,000), so this dead zone did not exist for such families, showing the two limits were meant to move together.",
+      "provision": "26 USC 129(a)(2)(A)",
+      "quote_main": "$7,500 ($3,750 in the case of a separate return by a married individual)",
+      "quote_related": "The amount determined under paragraph (1) or (2) (whichever is applicable) shall be reduced by the aggregate amount excludable from gross income under section 129 for the taxable year.",
+      "related_provisions": "26 USC 21(c); 26 USC 21(a)(2)",
+      "suggested_fix": "Increase the $3,000 and $6,000 amounts in § 21(c) to $4,500 and $9,000, or provide that § 129 amounts above the § 21(c) limit do not reduce the credit.",
+      "who_is_affected": "Families with dependent care FSAs or employer-provided dependent care assistance, especially in low and middle brackets (millions of taxpayers)."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "missing_conforming_amendment",
+      "explanation": "Section 6655(g)(3)(B) treats only § 511 and § 1/§ 4940 taxes as taxes imposed by § 11 for estimated-tax purposes, and § 4963(a) does not list the new § 4968 tax as a first-tier tax. A private university with $1,000,000,000 of net investment income and an 8-percent § 4968 liability of $80,000,000 need make no estimated payments and suffers no § 6655 addition, while a private foundation with identical income must pay estimates on its § 4940 tax. The tax is also outside the § 4961/§ 4962 abatement machinery. Whether this tax-advantage is intended is not stated anywhere in the section.",
+      "provision": "26 USC 4968(a)",
+      "quote_main": "There is hereby imposed on each applicable educational institution for the taxable year a tax equal to the applicable percentage of the net investment income of such institution for the taxable year.",
+      "quote_related": "Any tax imposed by section 511, and any tax imposed by section 1 or 4940 on a private foundation, shall be treated as a tax imposed by section 11.",
+      "related_provisions": "26 USC 6655(g)(3); 26 USC 4963(a); 26 USC 6033(o)",
+      "suggested_fix": "Add the § 4968 tax to § 6655(g)(3)(B) and to the list in § 4963(a).",
+      "who_is_affected": "Private colleges and universities subject to § 4968 (roughly a few dozen institutions with hundreds of millions in tax)."
+    },
+    {
+      "confidence": "low",
+      "defect_type": "bad_cross_reference",
+      "explanation": "The 2025 amendment changed the § 129 dollar limit from $5,000 ($2,500) to $7,500 ($3,750) but left the 2021 special rule intact, which directs that subparagraph (A) be applied \"by substituting '$10,500 (half such dollar amount' for '$5,000 ($2,500'.\" That literal no longer appears anywhere, so the substitution is inoperative and, if the amendment were applied to a 2021 year (for example on an amended return or in a reopened year), a taxpayer could argue the $10,500 ARPA amount does not apply, or that it is unclear which amount controls. If the amendment is effective only for post-2025 years the defect is latent, but it will resurface for any adjustment to 2021.",
+      "provision": "26 USC 129(a)(2)(D)",
+      "quote_main": "subparagraph (A) shall be applied by substituting “$10,500 (half such dollar amount” for “$5,000 ($2,500”.",
+      "quote_related": "$7,500 ($3,750 in the case of a separate return by a married individual)",
+      "related_provisions": "26 USC 129(a)(2)(A)",
+      "suggested_fix": "Strike § 129(a)(2)(D) or substitute \"$10,500 (half such dollar amount\" for \"$7,500 ($3,750\" for taxable years beginning in 2021.",
+      "who_is_affected": "Taxpayers with 2021 dependent care assistance who file amended returns or whose 2021 year is otherwise adjusted."
+    }
+  ],
+  "events": [],
+  "reasoning_tail": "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"
+}

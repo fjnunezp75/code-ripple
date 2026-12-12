@@ -1,0 +1,25 @@
+{
+  "id": "H_6695B",
+  "claim": "Main provision: 26 USC 6695B(a)(3)\nRelated provisions: 26 USC 6417(a), (d)(1)(D), (d)(6) and (e); 26 USC 6662(m); 26 USC 6662(d)(2); 26 USC 7701(a)(52)(D)(iii)\nDefect type: loophole\nQuoted text (main): \"resulted in the disallowance of an applicable energy credit (as defined in section 6662(m)(2)) and an understatement of income tax (within the meaning of section 6662(d)(2)) for the taxable year\"\nQuoted text (related): \"In the case of an applicable entity which made an election under subsection (a) with respect to an applicable credit for which there is a disallowance described in section 6662(m)(2), subparagraph (A) shall apply with respect to any excessive payment\"\nExplanation: The new supplier-certification penalty (and the reduced 1% substantial-understatement threshold in 6662(m)) is triggered only by an 'understatement of income tax' under 6662(d)(2), which is computed on tax shown on the return. When the buyer takes its 45X, 45Y or 48E credit by elective payment, the credit becomes 'a payment against the tax' and is reduced to zero (6417(a), (e)); an overstated material-assistance cost ratio then produces an 'excessive payment' under 6417(d)(6), never an understatement. Example: a supplier falsely certifies that $40m of battery cells were not made by a prohibited foreign entity; a municipal utility (or a taxable 45X manufacturer that elected direct pay under 6417(d)(1)(D)) receives a $30m payment that is later disallowed: no 6695B penalty can be imposed on the supplier, whereas the identical false certification given to a taxable buyer that claims the credit triggers 6695B and 6662(m). 6417(d)(6)(D), enacted by the same Act, expressly contemplates 6662(m)(2) disallowances for elective-payment entities, showing Congress meant the new penalty regime to reach them.",
+  "status": 200,
+  "wallMs": 258655,
+  "usage": {
+    "prompt_tokens": 2340898,
+    "completion_tokens": 12755,
+    "total_tokens": 2353653,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 12240
+    }
+  },
+  "usd": 0.24046730000000002,
+  "data": {
+    "confirmed_defect_statement": "Section 6695B(a)(3) cannot be applied to a false supplier certification when the buyer takes the applicable energy credit by elective payment under section 6417, because the disallowance produces only an excessive-payment tax increase under section 6417(d)(6) and not an \"understatement of income tax\" within the meaning of section 6662(d)(2), so the supplier escapes the penalty that would apply if the same false certification were given to a taxable buyer claiming the credit directly.",
+    "quotes": "\"the inaccuracy or falsity described in paragraph (2) resulted in the disallowance of an applicable energy credit (as defined in section 6662(m)(2)) and an understatement of income tax (within the meaning of section 6662(d)(2)) for the taxable year\" || \"such credit shall be reduced to zero and shall, for any other purposes under this title, be deemed to have been allowed to such entity for such taxable year\" || \"with respect to an applicable credit for which there is a disallowance described in section 6662(m)(2), subparagraph (A) shall apply with respect to any excessive payment resulting from such disallowance\"",
+    "reasoning": "Section 6695B(a)(3) requires both a section 6662(m)(2) disallowance and an \"understatement of income tax\" as defined in section 6662(d)(2). When an applicable entity elects elective payment, section 6417(a) treats the credit as a payment against tax, and section 6417(e) reduces the credit to zero and deems it allowed for other purposes. The only provision connecting a section 6662(m)(2) disallowance to elective payment is section 6417(d)(6)(D), and it directs the excessive-payment tax under section 6417(d)(6)(A); it does not create an understatement or make section 6695B applicable. Although section 6417(d)(6)(A) increases chapter 1 tax for the determination year, no provision treats that increase as the understatement \"within the meaning of section 6662(d)(2)\" required by section 6695B(a)(3). Nothing else in the Code coordinates section 6695B with section 6417.",
+    "resolving_provisions": "",
+    "verdict": "DEFECT_CONFIRMED"
+  }
+}

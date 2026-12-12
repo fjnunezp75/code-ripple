@@ -1,0 +1,103 @@
+{
+  "findings": [
+    {
+      "provision": "26 USC 9826(c)",
+      "related_provisions": "26 USC 9826(b)(1); 26 USC 9826(b)(2)(B); 26 USC 9826(b)(3); 26 USC 4980D(g); 26 USC 4980D(d)(1)-(2); 26 USC 4980D(e)(1)",
+      "defect_type": "trap",
+      "quote_main": "A group health plan, upon request of a participant or beneficiary, shall provide to such participant or beneficiary—",
+      "quote_related": "in the case of any contract between a group health plan and an entity providing pharmacy benefit management services on behalf of such plan",
+      "explanation": "Section 9826(c) requires every group health plan to give participants, on request, the summary document in (b)(2)(B)(ii) and the claim-level spread in (b)(2)(A)(i)(III). The only source of that data is the PBM report under (b)(1), and (b)(1) applies only where the plan itself contracts with the PBM. In fully insured coverage the PBM contracts with the issuer. It can be made to report only through the (b)(3) opt-in, and that opt-in is open only to specified large employers or plans (100 or more). Section 4980D(g) also reaches only a PBM acting 'on behalf of a group health plan', so an issuer's PBM that ignores an opt-in faces no Code sanction. Example: a fully insured employer with 75 employees cannot opt in and receives no report. If 10 participants request the summary and it cannot be furnished for 90 days, §4980D(a) imposes $100 x 90 x 10 = $90,000 on the employer under §4980D(e)(1), and the §4980D(d) insured-small-employer relief stops at 50 employees. Section 9826 itself says (b)(2)(B) applies 'with respect to any group health plan', and it built the (b)(3) opt-in for insured coverage. That shows Congress meant the data to flow from the issuer's PBM and the sanction to fall on that PBM, not on employers who cannot obtain the data.",
+      "who_is_affected": "Employers with more than 50 employees that sponsor fully insured group health plans: guess, tens of thousands of employers and several million participants. Exposure is $100 per day per affected participant.",
+      "suggested_fix": "Section 4980D(g) is amended by inserting 'or on behalf of a health insurance issuer offering health insurance coverage in connection with such a plan' after 'on behalf of a group health plan', and section 9826(c) is amended by inserting 'to the extent such information has been furnished to the plan under subsection (b),' after 'shall provide'.",
+      "confidence": "medium"
+    },
+    {
+      "provision": "26 USC 45D(f)(3)(B)",
+      "related_provisions": "26 USC 45D(f)(3)(A); 26 USC 45D(f)(1)(H); 26 USC 45D(b)(1)",
+      "defect_type": "other",
+      "quote_main": "No amount may be carried under subparagraph (A) to any calendar year afer the fifth calendar year after the calendar year in which the excess described in such subparagraph occurred.",
+      "quote_related": "If the new markets tax credit limitation for any calendar year exceeds the aggregate amount allocated under paragraph (2) for such year, such limitation for the succeeding calendar year shall be increased by the amount of such excess.",
+      "explanation": "Under (A), unused limitation is not tracked separately: it increases the next year's limitation. Any carried amount that is again unallocated therefore becomes part of the next year's 'excess', and on the literal text of (B) that excess 'occurred' in the later year, which restarts the five-year clock. Example: $400M of deemed-2025 excess is carried to 2026, raising the 2026 limitation to $5.4B. If $5.0B is allocated, the $400M is a 2026 excess that can be carried until 2031 instead of expiring after 2030, and repeating this every year means it never expires. The second sentence of (B), which deems pre-2026 excesses to occur in 2025, would be redundant if excesses did not keep their original vintage. Together with the replaced hard 2030 cutoff, it shows Congress meant a vintage-traced five-year life. Yet the Code gives no tracing or ordering rule (e.g., first-in, first-out) for which vintage an allocation uses, so (B) is either a nullity or unadministrable.",
+      "who_is_affected": "Treasury/CDFI Fund and certified CDEs. It affects only unallocated or returned NMTC authority: guess, tens to hundreds of millions of dollars of allocation authority (credits equal 39% of that).",
+      "suggested_fix": "Section 45D(f)(3)(B) is amended by adding at the end: 'For purposes of this subparagraph, allocations for any calendar year shall be treated as made first from amounts carried from the earliest calendar year, and any excess attributable to an amount so carried shall be treated as occurring in the calendar year in which such amount originally occurred.'",
+      "confidence": "medium"
+    },
+    {
+      "provision": "26 USC 4968(f)(2)(A)",
+      "related_provisions": "26 USC 4968(f)(2)(B)(ii)(III); 26 USC 4968(g)(1)(B); 26 USC 4968(g)(2)",
+      "defect_type": "undefined_or_conflicting_term",
+      "quote_main": "taking into account any interest income from a student loan made by the applicable educational institution (or any related organization) as gross investment income",
+      "quote_related": "For purposes of this subsection, the term “related organization” means, with respect to an educational institution, any organization which—",
+      "explanation": "The 2025 overrides in subsection (f)(2) use 'related organization' twice, but the only definition, in (g)(2), is limited 'For purposes of this subsection' (subsection (g)). The term is therefore undefined in (f). The (f)(2)(A) override also collides with (g)(1)(B), which excludes the net investment income of a related organization that is neither controlled by the institution nor described in 509(a)(3), where that income is not intended or available for the institution. Example: a foundation under common control with a university (related under (g)(2)(B) but not controlled by it) earns $3M a year of interest on its own student-loan program. Section (g)(1)(B) excludes that income, but (f)(2)(A) says to count 'any interest income from a student loan made by ... any related organization', so $240,000 a year at the 8% rate turns on which provision controls. Similarly, whether a federal grant to an affiliated research foundation or hospital makes a $10M royalty stream taxable ($800,000 at 8%) under (f)(2)(B)(ii)(III) depends on the undefined term.",
+      "who_is_affected": "Private colleges and universities subject to §4968 (guess: 50-100 institutions) that have affiliated foundations, research foundations or hospitals. Guess: tens of millions of dollars a year in aggregate.",
+      "suggested_fix": "Section 4968(g)(2) is amended by striking 'For purposes of this subsection' and inserting 'For purposes of this section', and section 4968(f)(2)(A) is amended by inserting '(subject to the limitations of subsection (g)(1))' after 'any related organization'.",
+      "confidence": "medium"
+    },
+    {
+      "provision": "26 USC 4980D(g)",
+      "related_provisions": "26 USC 4980D(e)(1); 26 USC 4980D(c)(2)-(3); 26 USC 4980D(b)(3); 26 USC 9826(b)(1)",
+      "defect_type": "trap",
+      "quote_main": "(and the reference in subsection (e)(1) to the employer) shall be treated as including a reference to such entity.",
+      "quote_related": "10 percent of the aggregate amount paid or incurred by the employer (or predecessor employer) during the preceding taxable year for group health plans, or",
+      "explanation": "Subsection (g) makes the plan and 'the employer' in (e)(1) 'include' the PBM instead of replacing them. A PBM's own failure to deliver the §9826(b) semiannual report to the plan is therefore a failure of the 'group health plan', and the employer (the intended recipient of the report) remains liable under (e)(1) alongside the PBM, with no allocation rule. The employer also cannot 'correct' its vendor's default within the 30-day window of (c)(2). Meanwhile the reasonable-cause cap in (c)(3)(A) and the minimum tax in (b)(3) still key on 'the employer': its taxable year, its prior-year health spending, and an income-tax examination 'sent to the employer'. For a PBM serving many plans it is therefore unclear whether there is one cap, one cap per sponsor, or none. Example: a PBM serving 1,000 self-insured plans of 100 participants each misses a report by 60 days. The literal tax is $100 x 60 x 100 = $600,000 per plan ($600M in total), each employer is jointly liable for its $600,000, and the PBM's cap could be $500,000 in total or up to $500M. The separate liability rules in (e)(2)-(3) show that each liable person was meant to bear tax for its own failure.",
+      "who_is_affected": "Self-insured employers (guess: tens of thousands, covering most private-sector workers with employer coverage) and PBMs. Exposure runs from hundreds of thousands to hundreds of millions of dollars per incident.",
+      "suggested_fix": "Section 4980D(g) is amended by striking 'shall be treated as including a reference to such entity' and inserting 'shall, with respect to any failure of such entity to meet such requirement, be treated as a reference to such entity (and not to the plan or the employer), and subsections (b)(3) and (c)(3) shall be applied separately with respect to each such plan by reference to the amounts paid or incurred by such plan to such entity'.",
+      "confidence": "medium"
+    },
+    {
+      "provision": "26 USC 4475(d)(1)",
+      "related_provisions": "26 USC 4475(c); 26 USC 4475(b)(3)",
+      "defect_type": "undefined_or_conflicting_term",
+      "quote_main": "withdrawn from an account held in or by a financial institution—",
+      "quote_related": "shall apply only to any remittance transfer for which the sender provides cash, a money order, a cashier’s check, or any other similar physical instrument (as determined by the Secretary) to the remittance transfer provider.",
+      "explanation": "Subsection (c) limits the 1% tax to transfers funded with cash, money orders or cashier's checks. Subsection (d)(1) then independently exempts any transfer whose funds 'are withdrawn from an account held in or by a financial institution', without requiring that the account be the direct funding source. A cashier's check is by definition drawn by a bank on its own account, and bank-issued money orders work the same way, so read literally (d)(1) exempts the very instruments (c) names. Likewise, a sender who withdraws $2,000 cash from her checking account at an ATM and hands it to the provider can say the funds were 'withdrawn from an account' at a bank, avoiding $20 of tax. The provider is secondarily liable under (b)(3) yet cannot tell whether to collect. The heading of (d) ('noncash remittance transfers') and (c)'s express listing of cashier's checks and money orders show that (d)(1) was meant only for transfers debited directly from the sender's account.",
+      "who_is_affected": "Remittance transfer providers and senders who pay in cash or with cash instruments. Guess: tens of billions of dollars of transfers a year, i.e., hundreds of millions of dollars of tax at stake.",
+      "suggested_fix": "Section 4475(d)(1) is amended by inserting 'directly' before 'withdrawn' and by inserting 'by debit initiated by the remittance transfer provider (and not by means of cash or an instrument described in subsection (c))' after 'financial institution'.",
+      "confidence": "low"
+    },
+    {
+      "provision": "26 USC 129(a)(2)(A)",
+      "related_provisions": "26 USC 129(b)(1)(B); 26 USC 129(b)(2); 26 USC 21(d)(2); 26 USC 21(c)",
+      "defect_type": "trap",
+      "quote_main": "shall not exceed $7,500 ($3,750 in the case of a separate return by a married individual)",
+      "quote_related": "For purposes of paragraph (1), the provisions of section 21(d)(2) shall apply in determining the earned income of a spouse who is a student or incapable of caring for himself.",
+      "explanation": "Section 129(b)(2) borrows §21(d)(2) to impute earned income to a spouse who is a full-time student or incapable of self-care. Section 21(d)(2) imputes only $250 a month with one qualifying individual or $500 a month with two or more, at most $3,000 or $6,000 a year, amounts sized to the §21(c) credit limits. Under the lesser-of-earned-incomes rule in §129(b)(1)(B), such a family is now capped at $6,000 even though the §129 limit rose to $7,500. Example: the employee earns $90,000, the spouse is a full-time student all 12 months with no wages, two children are in day care costing $12,000, and the employee elects $7,500 under the employer's program. Only $6,000 is excludable, $1,500 is taxable, and the §21(c) credit base is reduced to zero, so the family gets none of the 2025 increase. Before 2026, the deemed $6,000 exceeded the $5,000 limit for two-child families, so the imputation never bound; it was not conformed when the limit rose.",
+      "who_is_affected": "Married participants in dependent care programs whose spouse is a full-time student or disabled: guess, tens of thousands of families, losing up to $1,500 of exclusion each.",
+      "suggested_fix": "Section 129(b)(2) is amended by adding at the end: ', except that section 21(d)(2) shall be applied by substituting \"$625\" for \"$250\" and \"$625\" for \"$500\"'.",
+      "confidence": "low"
+    },
+    {
+      "provision": "26 USC 4968(c)(1)",
+      "related_provisions": "26 USC 4968(e); 26 USC 6033(o)",
+      "defect_type": "undefined_or_conflicting_term",
+      "quote_main": "which had at least 3,000 tuition-paying students during the preceding taxable year,",
+      "quote_related": "(1) the number of tuition-paying students taken into account under section 4968(c), and",
+      "explanation": "Section 4968(e) applies the daily-average full-time-equivalent rule to 'the number of students' for subsections (c) and (d). The new §6033(o), however, separately requires reporting 'the number of tuition-paying students taken into account under section 4968(c)' and 'the number of students ... (determined under the rules of section 4968(e))', which implies the 3,000 tuition-paying count is not computed on an FTE basis. Now that the threshold has risen from 500 to 3,000, the method decides coverage. Example: 2,500 full-time plus 1,000 one-third-time tuition-paying students is 3,500 by headcount (taxable) but about 2,833 FTE (not an applicable educational institution). With a $1M-per-student endowment and $60M of net investment income, the 4% tax of $2.4M a year turns on the method.",
+      "who_is_affected": "Private institutions near the 3,000-student threshold with large endowments: guess, a few dozen institutions, with millions of dollars each per year.",
+      "suggested_fix": "Section 4968(e) is amended by inserting 'and the number of tuition-paying students' after 'the number of students of an institution'.",
+      "confidence": "low"
+    },
+    {
+      "provision": "26 USC 9826(e)(8)",
+      "related_provisions": "26 USC 9826(b)(2)(A); 26 USC 9826(e)(9); 26 USC 4980D(d)(2)(A)",
+      "defect_type": "loophole",
+      "quote_main": "means, in connection with a group health plan established or maintained by a single employer, with respect to a calendar year or a plan year, as applicable, an employer who employed an average of at least 100 employees",
+      "quote_related": "For purposes of the preceding sentence, all persons treated as a single employer under subsection (b), (c), (m), or (o) of section 414 shall be treated as one employer.",
+      "explanation": "Drug-level PBM reporting under (b)(2)(A) is required only for plans of a 'specified large employer' (100+ employees) or a 'specified large plan', and (e)(9) limits the latter to plans sponsored by employee organizations or associations (ERISA 3(16)(B)(ii)-(iii)). Unlike the small-employer test in §4980D(d)(2)(A), which aggregates controlled groups under §414(b), (c), (m) and (o), §9826(e)(8) has no aggregation rule and measures 'an employer'. Example: a holding company with 20 direct employees sponsors one self-insured plan covering 4,000 employees of its wholly owned subsidiaries. Read literally, the sponsor has fewer than 100 employees and the plan is not a 'specified large plan', so its PBM owes only the summary reports in (b)(2)(B). The same chapter's enforcement provision shows Congress aggregates related employers when it sets size thresholds.",
+      "who_is_affected": "Participants and fiduciaries of plans sponsored within holding-company or multi-entity controlled groups: number unknown, guess several thousand plans.",
+      "suggested_fix": "Section 9826(e)(8) is amended by adding at the end: 'For purposes of this paragraph, all persons treated as a single employer under subsection (b), (c), (m), or (o) of section 414 shall be treated as one employer.'",
+      "confidence": "low"
+    },
+    {
+      "provision": "26 USC 142(a)(1)",
+      "related_provisions": "26 USC 142(p); 26 USC 147(c)(1)(A); 26 USC 147(c)(3); 26 USC 147(f)(3)",
+      "defect_type": "missing_conforming_amendment",
+      "quote_main": "(1) airports and spaceports,",
+      "quote_related": "Any land acquired by a governmental unit (or issuing authority) in connection with an airport, mass commuting facility, high-speed intercity rail facility, dock, or wharf shall not be taken into account under paragraph (1) if—",
+      "explanation": "Public Law 119-21 put spaceports into the airport paragraph. It conformed the rules keyed to paragraph numbers (§142(b)(1), (c)(1)-(2), §146(g)(3)) and added spaceports to the §142(c) heading. It did not conform two airport relief rules keyed to the word 'airport'. The first is §147(c)(3), which excludes land acquired for noise abatement, wetland preservation or future use from the 25%-of-proceeds land limit. The second is §147(f)(3), which treats the issuing owner/operator as the only governmental unit with jurisdiction for public approval. Example: a state spaceport authority issues $200M of exempt facility bonds, of which $60M buys buffer land for noise abatement and future launch pads. For an airport the $60M would be disregarded, but for a spaceport it is 30% of net proceeds, so under §147(c)(1)(A) the bonds are not qualified bonds and the interest is taxable. Approval would also be needed from every unit with jurisdiction over the site.",
+      "who_is_affected": "State and local spaceport authorities (about 15 FAA-licensed non-federal sites) and their bondholders. Guess: issues of tens to hundreds of millions of dollars.",
+      "suggested_fix": "Sections 147(c)(3) and 147(f)(3) are each amended by inserting 'or spaceport (as defined in section 142(p))' after 'airport' each place it appears.",
+      "confidence": "low"
+    }
+  ]
+}

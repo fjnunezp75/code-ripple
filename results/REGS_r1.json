@@ -1,0 +1,243 @@
+{
+  "effort": "high",
+  "status": 200,
+  "wallMs": 1653793,
+  "attempts": 1,
+  "usage": {
+    "prompt_tokens": 4000783,
+    "completion_tokens": 110584,
+    "total_tokens": 4111367,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 103663
+    }
+  },
+  "usd": 0.45537030000000006,
+  "finish": "stop",
+  "findings": [
+    {
+      "confidence": "high",
+      "defect_type": "conflicting_regulation",
+      "explanation": "The regulation still computes the section 250 deduction as 37.5 percent of FDII plus 50 percent of GILTI, and paragraph (b)(3) reduces those figures to 21.875 and 37.5 percent for years after 2025, but Public Law 119-21 set the deduction at 33.34 percent of FDDEI plus 40 percent of net CFC tested income and struck former section 250(a)(3) entirely. A domestic corporation with $1,000x of FDDEI, $1,000x of net CFC tested income and ample taxable income would deduct $875x under the regulation ($375x + $500x) but only $733.4x under the statute ($333.4x + $400x), an overstatement of $141.6x. The regulation also continues to use concepts ('foreign-derived intangible income', 'global intangible low-taxed income') that section 250 no longer uses.",
+      "provision": "26 CFR 1.250(a)-1(b)(1) (and (b)(3))",
+      "quote_main": "37.5 percent of its foreign-derived intangible income for the year; and (ii) 50 percent of-(A) Its global intangible low-taxed income for the year",
+      "quote_related": "there shall be allowed as a deduction an amount equal to the sum of-(A) 33.34 percent of the foreign-derived deduction eligible income",
+      "related_provisions": "26 U.S.C. 250(a)(1)(A) and (B)(i)",
+      "suggested_fix": "Rewrite § 1.250(a)-1 to apply 33.34 percent to FDDEI and 40 percent to net CFC tested income, and delete the obsolete paragraph (b)(3) reduction.",
+      "who_is_affected": "Every domestic corporation claiming the section 250 deduction for FDDEI or net CFC tested income (large dollar amounts; estimate)."
+    },
+    {
+      "confidence": "high",
+      "defect_type": "conflicting_regulation",
+      "explanation": "The regulation fixes the advanced manufacturing investment credit at 25 percent of the qualified investment, but section 48D(a) was amended by Public Law 119-21 to provide 35 percent. A chip manufacturer placing $100x of qualified property in service would claim $25x of credit under the regulation while the statute allows $35x, so a taxpayer following the regulation would understate the credit by $10x, overpay income tax, and understate the amount it could transfer under section 6418 or elect as a payment under section 6417.",
+      "provision": "26 CFR 1.48D-1(b)",
+      "quote_main": "the section 48D credit for any taxable year of an eligible taxpayer with respect to any advanced manufacturing facility is an amount equal to 25 percent of the taxpayer's qualified investment",
+      "quote_related": "the advanced manufacturing investment credit for any taxable year is an amount equal to 35 percent of the qualified investment for such taxable year",
+      "related_provisions": "26 U.S.C. 48D(a)",
+      "suggested_fix": "Change '25 percent' to '35 percent' in § 1.48D-1(b).",
+      "who_is_affected": "Semiconductor manufacturers and semiconductor manufacturing equipment producers claiming the section 48D credit (high dollar amounts)."
+    },
+    {
+      "confidence": "high",
+      "defect_type": "conflicting_regulation",
+      "explanation": "Section 960(d)(1) was amended in 2025 to raise the deemed-paid fraction for tested foreign income taxes from 80 to 90 percent, but the regulation still applies 80 percent. A United States shareholder with a 100 percent inclusion percentage and $100x of tested foreign income taxes would be deemed to have paid $80x under the regulation but $90x under the statute, understating its foreign tax credit by $10x (and correspondingly overstating its U.S. tax). The regulation's reference to § 1.951A-1(b) also assumes the pre-2025 GILTI framework.",
+      "provision": "26 CFR 1.960-2(c)(1)",
+      "quote_main": "the domestic corporation is deemed to have paid an amount of foreign income taxes equal to 80 percent of the product of its inclusion percentage",
+      "quote_related": "such domestic corporation shall be deemed to have paid foreign income taxes equal to 90 percent of the product of-",
+      "related_provisions": "26 U.S.C. 960(d)(1)",
+      "suggested_fix": "Substitute '90 percent' for '80 percent' in § 1.960-2(c)(1).",
+      "who_is_affected": "Domestic corporations that are United States shareholders of CFCs claiming deemed-paid credits on net CFC tested income (large dollar amounts)."
+    },
+    {
+      "confidence": "high",
+      "defect_type": "conflicting_regulation",
+      "explanation": "The regulation defines a qualified clean hydrogen production facility using the pre-2025 deadline of January 1, 2033, but section 45V(c)(3)(C) now requires construction to begin before January 1, 2028. A hydrogen project that begins construction in 2029 would be a qualified facility under the regulation but not under the statute; a taxpayer relying on the regulation would claim the section 45V credit (and could make an elective payment election under section 6417) for a facility that is not eligible. Because the deadline is a bright-line eligibility condition checked at pre-filing registration and on the return, the error produces an impermissible credit rather than a timing difference.",
+      "provision": "26 CFR 1.45V-1(a)(14)(iii)",
+      "quote_main": "The construction of which begins before January 1, 2033",
+      "quote_related": "the construction of which begins before January 1, 2028",
+      "related_provisions": "26 U.S.C. 45V(c)(3)(C)",
+      "suggested_fix": "Replace 'January 1, 2033' with 'January 1, 2028' in § 1.45V-1(a)(14)(iii).",
+      "who_is_affected": "Clean hydrogen producers and applicable entities or electing taxpayers claiming section 45V credits (high dollar amounts for the hydrogen industry)."
+    },
+    {
+      "confidence": "high",
+      "defect_type": "conflicting_regulation",
+      "explanation": "The regulation's rate table still provides 10 percent for 2019 through 2025 and 12.5 percent for later years, but Public Law 119-21 set the base erosion and anti-abuse tax rate at 10.5 percent for all years after 2017 and deleted the scheduled increase to 12.5 percent. An applicable taxpayer with $100x of modified taxable income and little regular tax liability would compute a base erosion minimum tax amount of $12.5x under the regulation but only $10.5x under the statute, overstating its liability by $2x; conversely, the regulation's 10 percent figure understates the liability for 2019-2025.",
+      "provision": "26 CFR 1.59A-5(c)(1)(ii) and (iii)",
+      "quote_main": "For taxable years beginning after December 31, 2025, 12.5 percent.",
+      "quote_related": "an amount equal to 10.5 percent (5 percent in the case of taxable years beginning in calendar year 2018) of the modified taxable income of such taxpayer for the taxable year",
+      "related_provisions": "26 U.S.C. 59A(b)(1)(A)",
+      "suggested_fix": "Conform the rate table to section 59A(b)(1)(A) (10.5 percent for all years after 2018) and delete the post-2025 rate.",
+      "who_is_affected": "Applicable corporations subject to section 59A (average gross receipts of $500 million or more)."
+    },
+    {
+      "confidence": "high",
+      "defect_type": "conflicting_regulation",
+      "explanation": "The regulation describes a flat 1.4 percent excise tax, but the 2025 amendment replaced that with an 'applicable percentage' of 1.4, 4, or 8 percent depending on the institution's student adjusted endowment. A university with a student adjusted endowment of $2,500,000 would owe 8 percent of its net investment income under the statute but only 1.4 percent under the regulation, a difference of 6.6 percentage points on the entire base. The regulation also cites 'section 4968(c)' for the definition of net investment income, which is now in section 4968(f), while section 4968(c) now defines applicable educational institution.",
+      "provision": "26 CFR 53.4968-1(a)",
+      "quote_main": "imposes a tax equal to 1.4 percent of the net investment income",
+      "quote_related": "There is hereby imposed on each applicable educational institution for the taxable year a tax equal to the applicable percentage of the net investment income",
+      "related_provisions": "26 U.S.C. 4968(a) and (b)",
+      "suggested_fix": "Rewrite § 53.4968-1(a) to apply the applicable percentage under section 4968(b) and correct the cross-references to section 4968(f).",
+      "who_is_affected": "Private colleges and universities with a student adjusted endowment above $500,000 (significant dollar amounts)."
+    },
+    {
+      "confidence": "high",
+      "defect_type": "conflicting_regulation",
+      "explanation": "The regulation treats an eligible educational institution as an applicable educational institution if it had at least 500 tuition-paying students, but the threshold in section 4968(c)(1) is now 3,000. A small liberal arts college with 1,200 tuition-paying students would be subject to the excise tax under the regulation but not under the statute, so it might file and pay tax it does not owe or divert resources to compliance. The regulation also still uses the '$500,000 per student' formulation instead of the statutory 'student adjusted endowment' defined in section 4968(d).",
+      "provision": "26 CFR 53.4968-1(b)(1)(i)",
+      "quote_main": "That had at least 500 tuition-paying students during the preceding taxable year",
+      "quote_related": "which had at least 3,000 tuition-paying students during the preceding taxable year",
+      "related_provisions": "26 U.S.C. 4968(c)(1) and (d)",
+      "suggested_fix": "Change 500 to 3,000 and conform the endowment test to 'student adjusted endowment' as defined in section 4968(d).",
+      "who_is_affected": "Private colleges and universities with between 500 and 3,000 tuition-paying students."
+    },
+    {
+      "confidence": "high",
+      "defect_type": "conflicting_regulation",
+      "explanation": "Section 4968(f)(2) now overrides the regulatory exceptions and requires student loan interest (and federally subsidized royalty income) to be included in gross investment income, but § 53.4968-2 still excludes both categories. A university receiving $10,000,000 of interest on loans to its students would exclude all of it under the regulation, reducing its net investment income and its excise tax by up to 8 percent of that amount, while the statute requires it to be included. The royalty exclusion in § 53.4968-2(b)(2)(iii) conflicts with the same statutory override for federally subsidized royalty income.",
+      "provision": "26 CFR 53.4968-2(b)(2)(i) (and (b)(2)(iii))",
+      "quote_main": "Interest income from a student loan that was made by the applicable educational institution or a related organization to a student of the applicable educational institution in connection with the student's attendance at the institution",
+      "quote_related": "Net investment income shall be determined by taking into account any interest income from a student loan made by the applicable educational institution (or any related organization) as gross investment income.",
+      "related_provisions": "26 U.S.C. 4968(f)(2)(A) and (B)",
+      "suggested_fix": "Delete or narrow the exclusions in § 53.4968-2(b)(2) to conform to the statutory override in section 4968(f)(2).",
+      "who_is_affected": "Private colleges and universities that lend to students or earn royalties from federally funded research."
+    },
+    {
+      "confidence": "high",
+      "defect_type": "obsolete_regulation",
+      "explanation": "Section 174(b) no longer provides an election to defer and amortize research expenditures; after the 2025 amendments it merely defines foreign research or experimental expenditures, which are mandatorily amortized over 15 years under section 174(a)(2)(B). The 60-month-or-more election now exists only for domestic research under section 174A(c). A taxpayer that follows the regulation and elects 60-month amortization for foreign research would use a period shorter than the statutorily required 15 years, producing understated income and overstated deductions in the early years.",
+      "provision": "26 CFR 1.174-4(a)(1)",
+      "quote_main": "he may, for any taxable year beginning after December 31, 1953, elect to treat such expenditures as deferred expenses under section 174(b)",
+      "quote_related": "At the election of the taxpayer, made in accordance with regulations or other guidance provided by the Secretary, in the case of domestic research or experimental expenditures which would (but for subsection (a)) be chargeable to capital account",
+      "related_provisions": "26 U.S.C. 174(a)(2) and 174A(c)(1)",
+      "suggested_fix": "Conform § 1.174-4 to the section 174A(c) election and state that foreign research must be amortized over 15 years under section 174(a).",
+      "who_is_affected": "Taxpayers with research expenditures who elect amortization treatment."
+    },
+    {
+      "confidence": "high",
+      "defect_type": "obsolete_regulation",
+      "explanation": "The regulation allows expensing only if the taxpayer adopts 'the method provided in section 174(a)', but section 174(a) now mandates 15-year amortization of foreign research and the deduction for domestic research is granted automatically by section 174A(a). A taxpayer with domestic research following § 1.174-3 might believe it must 'adopt' a method whose election binds all later years, while the 174A(c) election is made separately, whereas a taxpayer with foreign research applying the regulation's 'expense' method would wrongly deduct instead of amortize.",
+      "provision": "26 CFR 1.174-3(a)",
+      "quote_main": "are deductible as expenses, and are not chargeable to capital account, if the taxpayer adopts the method provided in section 174(a)",
+      "quote_related": "Notwithstanding section 263, there shall be allowed as a deduction any domestic research or experimental expenditures which are paid or incurred by the taxpayer during the taxable year.",
+      "related_provisions": "26 U.S.C. 174(a)(2) and 174A(a)",
+      "suggested_fix": "Replace references to the section 174(a) expense method with the section 174A(a) deduction and the section 174A(c) election.",
+      "who_is_affected": "Any taxpayer incurring research or experimental expenditures."
+    },
+    {
+      "confidence": "high",
+      "defect_type": "conflicting_regulation",
+      "explanation": "Section 165(d) was amended in 2025 to allow only 90 percent of wagering losses, but the regulation still allows the full amount up to wagering gains. A bettor with $50,000 of wagering gains and $50,000 of wagering losses would have no net wagering income under the regulation, but $5,000 of net income under the statute (losses allowed only up to $45,000). The regulation's rule for joint returns, combining the spouses' gains and losses, must also be read with the amended statutory formula.",
+      "provision": "26 CFR 1.165-10",
+      "quote_main": "Losses sustained during the taxable year on wagering transactions shall be allowed as a deduction but only to the extent of the gains during the taxable year from such transactions.",
+      "quote_related": "(A) shall be equal to 90 percent of the amount of such losses during such taxable year, and (B) shall be allowed only to the extent of the gains from such transactions during such taxable year.",
+      "related_provisions": "26 U.S.C. 165(d)(1)",
+      "suggested_fix": "Amend § 1.165-10 to apply the 90 percent limitation of section 165(d)(1)(A).",
+      "who_is_affected": "Taxpayers claiming wagering losses, including professional gamblers and high-stakes bettors."
+    },
+    {
+      "confidence": "high",
+      "defect_type": "conflicting_regulation",
+      "explanation": "The regulation still treats the basic exclusion amount as $5,000,000, raised to $10,000,000 only for decedents dying after 2017 and before 2026, while section 2010(c)(3)(A) now sets it at $15,000,000. For a decedent dying in 2026, the regulation would index $5,000,000 from a 2010 base (an amount far below $15,000,000), so the estate would compute a deficiency that the statute does not impose and the DSUE amount computed under § 20.2010-2(c) for portability would be understated. The examples in § 20.2010-1(c)(2), which assume a reversion to $6.8 million, are likewise outdated.",
+      "provision": "26 CFR 20.2010-1(e)(3)",
+      "quote_main": "For any decedent dying in calendar year 2011 or thereafter, $5,000,000",
+      "quote_related": "For purposes of this subsection, the basic exclusion amount is $15,000,000.",
+      "related_provisions": "26 U.S.C. 2010(c)(3)(A) and (B)",
+      "suggested_fix": "Update § 20.2010-1(e)(3) to the $15,000,000 basic exclusion amount (with post-2026 inflation adjustment) and conform the examples.",
+      "who_is_affected": "Estates of decedents dying in 2026 and later, and surviving spouses relying on portability (large dollar amounts)."
+    },
+    {
+      "confidence": "high",
+      "defect_type": "conflicting_regulation",
+      "explanation": "The 2025 amendments raised the section 6041 information-return threshold from $600 to $2,000 (indexed) and conformed section 3406(b)(6), but the backup withholding regulation still treats payments as reportable once they aggregate $600. A payee that receives $1,200 of nonemployee compensation and has furnished no taxpayer identification number would be subject to 31 percent backup withholding under the regulation, even though no return is required and no withholding should apply under the statute below $2,000. The regulation also causes payee statements to be furnished for amounts that are not reportable.",
+      "provision": "26 CFR 31.3406(b)(3)-1(b)(3)",
+      "quote_main": "A payment is a reportable payment under paragraph (a) of this section only if the aggregate amount of the current payment and all previous payments to the payee during the calendar year aggregate $600 or more.",
+      "quote_related": "the aggregate amount of such payment and all previous payments described in such sections by the payor to the payee during such calendar year equals or exceeds the dollar amount in effect for such calendar year under section 6041(a)",
+      "related_provisions": "26 U.S.C. 6041(a) and 3406(b)(6)",
+      "suggested_fix": "Conform the aggregation threshold in § 31.3406(b)(3)-1 to the section 6041(a) amount as indexed.",
+      "who_is_affected": "Payors and payees of rents, royalties, commissions and nonemployee compensation (small businesses, gig workers)."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "bad_cross_reference",
+      "explanation": "Section 960(d)(1) now reduces tested foreign income taxes by 90 percent, so the parenthetical in section 78 excepts '90 percent of', not '80 percent of'. The regulation's quotation no longer matches the statute; a taxpayer applying it literally would find no such phrase in section 960(d)(1) and could include only the 90 percent portion as a section 78 dividend instead of the full amount, understating the gross-up and the related section 904 limitation. The error affects the foreign tax credit computation of any corporate shareholder with deemed-paid taxes on net CFC tested income.",
+      "provision": "26 CFR 1.78-1(a)",
+      "quote_main": "determined without regard to the phrase '80 percent of' in section 960(d)(1)",
+      "quote_related": "determined without regard to the phrase '90 percent of' in subsection (d)(1) thereof",
+      "related_provisions": "26 U.S.C. 78 and 960(d)(1)",
+      "suggested_fix": "Replace '80 percent' with '90 percent' in § 1.78-1(a).",
+      "who_is_affected": "Domestic corporations claiming deemed-paid credits under section 960(d)."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "conflicting_regulation",
+      "explanation": "The 2025 amendment replaced the emissions-based trigger for the phase-out with a fixed applicable year of 2032, but the regulation still uses the later of 2032 or the year of the Secretary's determination. If the Secretary's determination were made in 2035, a facility whose construction begins in 2036 would keep 100 percent of its credit under the regulation (the first year after the applicable year) but get zero under the statute (a year after the 2035 phase-out year). The 'phase-out data' and determination rules in § 1.45Y-1(c)(4)-(5) no longer have any statutory counterpart, and § 1.48E-1(c)(3) imports the same definition for the clean electricity investment credit.",
+      "provision": "26 CFR 1.45Y-1(c)(3)",
+      "quote_main": "The calendar year in which the Secretary makes the determination that the annual greenhouse gas emissions from the production of electricity in the United States are equal to or less than 25 percent",
+      "quote_related": "For purposes of this subsection, the term 'applicable year' means calendar year 2032.",
+      "related_provisions": "26 U.S.C. 45Y(d)(3) and 48E(e)(3)",
+      "suggested_fix": "Change § 1.45Y-1(c)(3) to 'calendar year 2032' and delete the obsolete determination and data-source rules.",
+      "who_is_affected": "Clean electricity producers and clean electricity investors claiming sections 45Y and 48E credits."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "conflicting_regulation",
+      "explanation": "Public Law 119-21 extended the construction-contract exemption to all residential construction contracts and repealed former section 460(e)(4), which had allowed the special percentage-of-completion/capitalized-cost treatment for residential contracts that were not home construction contracts. The regulation still treats a residential construction contract with more than four dwelling units as eligible only for PCM or PCCM, so a developer of a 100-unit apartment building who follows it would use a method the statute no longer requires or describes instead of the permitted completed-contract method. Section 1.460-3(b)(1) likewise still uses the narrower 'home construction contract' concept for the exemption.",
+      "provision": "26 CFR 1.460-3(c) (and (b)(1))",
+      "quote_main": "A taxpayer may determine the income from a long-term construction contract that is a residential construction contract using either the PCM or the percentage-of-completion/capitalized-cost method (PCCM)",
+      "quote_related": "Subsections (a), (b), and (c)(1) and (2) shall not apply to- (A) any residential construction contract",
+      "related_provisions": "26 U.S.C. 460(e)(1)(A) and (e)(4)(B)",
+      "suggested_fix": "Revise § 1.460-3(b)-(c) to reflect the exemption of all residential construction contracts and the repeal of the residential PCCM.",
+      "who_is_affected": "Residential construction contractors and developers."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "conflicting_regulation",
+      "explanation": "The regulation provides a flat 10 percent credit amount for every applicable critical mineral, but the 2025 amendment added metallurgical coal to the list at a 2.5 percent rate. A taxpayer producing metallurgical coal with $10,000,000 of production costs could claim $1,000,000 under the regulation but only $250,000 under the statute. The definitional list in § 1.45X-4(b) also does not describe metallurgical coal and stops at the pre-2025 lettering of section 45X(c)(6).",
+      "provision": "26 CFR 1.45X-4(c)(1)",
+      "quote_main": "For any applicable critical mineral, the credit amount is equal to 10 percent of the costs incurred by the taxpayer with respect to production of such mineral.",
+      "quote_related": "in the case of any applicable critical mineral, an amount equal to 10 percent (2.5 percent in the case of metallurgical coal) of the costs incurred by the taxpayer with respect to production of such mineral",
+      "related_provisions": "26 U.S.C. 45X(b)(1)(M) and (c)(6)(R)",
+      "suggested_fix": "Add metallurgical coal to § 1.45X-4 with the 2.5 percent rate.",
+      "who_is_affected": "Producers of metallurgical coal claiming the advanced manufacturing production credit."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "bad_cross_reference",
+      "explanation": "Section 45Q(a)(4) was repealed in 2025, leaving the 12-year credit period only in section 45Q(a)(3)(A), but the prevailing-wage regulation for the increased 45Q credit still refers to 'section 45Q(4)(A)'. The reference is now dead, so a taxpayer with post-2018 carbon capture equipment cannot tell from the regulation whether the wage and apprenticeship requirements (and the 5x multiplier) apply during the remaining 12-year period, particularly for alteration or repair work. That ambiguity matters because failing the requirement cuts the credit to one-fifth.",
+      "provision": "26 CFR 1.45Q-6(b)(1)",
+      "quote_main": "for any portion of such taxable year that is within the period described in section 45Q(3)(A) or (4)(A) after the facility or equipment was originally placed in service",
+      "quote_related": "during the 12-year period beginning on the date the equipment was originally placed in service",
+      "related_provisions": "26 U.S.C. 45Q(a)(3)(A)",
+      "suggested_fix": "Delete the reference to section 45Q(4)(A) and conform § 1.45Q-6 to section 45Q(a)(3).",
+      "who_is_affected": "Taxpayers claiming the increased section 45Q credit for carbon capture."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "bad_cross_reference",
+      "explanation": "Public Law 119-21 redesignated section 951A(f) as section 951A(d), so the regulation's reference to 'section 951A(f)(2)' (also appearing in § 1.960-3(c)(2)(viii) and § 1.951A-5(b)(3)) points to a subsection that no longer exists. A practitioner computing annual PTEP accounts and PTEP group taxes cannot locate the referenced allocation rule at 951A(f)(2); the rule now appears at 951A(d)(2), so the cross-reference should be updated to avoid misclassifying reclassified section 951A PTEP.",
+      "provision": "26 CFR 1.960-3(c)(2)(iv)",
+      "quote_main": "Earnings and profits described in section 959(c)(1)(A) that were initially described in section 959(c)(2) by reason of section 951A(f)(2)",
+      "quote_related": "For purposes of the sections referred to in paragraph (1), with respect to any controlled foreign corporation any pro rata amount from which is taken into account in determining the net CFC tested income",
+      "related_provisions": "26 U.S.C. 951A(d)(2)",
+      "suggested_fix": "Replace 'section 951A(f)(2)' with 'section 951A(d)(2)' wherever it appears in the regulations.",
+      "who_is_affected": "CFC shareholders and their preparers tracking PTEP for section 960(b) purposes."
+    },
+    {
+      "confidence": "medium",
+      "defect_type": "conflicting_regulation",
+      "explanation": "The regulation defines personal interest as any interest other than the listed categories, and the list does not include the newly enacted exception for qualified passenger vehicle loan interest. An individual who finances a personal-use vehicle in 2025 and relies on the regulation would treat up to $10,000 of that interest (phased down above $100,000 of modified adjusted gross income) as nondeductible personal interest, even though section 163(h)(4) allows the deduction for taxable years beginning after December 31, 2024, and before January 1, 2029. Because the list is worded as exhaustive ('any interest expense other than'), following the regulation produces a different result from the statute.",
+      "provision": "26 CFR 1.163-9T(b)(1)",
+      "quote_main": "For purposes of this section, personal interest is any interest expense other than-",
+      "quote_related": "for purposes of this subsection the term 'personal interest' shall not include qualified passenger vehicle loan interest",
+      "related_provisions": "26 U.S.C. 163(h)(4)",
+      "suggested_fix": "Add qualified passenger vehicle loan interest to the exceptions in § 1.163-9T(b)(1).",
+      "who_is_affected": "Individuals with passenger vehicle loans claiming the section 163(h)(4) deduction (temporary, 2025-2028)."
+    }
+  ],
+  "events": [],
+  "reasoning_tail": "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"
+}

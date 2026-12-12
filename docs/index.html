@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code Ripple — auditing the entire US tax code with Savant</title>
+<style>
+:root{--ink:#16181d;--muted:#5b6170;--line:#e3e5ea;--bg:#fbfbf9;--accent:#1f5d4c;--accent-soft:#e7f1ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,'Times New Roman',serif}
+.wrap{max-width:880px;margin:0 auto;padding:56px 24px 96px}
+header h1{font:700 44px/1.1 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.02em;margin:0 0 16px}
+header p.lede{font-size:20px;color:var(--muted);margin:0 0 32px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 48px}
+.stat{border-top:3px solid var(--ink);padding-top:10px;font-family:'Helvetica Neue',Arial,sans-serif}
+.stat b{display:block;font-size:30px;letter-spacing:-.01em}.stat span{font-size:14px;color:var(--muted)}
+h2{font:700 24px/1.2 'Helvetica Neue',Arial,sans-serif;margin:56px 0 16px}
+ol.how{padding-left:20px}ol.how li{margin:0 0 10px}
+.card{position:relative;border:1px solid var(--line);background:#fff;border-radius:6px;padding:28px 28px 24px 76px;margin:0 0 20px}
+.card .num{position:absolute;left:24px;top:26px;font:700 18px 'Helvetica Neue',Arial,sans-serif;color:var(--accent)}
+.card h3{font:700 20px/1.3 'Helvetica Neue',Arial,sans-serif;margin:0 0 10px}
+blockquote{margin:14px 0;padding:12px 16px;background:#f4f4f1;border-left:3px solid var(--ink);font-family:'Courier New',monospace;font-size:14px}
+.label{display:block;font:600 11px/1.4 'Helvetica Neue',Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.verdict{margin-top:14px;padding:12px 16px;border-radius:4px;background:#f4f4f1;font-size:15px}.verdict.ok{background:var(--accent-soft)}
+.impact,.fix{font-size:15px;margin:8px 0}
+footer{margin-top:56px;font-size:14px;color:var(--muted)}
+@media(max-width:640px){.stats{grid-template-columns:1fr}.card{padding-left:24px}.card .num{position:static;margin-bottom:6px}header h1{font-size:34px}}
+</style></head><body><div class="wrap">
+<header><h1>Code Ripple</h1>
+<p class="lede">We gave Subquadratic's Savant the entire Internal Revenue Code at once and asked where the 2025-2026 tax laws broke it. These are the drafting defects that survived every check, and that nobody appears to have reported.</p></header>
+<div class="stats">
+<div class="stat"><b>2.34M</b><span>tokens of current federal tax law in every request</span></div>
+<div class="stat"><b>4.0M</b><span>tokens, Code + Treasury regulations, in one request</span></div>
+<div class="stat"><b>13</b><span>verified defects not found published</span></div></div>
+<h2>Why it matters</h2>
+<p>The Internal Revenue Code governs how the United States raises <strong>$5.3 trillion a year</strong> from 271 million returns (IRS Data Book, FY2025). One wrong cross-reference is enough to change who owes what: in the same 2025 law, a single amendment aimed at the wrong subsection put the repeal of a <strong>$21.2 billion</strong> credit in dispute (CRS IN12625). Fixes need a new act of Congress and usually take years; several of the defects below already apply to 2026 returns, filed from January 2027.</p>
+<h2>How Savant is used</h2>
+<ol class="how">
+<li><strong>Sweep.</strong> For each block of 2025-2026 changes, Savant reads the whole Code and looks for provisions anywhere that the change broke.</li>
+<li><strong>Cross-read.</strong> Code and the current Treasury regulations together, 4,000,783 tokens in a single request: 20 of 20 regulation-statute mismatches flagged were real.</li>
+<li><strong>Prove the absence.</strong> For each finalist, Savant re-reads the entire Code to check that no definition, coordination rule or future amendment anywhere resolves it. Retrieval can't do this: you can't retrieve what you don't know exists.</li></ol>
+<h2>Verified findings</h2>
+<article class="card">
+  <div class="num">01</div>
+  <h3>Refinancing a pre-2018 mortgage loses the $1 million grandfather (26 USC 163(h)(3)(F)(ii)(I))</h3>
+  <p>The 2025 law moved the rule that lets mortgages taken out on or before December 15, 2017 keep the old $1,000,000 limit from subclause (III) to subclause (IV), and put a new mortgage-insurance-premium rule in (III). It updated one cross-reference to the moved rule but not the refinancing rule, which still says a refinanced loan is treated as incurred on the original date only &#x27;for purposes of clause (i)(III)&#x27;. Clause (i)(III) no longer contains any date test, so, read literally, a refinanced pre-2018 loan is a post-2017 loan subject to the $750,000 cap. The amendment applies to taxable years beginning after December 31, 2025, so 2026 returns (due April 2027) are the first affected.</p>
+  <blockquote><span class="label">Statute, verbatim</span>such refinanced indebtedness shall be treated for purposes of clause (i)(III) as incurred on the date that the original indebtedness was incurred</blockquote>
+  <p class="impact"><strong>Who is affected.</strong> Homeowners with grandfathered acquisition debt above $750,000 (up to $1,000,000) who refinance. Illustration: on $1,000,000 refinanced at 6.5%, interest on the $250,000 above the cap is about $16,250 a year; at a 35% marginal rate that is roughly $5,700 a year of extra tax on a literal reading.</p>
+  <p class="fix"><strong>Fix.</strong> In section 163(h)(3)(F)(ii)(I), strike “clause (i)(III)” and insert “clause (i)(IV)”.</p>
+  <div class="verdict ok"><span class="label">Savant, entire Code in context</span>Defect Confirmed: The text of 163(h)(3)(F)(ii)(I) as given does say what the claim says: the deemed-incurrence rule runs only &#x27;for purposes of clause (i)(III)&#x27;. In the same subsection, clause (i)(III) is now the mortgage insurance premium rule, which contains no date test, while the December 15, 2017 grandfather is clause (i)(IV)&#x27;s &#x27;Subclause (II) shall not apply to any indebtedness incurred on or before December 15, 2017&#x27;. The confor</div>
+</article><article class="card">
+  <div class="num">02</div>
+  <h3>IRA custodians exposed to a double penalty by a stale cross-reference (26 USC 6693(a))</h3>
+  <p>Section 6693(a) penalizes failures to file IRA reports but excludes the IRA payee statement, which is penalized under the general information-return rules instead. Its last sentence points to that statement as &#x27;section 6724(d)(2)(X)&#x27;. After repeated re-lettering of the 6724(d)(2) list, (X) is now the section 6053 tip statement and the IRA payee statement is (Z). The parallel reference in 6652(e) was corrected in 2018; this one never was, and the 2025 amendment to 6693(a) left it untouched.</p>
+  <blockquote><span class="label">Statute, verbatim</span>This subsection shall not apply to any report which is an information return described in section 6724(d)(1)(C)(i) or a payee statement described in section 6724(d)(2)(X).</blockquote>
+  <p class="impact"><strong>Who is affected.</strong> Trustees and custodians that furnish IRA statements: on the literal text a missed IRA payee statement can draw both the $50 6693 penalty and the 6722 penalty.</p>
+  <p class="fix"><strong>Fix.</strong> Amend the last sentence of section 6693(a) by striking &#x27;section 6724(d)(2)(X)&#x27; and inserting &#x27;section 6724(d)(2)(Z)&#x27;.</p>
+  <div class="verdict ok"><span class="label">Savant, entire Code in context</span>Defect Confirmed: The cited text is accurate: section 6693(a)&#x27;s last sentence refers to payee statements in section 6724(d)(2)(X). In the current list, (X) is the section 6053 tip statement, while the 408(i) payee statement furnished to IRA owners is (Z). Section 6724(d)(1)(C)(i) covers the separate 408(i) information return made to the Secretary, so that first prong may exclude the return-to-Secretary side, but it does not cover the </div>
+</article><article class="card">
+  <div class="num">03</div>
+  <h3>Research-credit controlled-group rule points to the wrong paragraph (26 USC 280C(c)(3))</h3>
+  <p>The research-credit coordination rule says &#x27;paragraph (3) of subsection (b) shall apply&#x27; for controlled groups. Since 2017, 280C(b)(3) is the reduced-credit election for the orphan-drug (section 45C) credit; the controlled-group rule moved to (b)(4). The Treasury regulation (1.280C-4) still uses the old numbering.</p>
+  <blockquote><span class="label">Statute, verbatim</span>(3) Controlled groups Paragraph (3) of subsection (b) shall apply for purposes of this subsection.</blockquote>
+  <p class="impact"><strong>Who is affected.</strong> Research-intensive controlled groups and their advisers: the statutory controlled-group rule for the research-credit reduction is mis-cited.</p>
+  <p class="fix"><strong>Fix.</strong> In section 280C(c)(3), strike &#x27;Paragraph (3) of subsection (b)&#x27; and insert &#x27;Paragraph (4) of subsection (b)&#x27;.</p>
+  <div class="verdict ok"><span class="label">Savant, entire Code in context</span>Defect Confirmed: The cited text is accurately quoted: 280C(c)(3) is headed &quot;Controlled groups&quot; but directs application of subsection (b)(3). In the Code as given, (b)(3) is the reduced-credit election for qualified clinical testing under section 45C, while the controlled-group rule is (b)(4). Section 41(f)(1) aggregates controlled-group members for computing the research credit, but it does not supply the missing 280C(c) rule for red</div>
+</article><article class="card">
+  <div class="num">04</div>
+  <h3>Energy-credit recapture for progress expenditures points to the phase-out rules (26 USC 50(a)(2)(E))</h3>
+  <p>The recapture rule for credits claimed on progress expenditures lists the parallel provisions of each investment credit. For the clean-electricity investment credit it cites 48E(e), which is the phase-out, instead of 48E(d)(1), the progress-expenditure rule. The error dates from 2022 and survived the 2025 rewrite of 48E, which now terminates wind and solar credits for property placed in service after 2027.</p>
+  <blockquote><span class="label">Statute, verbatim</span>Rules similar to the rules of this paragraph shall apply in cases where qualified progress expenditures were taken into account under the rules referred to in section 48(b), 48A(b)(3), 48B(b)(3), 48C(b)(2), 48D(b)(5), or 48E(e).</blockquote>
+  <p class="impact"><strong>Who is affected.</strong> Projects that claimed 48E credits on construction-period expenditures and are never placed in service: the recapture cross-reference does not reach them on its terms.</p>
+  <p class="fix"><strong>Fix.</strong> In section 50(a)(2)(E), strike “48E(e)” and insert “48E(d)(1)”.</p>
+  <div class="verdict ok"><span class="label">Savant, entire Code in context</span>Defect Confirmed: The main text does say what the claim says: 50(a)(2)(E) lists 48E(e) among the progress-expenditure rules. But 48E(d)(1) is the provision that actually applies the section 46 progress-expenditure rules, while 48E(e) is the credit phase-out, now including the 2025 wind/solar termination in 48E(e)(4). Section 6418(g)(4) only bars elective payment or transfer of credits allowed under progress-expenditure rules; it does </div>
+</article><article class="card">
+  <div class="num">05</div>
+  <h3>Small agri-biodiesel recapture tax stuck at 10 cents after the credit doubled to 20 cents (26 USC 40A(d)(3)(C))</h3>
+  <p>The 2025 law doubled the small agri-biodiesel producer credit from 10 to 20 cents a gallon. The recapture tax for fuel not used as required still says 10 cents, while the two neighbouring recapture rules are tied to the credit rate actually allowed.</p>
+  <blockquote><span class="label">Statute, verbatim</span>then there is hereby imposed on such person a tax equal to 10 cents a gallon for each gallon of such agri-biodiesel.</blockquote>
+  <p class="impact"><strong>Who is affected.</strong> Small producers and buyers who divert fuel: on the literal text only half of the credit is recaptured.</p>
+  <p class="fix"><strong>Fix.</strong> In section 40A(d)(3)(C), strike “10 cents a gallon” and insert “the rate applicable under subsection (b)(4)(A)”.</p>
+  <div class="verdict ok"><span class="label">Savant, entire Code in context</span>Defect Confirmed: The cited text is accurate: section 40A(b)(4)(A) allows 20 cents per gallon, while section 40A(d)(3)(C) recaptures a flat &#x27;10 cents a gallon&#x27; when the fuel is not used for a purpose described in section 40A(b)(4)(B). The sibling recapture provisions in (d)(3)(A) and (B) are keyed to &#x27;the rate applicable under subsection (b)(1)(A)&#x27; and &#x27;(b)(2)(A)&#x27;, i.e., full recapture, and section 6418(f)(1)(A)(xii) makes this credit</div>
+</article><article class="card">
+  <div class="num">06</div>
+  <h3>Venture funds distributing small-business stock still face a 5-year rule the 2025 law shortened to 3 (26 USC 1202(h)(2)(C))</h3>
+  <p>The 2025 law lets qualified small business stock acquired after July 4, 2025 earn a partial exclusion after 3 years and conformed several references. It did not conform 1202(h)(2)(C), which preserves QSBS status for stock a partnership distributes to its partners only &#x27;without regard to the 5-year holding period requirement&#x27;.</p>
+  <blockquote><span class="label">Statute, verbatim</span>(C) from a partnership to a partner of stock with respect to which requirements similar to the requirements of subsection (g) are met at the time of the transfer (without regard to the 5-year holding period requirement).</blockquote>
+  <p class="impact"><strong>Who is affected.</strong> Partners in venture and private-equity funds that distribute QSBS held less than 5 years: whether the stock keeps its status in their hands is uncertain on the text; the exclusion at stake can reach millions per partner and issuer.</p>
+  <p class="fix"><strong>Fix.</strong> In section 1202(h)(2)(C), strike &#x27;the 5-year holding period requirement&#x27; and insert &#x27;any holding period requirement of subsection (g)(2)(A)&#x27;.</p>
+  <div class="verdict ok"><span class="label">Savant, entire Code in context</span>Defect Confirmed: The quoted text is accurate: section 1202(h)(2)(C) conditions a partnership&#x27;s in-kind distribution on &#x27;requirements similar to the requirements of subsection (g)&#x27; being met &#x27;at the time of the transfer (without regard to the 5-year holding period requirement).&#x27; After the 2025 amendment, section 1202(g)(2)(A) (like (b)(2) and (j)(1)(A)) requires that the entity have held the stock &#x27;for at least 3 years (more than 5 ye</div>
+</article><article class="card">
+  <div class="num">07</div>
+  <h3>Selling the credit sidesteps the new recapture for payments to prohibited foreign entities (26 USC 50(a)(4))</h3>
+  <p>From 2027 the law recaptures a clean-electricity investment credit if the &#x27;specified taxpayer&#x27; allowed the credit later pays a prohibited foreign entity under an effective-control agreement. When the credit has been sold under 6418, the buyer is the taxpayer allowed the credit but does not make the payment, and the project owner that makes it was not allowed the credit; 6418(g)(3) does not extend the rule to them.</p>
+  <blockquote><span class="label">Statute, verbatim</span>means any taxpayer who has been allowed a credit under section 48E(a) for any taxable year beginning after the date which is 2 years after the date of enactment of this paragraph</blockquote>
+  <p class="impact"><strong>Who is affected.</strong> Projects financed through credit transfers, the dominant structure in the market: the anti-China recapture may not bite on its terms.</p>
+  <p class="fix"><strong>Fix.</strong> Amend 50(a)(4)(C) to read “any taxpayer who has been allowed a credit under section 48E(a), or who placed in service property with respect to which such a credit was determined (including a credit transferred under section 6418 or allocated to partners or shareholders), for any taxable year beginning after ...”, and add “or an applicable payment described in paragraph (4) is made” to section 6418(g)(3)(B).</p>
+  <div class="verdict ok"><span class="label">Savant, entire Code in context</span>Defect Confirmed: The cited text is accurately described: §50(a)(4)(C) keys the 100% recapture to a taxpayer that was allowed the §48E credit, and §6418(a) expressly treats the transferee, not the eligible owner, as the taxpayer for that credit. The recapture-notification rule in §6418(g)(3)(B) is limited to a disposition or other cessation of investment credit property, while §50(a)(5) separately lists applicable payments, indicating</div>
+</article><article class="card">
+  <div class="num">08</div>
+  <h3>A foreign-entity exception that can never apply (26 USC 7701(a)(52)(D)(iv)(II)(aa))</h3>
+  <p>The &#x27;material assistance&#x27; rules exempt property covered by binding contracts entered into before June 16, 2025 if construction of the facility began before August 1, 2025. But the material-assistance rules in 45Y and 48E apply only to facilities whose construction begins after December 31, 2025. A facility cannot both begin construction before August 1, 2025 and after December 31, 2025, so the exception is empty for those credits.</p>
+  <blockquote><span class="label">Statute, verbatim</span>placed into service before January 1, 2030 (or, in the case of an applicable facility, as defined in section 45Y(d)(4)(B), before January 1, 2028) in a facility the construction of which began before August 1, 2025, or</blockquote>
+  <p class="impact"><strong>Who is affected.</strong> Developers with pre-June 16, 2025 supply contracts for projects starting construction in 2026 or later: the grandfather Congress wrote does not reach them.</p>
+  <p class="fix"><strong>Fix.</strong> In section 7701(a)(52)(D)(iv)(II)(aa), strike “began before August 1, 2025” and insert “began before [a date after December 31, 2025, such as January 1, 2027]”.</p>
+  <div class="verdict ok"><span class="label">Savant, entire Code in context</span>Defect Confirmed: The cited text does condition the election on property being placed in service in a facility whose construction began before August 1, 2025. For 45Y and 48E, material assistance is relevant only where construction begins after December 31, 2025, so any facility that can satisfy item (aa) is outside the cost-ratio restriction, and any facility inside it cannot satisfy item (aa). The (bb) branch is limited to constitue</div>
+</article><article class="card">
+  <div class="num">09</div>
+  <h3>Card processors must report tips to workers but not to the IRS (26 USC 6050W(a)(3) vs (f)(2))</h3>
+  <p>To support the new tips deduction, the 2025 law requires tip break-outs in payment-card and third-party network reporting. The return filed with the IRS must break out tips only for third-party settlement organizations, but the statement furnished to the worker must break them out for every payment settlement entity, including merchant acquirers. Workers can then deduct tips shown on a statement the IRS never receives.</p>
+  <blockquote><span class="label">Statute, verbatim</span>in the case of a third party settlement organization, the portion of reportable payment transactions that have been reasonably designated by payors as cash tips</blockquote>
+  <p class="impact"><strong>Who is affected.</strong> Merchant acquiring banks (penalty exposure for omitting the break-out) and the IRS (no matching data for tips deducted from card-processor statements).</p>
+  <p class="fix"><strong>Fix.</strong> Amend section 6050W(a)(3) by striking &#x27;in the case of a third party settlement organization, &#x27;.</p>
+  <div class="verdict ok"><span class="label">Savant, entire Code in context</span>Defect Confirmed: Section 6050W(a)(3) expressly limits the tip break-out on the return to the IRS to a third party settlement organization. Section 6050W(f)(2), by contrast, is applicable to every person required to make a return under subsection (a), and its text requires the payee statement to include a separate accounting of any amounts reasonably designated by payors as cash tips and the recipient’s occupation. Section 224(a) then</div>
+</article><article class="card">
+  <div class="num">10</div>
+  <h3>100% bonus depreciation for sound recordings that section 168 says it does not cover (26 USC 168(k)(2)(A)(i)(VI) vs 168(f)(4))</h3>
+  <p>The 2025 law added qualified sound recording productions to the property eligible for 100% bonus depreciation in section 168(k). But section 168(f)(4) still provides that section 168 does not apply to sound recordings, and no exception for the new clause was added. One part of section 168 grants a benefit that another part of the same section says cannot exist.</p>
+  <blockquote><span class="label">Statute, verbatim</span>which is a qualified sound recording production (as defined in subsection (f) of section 181) for which a deduction would have been allowable under section 181 without regard to subsections (a)(2) and (h) of such section or this subsection</blockquote>
+  <p class="impact"><strong>Who is affected.</strong> Record producers and music investors planning around the new expensing rule: on the text, the exclusion in 168(f)(4) arguably still controls until Treasury or Congress reconciles the two.</p>
+  <p class="fix"><strong>Fix.</strong> Add an exception to section 168(f)(4) for property described in section 168(k)(2)(A)(i)(VI).</p>
+  <div class="verdict ok"><span class="label">Savant, entire Code in context</span>Defect Confirmed: The cited text is accurate: section 168(f)(4) excludes sound recordings from the entire section, while section 168(k)(2)(A)(i)(VI) includes qualified sound recording production in the bonus-depreciation definition. The main clause&#x27;s &#x27;without regard to ... (h)&#x27; neutralizes only the section 181 termination rule, not the section 168(f)(4) exclusion. No provision in the Code expressly coordinates these clauses or creates</div>
+</article><article class="card">
+  <div class="num">11</div>
+  <h3>New penalty on false supplier certifications cannot bite when the credit is paid out in cash (26 USC 6695B(a)(3))</h3>
+  <p>The 2025 law created a penalty for suppliers who misstate the foreign-content certifications that clean-energy credit claimants rely on. The penalty applies only if the misstatement causes an &#x27;understatement&#x27; of income tax under section 6662(d)(2). Tax-exempt entities and manufacturers that take the credit as a direct payment under section 6417 receive an excessive payment, not an understatement, so the penalty has nothing to attach to.</p>
+  <blockquote><span class="label">Statute, verbatim</span>resulted in the disallowance of an applicable energy credit (as defined in section 6662(m)(2)) and an understatement of income tax (within the meaning of section 6662(d)(2)) for the taxable year</blockquote>
+  <p class="impact"><strong>Who is affected.</strong> Suppliers certifying to direct-pay claimants (public power, cooperatives, tax-exempts, direct-pay manufacturers) face no 6695B penalty for false certifications on the literal text.</p>
+  <p class="fix"><strong>Fix.</strong> In section 6695B(a)(3), insert “or an excessive payment (within the meaning of section 6417(d)(6)(C))” after “an understatement of income tax (within the meaning of section 6662(d)(2))”, and measure the threshold by reference to the sum of the two.</p>
+  <div class="verdict ok"><span class="label">Savant, entire Code in context</span>Defect Confirmed: Section 6695B(a)(3) requires both a section 6662(m)(2) disallowance and an &quot;understatement of income tax&quot; as defined in section 6662(d)(2). When an applicable entity elects elective payment, section 6417(a) treats the credit as a payment against tax, and section 6417(e) reduces the credit to zero and deems it allowed for other purposes. The only provision connecting a section 6662(m)(2) disallowance to elective payme</div>
+</article><article class="card">
+  <div class="num">12</div>
+  <h3>A year with no credit amount for some carbon-capture projects (26 USC 45Q(b)(1)(A))</h3>
+  <p>The 2025 rewrite of the carbon-capture credit amounts applies to equipment placed in service after July 4, 2025, but the new rate table only covers taxable years beginning after 2024. A fiscal-year taxpayer whose taxable year began in 2024 and who places equipment in service between July and the end of that year has no statutory dollar amount for that year; the old text covered years beginning after 2016.</p>
+  <blockquote><span class="label">Statute, verbatim</span>for any taxable year beginning in a calendar year after 2024 and before 2027, $17, and</blockquote>
+  <p class="impact"><strong>Who is affected.</strong> Fiscal-year carbon-capture operators placing equipment in service in the second half of 2025; an alternative election in 45Q(b)(3) may mitigate.</p>
+  <p class="fix"><strong>Fix.</strong> In section 45Q(b)(1)(A)(i), strike “after 2024” and insert “after 2016”.</p>
+  <div class="verdict ok"><span class="label">Savant, entire Code in context</span>Defect Confirmed: The quoted text is accurate: section 45Q(b)(1)(A) supplies an amount only for taxable years beginning after 2024 (and before 2027) or after 2026. A taxable year beginning October 1, 2024, is in neither category, and section 45Q(a)(3) takes its rate from that same subsection. Section 15 does not fill the gap because it is limited to changes in a &#x27;rate of tax imposed by this chapter&#x27; and does not provide an amount for </div>
+</article><article class="card">
+  <div class="num">13</div>
+  <h3>Wind components made in 2027 and sold later keep the credit with no foreign-entity test (26 USC 45X(b)(3)(D))</h3>
+  <p>The 2025 law ends the manufacturing credit for wind components only if they are both produced and sold after 2027. A component produced in 2027 and sold in 2028 or later still earns the credit. The foreign-entity &#x27;material assistance&#x27; thresholds for wind components are set only for sales in 2026 and 2027, so those later sales face no foreign-entity test at all.</p>
+  <blockquote><span class="label">Statute, verbatim</span>This section shall not apply to any wind energy component produced and sold after December 31, 2027.</blockquote>
+  <p class="impact"><strong>Who is affected.</strong> Wind component manufacturers with 2027 inventory: credit remains available on later sales without the foreign-content limits Congress imposed on other years.</p>
+  <p class="fix"><strong>Fix.</strong> In section 45X(b)(3)(D), strike “produced and sold after December 31, 2027” and insert “produced after December 31, 2027, or sold after December 31, 2027”.</p>
+  <div class="verdict ok"><span class="label">Savant, entire Code in context</span>Defect Confirmed: The quoted termination clause does say what the claim says: it applies only where the component is both produced and sold after December 31, 2027, so a 2027 production with a 2028 sale escapes it, and 45X(b)(3)(A) then only scales the amount down after 2029. The material-assistance rule in 7701(a)(52)(A)(ii) is triggered solely when the cost ratio is &#x27;less than the threshold percentage applicable under subparagraph (</div>
+</article>
+<footer>Title 26, United States Code, through Public Law 119-154 (Dec. 2, 2026), official OLRC text. Drafting observations about statutory text, not tax advice. "Not found published" means no match in JCT JCS-1-26, US Code editors' notes, IRS/Treasury guidance, NYSBA reports or web searches as of December 2026. Built with Savant for the Subquadratic Contextmaxxing competition.</footer>
+</div></body></html>
