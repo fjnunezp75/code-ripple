@@ -10,6 +10,8 @@ Run on the Code as amended through Public Law 119-154 (December 2, 2026) — the
 - **Selling a clean-energy credit sidesteps the new recapture for payments to prohibited foreign entities** (§50(a)(4)), and **a foreign-entity grandfather can never apply** because its two dates contradict each other (§7701(a)(52)).
 - **Section 168 grants 100% bonus depreciation to sound recordings that the same section says it does not cover** (§168(k)(2)(A)(i)(VI) vs §168(f)(4)) — found by Savant's whole-Code sweep.
 
+**Live demo page: https://fjnunezp75.github.io/code-ripple/**
+
 Full evidence for each finding (official text, cross-references, consequence, proposed fix, verification trail): [`findings/FINDINGS.md`](findings/FINDINGS.md).
 
 > These are drafting defects in the statutory text, not policy opinions. "Unpublished" means we checked the Joint Committee on Taxation's General Explanation (JCS-1-26), the US Code editors' notes, IRS/Treasury guidance, bar-association reports and the web and found nothing; it does not prove nobody noticed. Nothing here is tax advice.
