@@ -1,6 +1,6 @@
 # Code Ripple — auditing the *entire* US Internal Revenue Code with SubQ Savant
 
-**Code Ripple hunts for drafting defects in current federal tax law that only show up when one provision is read against another, possibly hundreds of sections away.** At its core is Savant, the one model that can hold all of title 26 of the United States Code at once — 2.34 million tokens — and that confirms, for every candidate, that nothing anywhere else in the Code resolves it. Agents with keyword search propose candidates in parallel; Savant sweeps the whole Code, reads the Code and the Treasury regulations together, and certifies or kills each finding.
+**Code Ripple reads all of title 26 of the United States Code at once — 2.34 million tokens of current federal tax law — and finds drafting defects that only show up when one provision is read against another, possibly hundreds of sections away.** Every finding is then checked against the official text and confirmed, again by Savant with the whole Code in view, to be *unresolved anywhere else in the Code*.
 
 Run on the Code as amended through Public Law 119-154 (December 2, 2026) — the first full year after the 2025 reconciliation act (P.L. 119-21) rewrote large parts of it — Code Ripple produced **13 verified drafting defects that, as far as we can determine, nobody has published**, including:
 

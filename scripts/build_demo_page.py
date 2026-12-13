@@ -59,7 +59,7 @@ footer{{margin-top:56px;font-size:14px;color:var(--muted)}}
 @media(max-width:640px){{.stats{{grid-template-columns:1fr}}.card{{padding-left:24px}}.card .num{{position:static;margin-bottom:6px}}header h1{{font-size:34px}}}}
 </style></head><body><div class="wrap">
 <header><h1>Code Ripple</h1>
-<p class="lede">An AI system built around Subquadratic's Savant, the model that can read the entire Internal Revenue Code at once, looked for where the 2025-2026 tax laws broke it. Agents with search proposed candidates; Savant swept the whole Code and certified each one against all 2.34 million tokens. These are the drafting defects that survived every check, and that nobody appears to have reported.</p></header>
+<p class="lede">We gave Subquadratic's Savant the entire Internal Revenue Code at once and asked where the 2025-2026 tax laws broke it. These are the drafting defects that survived every check, and that nobody appears to have reported.</p></header>
 <div class="stats">
 <div class="stat"><b>2.34M</b><span>tokens of current federal tax law in every request</span></div>
 <div class="stat"><b>4.0M</b><span>tokens, Code + Treasury regulations, in one request</span></div>
